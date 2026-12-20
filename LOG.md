@@ -25,3 +25,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154, Prodotti. Aggiornati scheda progetto e STATO.md.
 - Stato: finito
 - Note: ora UTC. Testata in locale la funzione prodotti154_ sul catalogo aggiornato. L'app legge il foglio a ogni caricamento. Nessuna modifica al codice o al kit di benvenuto. Registrare su GitHub le modifiche utili agli altri assistenti.
+
+### 2026-12-20 14:48 | muse | collegamento al registro
+- Fatto: Muse collegato a questo repository (account angelolosito, repo selezionata nell'app); letti AGENTS.md, LOG.md, STATO.md e la scheda del Gestionale Calottino 154
+- Dove: questo repository; chat Muse "Calottino 154 – registro-bot"
+- Stato: finito
+- Note: in quella chat Muse gestisce il calottino 154 con la regola "leggi prima, scrivi dopo". Nessuna modifica al Foglio Google in questa voce

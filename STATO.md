@@ -13,6 +13,5 @@ Ultimo aggiornamento: 2026-12-20
 - App vendite 154 scrive le note «da app» e legge il catalogo dal foglio Prodotti.
 
 ## Cose aperte
-- Collegare Muse a questo repository (lettura e scrittura).
 - Scrivere nelle istruzioni personalizzate di ogni bot la regola "leggi prima, scrivi dopo".
 - Gestionale: compilare costi prodotti e saldi iniziali.
