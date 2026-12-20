@@ -61,3 +61,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (foglio Venditori nuovo), progetto Apps Script "App vendite 154", progetti/app-vendite-154/, scheda del Gestionale
 - Stato: finito
 - Note: al prossimo accesso tutti i venditori (Angelo compreso) devono scegliere il proprio PIN. Il widget Android resta senza PIN. Il socio rimosso alle 20:05 (voce delle 21:10) è ARIETE, con 210 € di debito annullato perché uscito dal gruppo
+
+### 2026-12-20 20:25 | claude | icona 512x512 per collegamento app vendite
+- Fatto: creata icona quadrata 512x512 PNG (sfondo nero, stemma 154° Gruppo "Lightning Driver" centrato con margine per icone tonde), da usare come icona del collegamento all'app vendite sul telefono Samsung
+- Dove: progetti/app-vendite-154/icona/icona-app-vendite-512.png, /mnt/project-files/icone/icona-app-vendite-512.png
+- Stato: finito
+- Note: stemma preso dal file WhatsApp "Background Removed.29.png" (sfondo già trasparente). Logo "Diavoli Rossi" nel file Gemini non usato: ha uno sfondo a scacchi finto
