@@ -36,7 +36,9 @@ Le righe di esempio nei fogli sono marcate "ESEMPIO – cancellare".
 - Il trigger `registraVendita` cerca la prima riga libera della colonna B di Vendite e scrive data, codice prodotto, quantità, tipo cliente, metodo, venduto da e note (con "da modulo").
 - L'elenco dei venditori è fisso nello script (costante `VENDITORI`): va modificato a mano se cambiano le persone. Ora sono in 3 a segnare le vendite.
 - I titoli delle domande non vanno cambiati dopo l'installazione, altrimenti lo script non riconosce le risposte.
-- Nel foglio Vendite c'è almeno una riga con nota "da app #app-…": esiste quindi un secondo canale di inserimento oltre al modulo. Da chiarire con il proprietario quale sia.
+
+## App vendite 154
+Il progetto Google Apps Script “App vendite 154” scrive le note «da app #…» in Vendite. La funzione `prodotti154_` legge il catalogo da Prodotti a ogni caricamento. Per nuovi articoli, prezzi e scorte basta aggiornare il foglio. Senza foto dedicata, l'app usa un'icona predefinita. Il kit iscrizione è configurato separatamente.
 
 ## Quote
 10 € al mese, con pagamento mensile, trimestrale, semestrale o annuale. I pagamenti arrivano sulla colletta PayPal "Calottino 3" o in contanti.
@@ -51,5 +53,5 @@ Le righe di esempio nei fogli sono marcate "ESEMPIO – cancellare".
 - Niente chiavi, password o token in nessun file.
 
 ## Cose aperte
-- Chiarire quale app scrive nelle Vendite con la nota "da app #app-…": lo script v2 scrive "da modulo", quindi la nota viene da un'altra versione o da un'altra app. Esiste anche la pagina "Cruscotto Calottino 154" (solo lettura del gestionale).
+- Esiste anche la pagina "Cruscotto Calottino 154" (solo lettura del gestionale).
 - Compilare i costi dei prodotti (celle gialle vuote nel foglio Prodotti) e i saldi iniziali di Contanti e PayPal nel Riepilogo.
