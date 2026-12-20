@@ -4,6 +4,7 @@ Ultimo aggiornamento: 2026-12-20
 
 ## Progetti
 - **Gestionale Calottino 154** — scheda in `progetti/gestionale-calottino-154.md`. Foglio Google con vendite, quote, carichi, cassa e magazzino; modulo vendite creato da uno script Apps Script.
+- **Bar Avionici (Bar AVIO)** — scheda in `progetti/bar-avionici.md`. Bar del reparto avionici: Foglio Google + app web Apps Script, codice nella repo privata `angelolosito/bar-avionici`. Cassa separata dal Calottino 154.
 
 ## Decisioni prese
 - Questo repository è la fonte unica di verità tra i bot per sapere cosa è stato fatto.
@@ -12,6 +13,7 @@ Ultimo aggiornamento: 2026-12-20
 - ChatGPT ha verificato lettura e scrittura del registro. Annotare in LOG.md ogni modifica utile al coordinamento.
 - App vendite 154 scrive le note «da app» e legge il catalogo dal foglio Prodotti (foto colonna X, categoria Y, ordine Z). Foto solo leggere (200 px, ~5 KB) dalla cartella Drive "Foto app (piccole)".
 - Ogni bot aggiorna questo registro dopo ogni modifica a Gestionale, script o app (regola del proprietario, 20/12/2026).
+- Bar AVIO: chat Muse dedicata "Bar AVIO" (20/12/2026). Codice e documenti nella repo `bar-avionici`; coordinamento tra bot in questo registro (leggi prima, scrivi dopo). Ogni modifica va scritta su GitHub: commit nella repo toccata + voce in `LOG.md`.
 
 - Quote del Gestionale: da 1 a 12 mensilità a 10 € e iscrizione unica di 30 €. Lo storico al 18/12/2026 è integrato nel Gestionale, con il 2025 già riportato nei saldi 2026.
 
@@ -21,3 +23,4 @@ Ultimo aggiornamento: 2026-12-20
 - Prezzi ancora da inserire per diversi prodotti nuovi (compaiono come "prezzo da inserire" nell'app).
 - App: il proprietario deve lanciare una volta `attivaVelocita` dall'editor e autorizzare.
 - Vendita di prova (1 patch triangolare, 20/12) da cancellare quando il proprietario lo dice.
+- Bar AVIO: verificare le automazioni (rendiconto 1° del mese, controllo scorte lunedì) — in `Codice.gs` in repo non compaiono funzioni trigger; verificare file Sfondo live vs repo; confermare installazione/deployment e PIN amministratore.

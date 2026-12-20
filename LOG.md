@@ -73,3 +73,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetti/app-vendite-154/icona/icona-app-vendite-512.png, /mnt/project-files/icone/icona-app-vendite-512.png
 - Stato: finito
 - Note: il bordo inferiore della patch risulta tagliato (la scritta era nell'ultima fascia). Se serve la patch intera serve la foto originale in alta risoluzione
+
+### 2026-12-20 21:56 | muse | Bar AVIO: collegamento e scheda progetto
+- Fatto: chat Muse rinominata "Bar AVIO" su richiesta del proprietario; letta la repo `angelolosito/bar-avionici` (README, AGENTS/CLAUDE, docs/ISTRUZIONI.md, apps-script Codice.gs/Index.html, commit di Claude del 20/12 sera, 0 issue e 0 PR). Creata la scheda `progetti/bar-avionici.md` e aggiornata STATO.md con progetto, decisione di coordinamento e cose aperte. Nella repo bar aggiunta ad AGENTS.md e CLAUDE.md la regola di coordinamento con questo registro
+- Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (AGENTS.md, CLAUDE.md); chat Muse "Bar AVIO"
+- Stato: da continuare
+- Note: nessuna modifica a Foglio Google, codice app o deployment in questa voce. Da verificare: automazioni del README senza funzioni trigger in Codice.gs in repo; file Sfondo live non in repo (il codice lo tollera); installazione/deployment e PIN amministratore da confermare dal proprietario. Cassa del bar separata da Calottino 154
