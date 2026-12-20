@@ -9,8 +9,10 @@ Ultimo aggiornamento: 2026-12-20
 - Questo repository è la fonte unica di verità tra i bot per sapere cosa è stato fatto.
 - Il registro è a sola aggiunta; lo stato si modifica solo per decisioni cambiate.
 - Gestionale Calottino 154: si lavora solo sul Foglio Google. Progetto separato dal Calottino Avionici.
+- ChatGPT ha verificato lettura e scrittura del registro. Annotare in LOG.md ogni modifica utile al coordinamento.
+- App vendite 154 scrive le note «da app» e legge il catalogo dal foglio Prodotti.
 
 ## Cose aperte
-- Collegare ChatGPT e Muse a questo repository (lettura e scrittura).
+- Collegare Muse a questo repository (lettura e scrittura).
 - Scrivere nelle istruzioni personalizzate di ogni bot la regola "leggi prima, scrivi dopo".
-- Gestionale: chiarire quale app scrive nelle Vendite ("da app"); compilare costi prodotti e saldi iniziali.
+- Gestionale: compilare costi prodotti e saldi iniziali.
