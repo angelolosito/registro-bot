@@ -49,3 +49,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154 (Prodotti, Soci, Vendite), progetto Apps Script "App vendite 154", cartella Drive "Calottino 154/Foto app (piccole)", progetti/gestionale-calottino-154.md
 - Stato: da continuare
 - Note: la riga del socio è stata cancellata (non corretta con una riga aggiuntiva) perché lo ha chiesto il proprietario; l'Archivio quote 2025 non è stato toccato. Da fare dal proprietario: lanciare una volta attivaVelocita dall'editor e autorizzare. Da ora Claude aggiorna questo registro dopo ogni modifica al Gestionale, allo script o all'app.
+
+### 2026-12-20 21:12 | claude | formula Quote F5
+- Fatto: confermato che la cella F5 del foglio Quote (importo automatico, prima riga) era vuota; ripristinata la stessa formula delle righe sotto. Controllata tutta la colonna F5:F300: ora 296 formule su 296, nessun buco
+- Dove: Gestionale Calottino 154, Quote
+- Stato: finito
+- Note: probabilmente svuotata quando è stato cancellato il pagamento di prova del 20/12. Per cancellare righe di prova in Quote svuotare solo le colonne inserite a mano (A–E, G–I), mai la F
