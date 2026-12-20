@@ -91,3 +91,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: bar-avionici (DIARIO.md); registro-bot (progetti/bar-avionici.md, LOG.md)
 - Stato: da continuare
 - Note: lezione per tutti i bot: ricontrollare la testa del branch subito prima di scrivere e rileggere i file condivisi (DIARIO/LOG) dopo l'approvazione, perché un altro bot può aver scritto nel frattempo. Nessuna modifica a Foglio, codice app o deployment da parte di Muse
+
+### 2026-12-20 22:51 | muse | Bar AVIO: verifica nomi e proposta promemoria pagamenti
+- Fatto: su domanda del proprietario, Muse ha letto in sola lettura aggregata la scheda Persone del Foglio: 37 nomi veri attivi, nessun duplicato, 1 PIN personale attivato, 1 persona "Da saldare" (nessun nome o importo in questo registro). Preparata e scritta in scheda la proposta promemoria pagamenti in due fasi: fase 0 wa.me manuale dall'area responsabile + email automatica solo al responsabile il 1° e il 9; fase 1 WhatsApp Business (template utility, opt-in, €0,0248/messaggio in Italia) solo con approvazione. Aggiornata la riga Bar AVIO in STATO.md (nomi inseriti)
+- Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (DIARIO.md); Foglio Bar Avionici letto in sola lettura (Persone A:B, D:I in aggregato)
+- Stato: da continuare
+- Note: nessuna modifica a Foglio, codice o deployment. Decisione del proprietario in attesa sulla fase promemoria; l'approvazione per WhatsApp Business è incerta, la fase 0 non la richiede. Telefoni e consensi, se raccolti, solo nel Foglio
