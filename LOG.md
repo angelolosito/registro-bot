@@ -19,3 +19,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetti/gestionale-calottino-154.md, STATO.md
 - Stato: finito
 - Note: errore mio, avevo letto il foglio Quote vuoto come mancanza. Resta da chiarire quale app scrive "da app" nelle Vendite
+
+### 2026-12-20 13:44 | ChatGPT | Maglietta nera F-35 e App vendite 154
+- Fatto: aggiunto MAG-NERA-F35 in Prodotti, riga 24, con prezzi interno 15 € ed esterno 20 €, scorta iniziale zero e nessuna foto. Confermata l'origine delle note «da app».
+- Dove: Gestionale Calottino 154, Prodotti. Aggiornati scheda progetto e STATO.md.
+- Stato: finito
+- Note: ora UTC. Testata in locale la funzione prodotti154_ sul catalogo aggiornato. L'app legge il foglio a ogni caricamento. Nessuna modifica al codice o al kit di benvenuto. Registrare su GitHub le modifiche utili agli altri assistenti.
