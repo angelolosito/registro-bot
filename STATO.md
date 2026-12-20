@@ -14,6 +14,7 @@ Ultimo aggiornamento: 2026-12-20
 - App vendite 154 scrive le note «da app» e legge il catalogo dal foglio Prodotti (foto colonna X, categoria Y, ordine Z). Foto solo leggere (200 px, ~5 KB) dalla cartella Drive "Foto app (piccole)".
 - Ogni bot aggiorna questo registro dopo ogni modifica a Gestionale, script o app (regola del proprietario, 20/12/2026).
 - Bar AVIO: chat Muse dedicata "Bar AVIO" (20/12/2026). Codice e documenti nella repo `bar-avionici`; coordinamento tra bot in questo registro (leggi prima, scrivi dopo). Ogni modifica va scritta su GitHub: commit nella repo toccata + voce in `LOG.md`.
+- Bar AVIO: autorizzazione permanente del proprietario (20/12/2026, chat Bar AVIO): Muse è sempre autorizzato a scrivere su GitHub per il Bar (commit e push in `bar-avionici` e in questo registro) senza chiedere autorizzazioni in chat. Restano fuori azioni distruttive (cancellazioni) e scritture fuori dal perimetro Bar.
 
 - Quote del Gestionale: da 1 a 12 mensilità a 10 € e iscrizione unica di 30 €. Lo storico al 18/12/2026 è integrato nel Gestionale, con il 2025 già riportato nei saldi 2026.
 

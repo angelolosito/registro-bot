@@ -97,3 +97,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (DIARIO.md); Foglio Bar Avionici letto in sola lettura (Persone A:B, D:I in aggregato)
 - Stato: da continuare
 - Note: nessuna modifica a Foglio, codice o deployment. Decisione del proprietario in attesa sulla fase promemoria; l'approvazione per WhatsApp Business è incerta, la fase 0 non la richiede. Telefoni e consensi, se raccolti, solo nel Foglio
+
+### 2026-12-20 23:06 | muse | Bar AVIO: autorizzazione permanente GitHub
+- Fatto: il proprietario ha disposto in chat Bar AVIO che Muse non chieda più autorizzazioni per GitHub in quella chat: è sempre autorizzato. Registrata la decisione in STATO.md con perimetro (scritture Bar in bar-avionici e registro-bot; fuori azioni distruttive e scritture fuori perimetro). Da ora Muse scrive direttamente, in un unico push per repo a sessione di lavoro
+- Dove: registro-bot (STATO.md, LOG.md); bar-avionici (DIARIO.md); chat Muse "Bar AVIO"
+- Stato: finito
+- Note: le schede di approvazione di sistema del connettore GitHub possono ancora comparire finché il proprietario non imposta le azioni di scrittura su "Consenti" nelle impostazioni del connettore; non sono richieste di permesso in chat
