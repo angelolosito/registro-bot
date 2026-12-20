@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<style>
+body{margin:0;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#111;background:#f3f3f5}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+h1{font-size:22px;margin:0 0 4px}h1 b{color:#d71920}
+h2{font-size:17px;margin:26px 0 6px;border-bottom:3px solid #d71920;padding-bottom:4px}
+p{margin:6px 0}.mut{color:#666;font-size:13px}
+.btn{display:inline-block;background:#d71920;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 0 0}
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:12px}
+.lab{background:#fff;border:1px dashed #bbb;border-radius:10px;padding:10px;text-align:center;break-inside:avoid}
+.lab canvas,.lab img{width:150px;height:150px;image-rendering:pixelated}
+.lab b{display:block;font-size:14px;margin-top:4px}.lab small{color:#777;font-size:11px}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:10px;font-size:13px}
+td,th{border-bottom:1px solid #e3e3e6;padding:8px;text-align:left;vertical-align:top}
+td code{word-break:break-all;font-size:11px;background:#f4f4f6;padding:2px 4px;border-radius:4px;display:block}
+.cp{background:#111;color:#fff;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;font-size:12px;white-space:nowrap}
+.box{background:#fff;border-radius:12px;padding:12px 14px;margin-top:10px}
+ol{margin:6px 0;padding-left:20px}li{margin:4px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts select{font:inherit;padding:7px;border-radius:8px}
+@media print{.noprint{display:none!important}body{background:#fff}.wrap{padding:0}.lab{border:1px dashed #999}h2{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="noprint">
+<h1>CALOTTINO <b>154</b> · QR e widget</h1>
+<p class="mut">Ogni QR apre l'app vendite con il prodotto già selezionato. Il QR da solo non registra niente: serve il PIN, quindi potete attaccarli anche sulle scatole.</p>
+<button class="btn" onclick="window.print()">🖨️ Stampa le etichette QR</button>
+</div>
+<h2>Etichette QR</h2>
+<div class="labels" id="labels"></div>
+
+<div class="noprint" id="priv"></div>
+</div>
+<script>__QRLIB__</script>
+<script>
+var INIT = __INIT__;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function qrImg(text, cell){
+  var q=qrcode(0,'M'); q.addData(text); q.make();
+  return q.createDataURL(cell||5, 2);
+}
+var U=INIT.url;
+document.getElementById('labels').innerHTML = INIT.prodotti.map(function(p){
+  var link=U+'?p='+encodeURIComponent(p.codice);
+  return '<div class="lab"><img src="'+qrImg(link)+'" alt=""><b>'+esc(p.nome)+'</b><small>Scansiona per vendere · '+esc(p.codice)+'</small></div>';
+}).join('');
+
+function widgetUrl(p, o){
+  return U+'?azione=vendi&pin='+encodeURIComponent(INIT.pin)+'&p='+encodeURIComponent(p.codice)+'&q='+o.q+'&cliente='+encodeURIComponent(o.cliente)+'&pag='+encodeURIComponent(o.pag)+'&chi='+encodeURIComponent(o.chi);
+}
+function disegnaPriv(){
+  var el=document.getElementById('priv');
+  if(!INIT.pin){ el.innerHTML='<h2>Widget Android</h2><p class="mut">Apri questa pagina dal link "QR e widget" in fondo all\'app (dopo aver messo il PIN) per vedere i link dei widget.</p>'; return; }
+  var o=window._o||{q:1,cliente:'Interno',pag:'Contanti',chi:INIT.chi||INIT.venditori[0]};
+  window._o=o;
+  var pers=U+'?pin='+encodeURIComponent(INIT.pin)+'&chi='+encodeURIComponent(o.chi);
+  el.innerHTML=
+   '<h2>1 · Collega un telefono in 2 secondi</h2>'+
+   '<div class="box" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="'+qrImg(pers,4)+'" style="width:140px;height:140px;image-rendering:pixelated"><div><p><b>QR personale di '+esc(o.chi)+'</b></p><p class="mut">Inquadralo con il telefono: l\'app si apre già con nome e PIN, senza doverli scrivere. Poi dal menu del browser scegli <b>"Aggiungi a schermata Home"</b>. Non condividerlo: contiene il PIN.</p></div></div>'+
+   '<h2>2 · Widget Android a 1 tocco</h2>'+
+   '<div class="box"><p>Con l\'app gratuita <b>HTTP Shortcuts</b> (Play Store) ogni pulsante sulla schermata Home registra la vendita con un solo tocco, senza aprire niente.</p><ol>'+
+   '<li>Installa <b>HTTP Shortcuts</b> dal Play Store.</li>'+
+   '<li>Tocca <b>+</b> › <b>Regular Shortcut</b>. Nome: es. "Patch F-35". Metodo: <b>GET</b>.</li>'+
+   '<li>In <b>URL</b> incolla il link del prodotto qui sotto (tasto Copia).</li>'+
+   '<li>In <b>Response Handling</b> scegli <b>Show as Toast</b>, così vedi "✔ Registrata". Salva.</li>'+
+   '<li>Sulla schermata Home: tieni premuto › <b>Widget</b> › HTTP Shortcuts › scegli la scorciatoia.</li></ol>'+
+   '<p class="mut">Ogni tocco = 1 pezzo con le impostazioni scelte qui sotto. Se sbagli, apri l\'app vendite › Ultime › Annulla.</p>'+
+   '<div class="opts">Venditore <select id="oChi">'+INIT.venditori.map(function(v){return '<option'+(v===o.chi?' selected':'')+'>'+esc(v)+'</option>';}).join('')+'</select>'+
+   'Cliente <select id="oCli">'+['Interno','Esterno'].map(function(v){return '<option'+(v===o.cliente?' selected':'')+'>'+v+'</option>';}).join('')+'</select>'+
+   'Pagamento <select id="oPag">'+['Contanti','PayPal'].map(function(v){return '<option'+(v===o.pag?' selected':'')+'>'+v+'</option>';}).join('')+'</select></div></div>'+
+   '<table><tr><th>Prodotto</th><th>Link per il widget</th><th></th></tr>'+INIT.prodotti.map(function(p,i){
+     return '<tr><td><b>'+esc(p.nome)+'</b></td><td><code id="w'+i+'">'+esc(widgetUrl(p,o))+'</code></td><td><button class="cp" data-i="'+i+'">Copia</button></td></tr>';
+   }).join('')+'</table>'+
+   '<h2>3 · Tag NFC (facoltativo)</h2><div class="box"><p>Con l\'app gratuita <b>NFC Tools</b> scrivi su un tag adesivo il link di un QR (azione "Apri l\'app") oppure il link del widget (registrazione immediata). Avvicinando il telefono al tag succede la stessa cosa del QR o del widget.</p></div>';
+  ['oChi','oCli','oPag'].forEach(function(id,k){document.getElementById(id).onchange=function(){o[['chi','cliente','pag'][k]]=this.value;disegnaPriv();};});
+  Array.prototype.forEach.call(document.querySelectorAll('.cp'),function(b){b.onclick=function(){
+    var t=document.getElementById('w'+b.getAttribute('data-i')).textContent;
+    var ok=function(){b.textContent='Copiato ✔';setTimeout(function(){b.textContent='Copia';},1500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok();});}else{fallback(t);ok();}
+  };});
+}
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+disegnaPriv();
+</script>
+</body>
+</html>

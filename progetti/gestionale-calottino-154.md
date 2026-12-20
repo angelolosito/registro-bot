@@ -38,7 +38,7 @@ Le righe di esempio nei fogli sono marcate "ESEMPIO – cancellare".
 - I titoli delle domande non vanno cambiati dopo l'installazione, altrimenti lo script non riconosce le risposte.
 
 ## App vendite 154
-Web app Google Apps Script "App vendite 154" (account del proprietario), sempre lo stesso link /exec: Vendi, Carico, Quote, Ultime (con annulla). Scrive in Vendite e Quote con la nota «da app #…». Legge a ogni apertura i fogli Prodotti e Soci, quindi prodotti, prezzi, ordine, foto e soci si cambiano dal foglio senza toccare il codice. Versione pubblicata: 12 (20/12/2026 17:08).
+Web app Google Apps Script "App vendite 154" (account del proprietario), sempre lo stesso link /exec: Vendi, Carico, Quote, Ultime (con annulla). Scrive in Vendite e Quote con la nota «da app #…». Legge a ogni apertura i fogli Prodotti e Soci, quindi prodotti, prezzi, ordine, foto e soci si cambiano dal foglio senza toccare il codice. Versione pubblicata: 13 (20/12/2026 21:13). Codice completo e spiegazioni in `progetti/app-vendite-154/`.
 - **Catalogo**: solo i prodotti decisi dal proprietario (cartella Drive "Immagini copertina") più gli articoli del kit iscrizione. Prodotti senza prezzo compaiono come "prezzo da inserire" e non si possono vendere; quelli solo del kit (Patch di gruppo) sono nascosti in Vendi.
 - **Colonne di Prodotti usate dall'app**: X "Foto (link Drive)", Y "Categoria" (Patch, Abbigliamento, Gadget), Z "Ordine" (posizione dentro la categoria). In Vendi le sezioni sono a tendina in quest'ordine: Patch, Abbigliamento, Gadget, Kit iscrizione.
 - **Foto**: devono essere leggere, 200×200 px JPEG di circa 5 KB con il prodotto al centro. Stanno nella cartella Drive "Foto app (piccole)" dentro "Calottino 154". Mai foto grandi né foto incollate nel codice.
@@ -46,7 +46,8 @@ Web app Google Apps Script "App vendite 154" (account del proprietario), sempre 
 - **Prodotto speciale**: PERSONALIZZ "Personalizzazione (modifica)", 3 € interno ed esterno, senza giacenza.
 - **Kit iscrizione**: maglietta rossa + maglietta nera (con taglia) + patch di gruppo, registrato come Omaggio.
 - **Widget**: endpoint senza PIN `?azione=wprodotti / wvendi / wannulla` per il widget Android nell'app Claude (solo Interno/Esterno, venditore fisso).
-- Codice sorgente: nella cartella del progetto Claude (kit-gestione/app-vendite). PIN e venditori sono nella configurazione dello script: il PIN non va scritto qui.
+- **PIN personali**: ognuno sceglie il suo al primo accesso; elenco venditori e impronte nel foglio Venditori del Gestionale; Angelo resetta cancellando la colonna B della persona. Il vecchio PIN unico 1540 non vale più.
+- Codice sorgente: `progetti/app-vendite-154/` in questo repository (anche nella cartella del progetto Claude kit-gestione/app-vendite).
 - Per pubblicare una modifica al codice: incollare il codice nell'editor, salvare, Esegui il deployment > Gestisci deployment > matita > Nuova versione. Il link non cambia.
 
 ## Quote

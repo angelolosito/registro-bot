@@ -55,3 +55,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154, Quote
 - Stato: finito
 - Note: probabilmente svuotata quando è stato cancellato il pagamento di prova del 20/12. Per cancellare righe di prova in Quote svuotare solo le colonne inserite a mano (A–E, G–I), mai la F
+
+### 2026-12-20 21:20 | claude | PIN personali nell'app e codice su GitHub
+- Fatto: app vendite versione 13: un PIN per ogni venditore, scelto al primo accesso (4–8 cifre), salvato come impronta nel nuovo foglio "Venditori" del Gestionale; Angelo lo resetta cancellando la cella B; blocco di 15 minuti dopo 5 errori; vecchio PIN unico 1540 eliminato; elenco venditori ora letto dal foglio. Provato in Chrome con un venditore di prova (scelta PIN, ingresso, reset), poi rimosso. Caricato su GitHub il codice completo e i sorgenti
+- Dove: Gestionale (foglio Venditori nuovo), progetto Apps Script "App vendite 154", progetti/app-vendite-154/, scheda del Gestionale
+- Stato: finito
+- Note: al prossimo accesso tutti i venditori (Angelo compreso) devono scegliere il proprio PIN. Il widget Android resta senza PIN. Il socio rimosso alle 20:05 (voce delle 21:10) è ARIETE, con 210 € di debito annullato perché uscito dal gruppo
