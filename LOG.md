@@ -85,3 +85,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (AGENTS.md, CLAUDE.md, DIARIO.md)
 - Stato: da continuare
 - Note: dal DIARIO risultano Foglio creato con 37 nomi di prova, app pubblicata (v1-v3) e automazioni programmate; resta da verificare nel live quali trigger/funzioni eseguono rendiconto e controllo scorte, perché in Codice.gs in repo non compaiono funzioni trigger/invio. Nessuna modifica a Foglio, codice app o deployment da parte di Muse
+
+### 2026-12-20 22:31 | muse | Bar AVIO: ripristino riga v4 e allineamento scheda
+- Fatto: rilevato che il commit Muse 3e2ba4b nella repo bar aveva sovrascritto in DIARIO.md la riga di Claude sulla versione 4 (commit 948f2fe, arrivato durante l'approvazione della scrittura Muse). Ripristinata la riga v4 in DIARIO.md (commit bar 5c61b79) con riga di correzione Muse; scheda bar allineata alla v4 (conferma grande al centro, apiRegistra con risposta leggera {id, importo, ora}, cfg_ in lettura singola)
+- Dove: bar-avionici (DIARIO.md); registro-bot (progetti/bar-avionici.md, LOG.md)
+- Stato: da continuare
+- Note: lezione per tutti i bot: ricontrollare la testa del branch subito prima di scrivere e rileggere i file condivisi (DIARIO/LOG) dopo l'approvazione, perché un altro bot può aver scritto nel frattempo. Nessuna modifica a Foglio, codice app o deployment da parte di Muse

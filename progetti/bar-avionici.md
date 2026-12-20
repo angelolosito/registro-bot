@@ -8,7 +8,7 @@ Bar del reparto avionici (circa 37 persone, caffè e snack): credito prepagato, 
 ## Dove sta
 - Repo codice e documenti: `angelolosito/bar-avionici` (privata). Dentro: `README.md` (regole e struttura del Foglio), `DIARIO.md` (una riga per modifica, la più recente in alto), `docs/ISTRUZIONI.md` (installazione in circa 5 minuti), `apps-script/` (`Codice.gs`, `Index.html`, `appsscript.json`), `img/` (banner con le mascotte).
 - Foglio Google **Bar Avionici**: unica fonte dei dati. Il riferimento al Foglio sta nel README della repo privata `bar-avionici`; non copiarlo in questo registro.
-- App web Google Apps Script collegata al Foglio: ognuno entra con nome e PIN di 4 cifre e vede solo il proprio saldo; area responsabile con PIN separato; area spesa in sola lettura (magazzino e cassa) per il secondo responsabile, con PIN proprio (funziona anche il PIN amministratore). Stato al 20/12/2026 dal DIARIO: Foglio creato con 37 nomi di prova (Collega 01…37), app pubblicata in versione 1, poi versione 2 (testata con mascotte) e versione 3 (area spesa).
+- App web Google Apps Script collegata al Foglio: ognuno entra con nome e PIN di 4 cifre e vede solo il proprio saldo; area responsabile con PIN separato; area spesa in sola lettura (magazzino e cassa) per il secondo responsabile, con PIN proprio (funziona anche il PIN amministratore). Stato al 20/12/2026 dal DIARIO: Foglio creato con 37 nomi di prova (Collega 01…37), app pubblicata in versione 1, poi versione 2 (testata con mascotte), versione 3 (area spesa) e versione 4 (conferma grande al centro e registrazione più veloce).
 - Chat Muse dedicata: **Bar AVIO** (dal 20/12/2026).
 
 ## Regole del bar (dal README della repo bar)
@@ -21,7 +21,7 @@ Bar del reparto avionici (circa 37 persone, caffè e snack): credito prepagato, 
 ## Struttura
 Foglio in italiano (locale it_IT, Europe/Rome): le formule usano il punto e virgola. Schede: Impostazioni (parametri e intervalli denominati), Persone (nome, attivo, PIN cifrato, attivazione + formule di saldo/stato), Consumi (registrazioni app con prezzi storici e ID), Movimenti (ricariche), Acquisti (costo unitario in formula), Magazzino (teorico, soglie, conteggio fisico), Riepilogo (mese corrente per persona), Rendiconto (12 mesi, situazione di oggi, riquadro guadagno/perdita e costo reale del caffè).
 
-App (`apps-script/`): `Codice.gs` espone login con PIN (hash SHA-256 con sale nelle Script Properties, blocco dopo 5 tentativi errati), stato personale, registrazione e annullamento consumi, area responsabile (ricariche, acquisti, dati) e area spesa (`apiSpesaLogin`, `apiSpesaDati`, `apiSpesaLogout`: magazzino con soglie e cassa dal Rendiconto). `Index.html` è l'interfaccia per telefono. Il banner in testata viene dal file HTML `Sfondo` del progetto live o dall'URL in `SFONDO_URL`.
+App (`apps-script/`): `Codice.gs` espone login con PIN (hash SHA-256 con sale nelle Script Properties, blocco dopo 5 tentativi errati), stato personale, registrazione (risposta leggera {id, importo, ora}: l'app aggiorna subito il saldo e rilegge lo stato in sottofondo) e annullamento consumi, area responsabile (ricariche, acquisti, dati) e area spesa (`apiSpesaLogin`, `apiSpesaDati`, `apiSpesaLogout`: magazzino con soglie e cassa dal Rendiconto). `Index.html` è l'interfaccia per telefono. Il banner in testata viene dal file HTML `Sfondo` del progetto live o dall'URL in `SFONDO_URL`.
 
 ## Regole per i bot
 - Leggi prima: questo registro (`STATO.md`, ultime voci di `LOG.md`, questa scheda) e nella repo bar `README.md` e `AGENTS.md`.
