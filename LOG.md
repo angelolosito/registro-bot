@@ -67,3 +67,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetti/app-vendite-154/icona/icona-app-vendite-512.png, /mnt/project-files/icone/icona-app-vendite-512.png
 - Stato: finito
 - Note: stemma preso dal file WhatsApp "Background Removed.29.png" (sfondo già trasparente). Logo "Diavoli Rossi" nel file Gemini non usato: ha uno sfondo a scacchi finto
+
+### 2026-12-20 21:30 | claude | icona app vendite con Patch 1054 FH
+- Fatto: icona 512x512 rifatta con la Patch 1054 FH (render dal file Gemini d21c2f7c701061f6), scritta "1054 FH" in basso rimossa con inpainting, fondo nero
+- Dove: progetti/app-vendite-154/icona/icona-app-vendite-512.png, /mnt/project-files/icone/icona-app-vendite-512.png
+- Stato: finito
+- Note: il bordo inferiore della patch risulta tagliato (la scritta era nell'ultima fascia). Se serve la patch intera serve la foto originale in alta risoluzione
