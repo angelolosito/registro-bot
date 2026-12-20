@@ -13,3 +13,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetti/gestionale-calottino-154.md, STATO.md
 - Stato: finito
 - Note: scheda ricavata dalla lettura del Foglio Google e dello script nella cartella Drive "Calottino 154". Nessun dato personale dei soci riportato
+
+### 2026-12-20 15:20 | claude | correzione scheda Gestionale (quote)
+- Fatto: corretta la sezione Quote della scheda: lo storico fino al 18/12/2026 è nel foglio "QUOTE CALOTTINO 2026" e il foglio Quote del Gestionale registra solo i pagamenti dal 19/12; tolta la voce "quote vuote" dalle cose aperte
+- Dove: progetti/gestionale-calottino-154.md, STATO.md
+- Stato: finito
+- Note: errore mio, avevo letto il foglio Quote vuoto come mancanza. Resta da chiarire quale app scrive "da app" nelle Vendite

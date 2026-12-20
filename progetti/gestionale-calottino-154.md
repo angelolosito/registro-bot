@@ -39,7 +39,10 @@ Le righe di esempio nei fogli sono marcate "ESEMPIO – cancellare".
 - Nel foglio Vendite c'è almeno una riga con nota "da app #app-…": esiste quindi un secondo canale di inserimento oltre al modulo. Da chiarire con il proprietario quale sia.
 
 ## Quote
-10 € al mese, con pagamento mensile, trimestrale, semestrale o annuale. I pagamenti arrivano sulla colletta PayPal "Calottino 3" o in contanti. Il vecchio registro era il file Excel "QUOTE CALOTTINO 2026", ora superato dal foglio Quote del Gestionale. Il foglio Soci calcola il dovuto: debito al 18/12/2026 più 10 € al mese da gennaio 2027.
+10 € al mese, con pagamento mensile, trimestrale, semestrale o annuale. I pagamenti arrivano sulla colletta PayPal "Calottino 3" o in contanti.
+- **Storico fino al 18/12/2026**: Foglio Google "QUOTE CALOTTINO 2026" (schede 2025 e 2026, una colonna per mese, più quota annuale, quote bar, altri debiti, totale da saldare, kit iscrizione). Il debito al 18/12/2026 di ogni socio è stato portato nel foglio Soci.
+- **Dal 19/12/2026**: i nuovi pagamenti si registrano nel foglio Quote del Gestionale; il foglio Soci calcola il dovuto (debito al 18/12 più 10 € al mese da gennaio 2027) e il residuo. Il foglio Quote può quindi essere vuoto o quasi finché non arrivano pagamenti nuovi: non è un errore.
+- Il vecchio Excel "QUOTE CALOTTINO 2026" è superato.
 
 ## Regole per i bot
 - Si scrive solo sul Foglio Google del Gestionale, mai su Excel o copie. Non cancellare righe: per correggere un errore aggiungi una riga di correzione e scrivilo nel log.
@@ -48,6 +51,5 @@ Le righe di esempio nei fogli sono marcate "ESEMPIO – cancellare".
 - Niente chiavi, password o token in nessun file.
 
 ## Cose aperte
-- Capire quale sia il canale "app" che scrive nelle Vendite.
+- Chiarire quale app scrive nelle Vendite con la nota "da app #app-…": lo script v2 scrive "da modulo", quindi la nota viene da un'altra versione o da un'altra app. Esiste anche la pagina "Cruscotto Calottino 154" (solo lettura del gestionale).
 - Compilare i costi dei prodotti (celle gialle vuote nel foglio Prodotti) e i saldi iniziali di Contanti e PayPal nel Riepilogo.
-- Il foglio Quote era ancora vuoto al 20/12/2026: da registrare i pagamenti ricevuti dopo il 18/12.

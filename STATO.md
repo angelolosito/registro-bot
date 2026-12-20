@@ -13,4 +13,4 @@ Ultimo aggiornamento: 2026-12-20
 ## Cose aperte
 - Collegare ChatGPT e Muse a questo repository (lettura e scrittura).
 - Scrivere nelle istruzioni personalizzate di ogni bot la regola "leggi prima, scrivi dopo".
-- Gestionale: chiarire il canale "app" che scrive nelle Vendite; compilare costi prodotti e saldi iniziali; registrare le quote pagate dopo il 18/12.
+- Gestionale: chiarire quale app scrive nelle Vendite ("da app"); compilare costi prodotti e saldi iniziali.
