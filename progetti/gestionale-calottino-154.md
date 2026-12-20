@@ -38,7 +38,16 @@ Le righe di esempio nei fogli sono marcate "ESEMPIO – cancellare".
 - I titoli delle domande non vanno cambiati dopo l'installazione, altrimenti lo script non riconosce le risposte.
 
 ## App vendite 154
-Il progetto Google Apps Script “App vendite 154” scrive le note «da app #…» in Vendite. La funzione `prodotti154_` legge il catalogo da Prodotti a ogni caricamento. Per nuovi articoli, prezzi e scorte basta aggiornare il foglio. Senza foto dedicata, l'app usa un'icona predefinita. Il kit iscrizione è configurato separatamente.
+Web app Google Apps Script "App vendite 154" (account del proprietario), sempre lo stesso link /exec: Vendi, Carico, Quote, Ultime (con annulla). Scrive in Vendite e Quote con la nota «da app #…». Legge a ogni apertura i fogli Prodotti e Soci, quindi prodotti, prezzi, ordine, foto e soci si cambiano dal foglio senza toccare il codice. Versione pubblicata: 12 (20/12/2026 17:08).
+- **Catalogo**: solo i prodotti decisi dal proprietario (cartella Drive "Immagini copertina") più gli articoli del kit iscrizione. Prodotti senza prezzo compaiono come "prezzo da inserire" e non si possono vendere; quelli solo del kit (Patch di gruppo) sono nascosti in Vendi.
+- **Colonne di Prodotti usate dall'app**: X "Foto (link Drive)", Y "Categoria" (Patch, Abbigliamento, Gadget), Z "Ordine" (posizione dentro la categoria). In Vendi le sezioni sono a tendina in quest'ordine: Patch, Abbigliamento, Gadget, Kit iscrizione.
+- **Foto**: devono essere leggere, 200×200 px JPEG di circa 5 KB con il prodotto al centro. Stanno nella cartella Drive "Foto app (piccole)" dentro "Calottino 154". Mai foto grandi né foto incollate nel codice.
+- **Velocità**: il telefono tiene in memoria l'ultimo catalogo e lo mostra subito, poi aggiorna in sottofondo ("Aggiorna giacenze" forza il ricaricamento). Le foto restano in cache 6 ore; la funzione `attivaVelocita` (da lanciare una volta dall'editor, serve l'autorizzazione del proprietario) crea un aggiornamento automatico ogni 10 minuti.
+- **Prodotto speciale**: PERSONALIZZ "Personalizzazione (modifica)", 3 € interno ed esterno, senza giacenza.
+- **Kit iscrizione**: maglietta rossa + maglietta nera (con taglia) + patch di gruppo, registrato come Omaggio.
+- **Widget**: endpoint senza PIN `?azione=wprodotti / wvendi / wannulla` per il widget Android nell'app Claude (solo Interno/Esterno, venditore fisso).
+- Codice sorgente: nella cartella del progetto Claude (kit-gestione/app-vendite). PIN e venditori sono nella configurazione dello script: il PIN non va scritto qui.
+- Per pubblicare una modifica al codice: incollare il codice nell'editor, salvare, Esegui il deployment > Gestisci deployment > matita > Nuova versione. Il link non cambia.
 
 ## Quote
 - Per i pagamenti dal 19/12/2026 usare Quote. Selezionare Quota mensile e indicare da 1 a 12 mensilità a 10 € ciascuna. Iscrizione una sola volta all'ingresso, 30 € per entrambe le categorie, mesi vuoti. Pagamenti tramite PayPal o contanti.
