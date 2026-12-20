@@ -6,9 +6,9 @@ Scheda di progetto per tutti i bot. Il dettaglio di cosa è stato fatto e quando
 Bar del reparto avionici (circa 37 persone, caffè e snack): credito prepagato, consumi registrati dal telefono, rendiconto mensile e scorte. La cassa del bar è separata da quella del Calottino 154.
 
 ## Dove sta
-- Repo codice e documenti: `angelolosito/bar-avionici` (privata). Dentro: `README.md` (regole e struttura del Foglio), `docs/ISTRUZIONI.md` (installazione in circa 5 minuti), `apps-script/` (`Codice.gs`, `Index.html`, `appsscript.json`), `img/` (banner con le mascotte).
+- Repo codice e documenti: `angelolosito/bar-avionici` (privata). Dentro: `README.md` (regole e struttura del Foglio), `DIARIO.md` (una riga per modifica, la più recente in alto), `docs/ISTRUZIONI.md` (installazione in circa 5 minuti), `apps-script/` (`Codice.gs`, `Index.html`, `appsscript.json`), `img/` (banner con le mascotte).
 - Foglio Google **Bar Avionici**: unica fonte dei dati. Il riferimento al Foglio sta nel README della repo privata `bar-avionici`; non copiarlo in questo registro.
-- App web Google Apps Script collegata al Foglio: ognuno entra con nome e PIN di 4 cifre e vede solo il proprio saldo; area responsabile con PIN separato.
+- App web Google Apps Script collegata al Foglio: ognuno entra con nome e PIN di 4 cifre e vede solo il proprio saldo; area responsabile con PIN separato; area spesa in sola lettura (magazzino e cassa) per il secondo responsabile, con PIN proprio (funziona anche il PIN amministratore). Stato al 20/12/2026 dal DIARIO: Foglio creato con 37 nomi di prova (Collega 01…37), app pubblicata in versione 1, poi versione 2 (testata con mascotte) e versione 3 (area spesa).
 - Chat Muse dedicata: **Bar AVIO** (dal 20/12/2026).
 
 ## Regole del bar (dal README della repo bar)
@@ -21,11 +21,11 @@ Bar del reparto avionici (circa 37 persone, caffè e snack): credito prepagato, 
 ## Struttura
 Foglio in italiano (locale it_IT, Europe/Rome): le formule usano il punto e virgola. Schede: Impostazioni (parametri e intervalli denominati), Persone (nome, attivo, PIN cifrato, attivazione + formule di saldo/stato), Consumi (registrazioni app con prezzi storici e ID), Movimenti (ricariche), Acquisti (costo unitario in formula), Magazzino (teorico, soglie, conteggio fisico), Riepilogo (mese corrente per persona), Rendiconto (12 mesi, situazione di oggi, riquadro guadagno/perdita e costo reale del caffè).
 
-App (`apps-script/`): `Codice.gs` espone login con PIN (hash SHA-256 con sale nelle Script Properties, blocco dopo 5 tentativi errati), stato personale, registrazione e annullamento consumi, area responsabile (ricariche, acquisti, dati). `Index.html` è l'interfaccia per telefono. Il banner in testata viene dal file HTML `Sfondo` del progetto live o dall'URL in `SFONDO_URL`.
+App (`apps-script/`): `Codice.gs` espone login con PIN (hash SHA-256 con sale nelle Script Properties, blocco dopo 5 tentativi errati), stato personale, registrazione e annullamento consumi, area responsabile (ricariche, acquisti, dati) e area spesa (`apiSpesaLogin`, `apiSpesaDati`, `apiSpesaLogout`: magazzino con soglie e cassa dal Rendiconto). `Index.html` è l'interfaccia per telefono. Il banner in testata viene dal file HTML `Sfondo` del progetto live o dall'URL in `SFONDO_URL`.
 
 ## Regole per i bot
 - Leggi prima: questo registro (`STATO.md`, ultime voci di `LOG.md`, questa scheda) e nella repo bar `README.md` e `AGENTS.md`.
-- Dopo ogni modifica: commit nella repo toccata e voce in `LOG.md` di questo registro; `STATO.md` solo se cambia una decisione o si chiude una cosa aperta.
+- Dopo ogni modifica: commit nella repo toccata, riga in cima a `DIARIO.md` nella repo bar e voce in `LOG.md` di questo registro; `STATO.md` solo se cambia una decisione o si chiude una cosa aperta.
 - Non scrivere mai nelle repo PIN, hash, sale, token, il link dell'app web né dati personali dei colleghi (nomi reali, saldi, esportazioni del Foglio).
 - Non sovrascrivere le colonne con formule (Persone E:I, Consumi G, Acquisti G, Magazzino, Riepilogo, Rendiconto).
 - Il responsabile non vuole fare niente a mano: automatizza con formule o con l'app, lasciando a lui solo i passaggi che Google richiede (autorizzazioni, nuovo deployment).
@@ -33,6 +33,6 @@ App (`apps-script/`): `Codice.gs` espone login con PIN (hash SHA-256 con sale ne
 - Prima di modificare la logica dei PIN o dei saldi: controllare `stato_()`, `apiLogin()` e `apiRegistra()` in `Codice.gs`.
 
 ## Cose aperte
-- Automazioni dichiarate nel README della repo bar (rendiconto mensile il 1° verso le 8:40; controllo scorte il lunedì verso le 8:40): in `Codice.gs` in repo non compaiono funzioni di trigger o di invio. Verificare se vivono solo nel progetto Apps Script live o se mancano.
+- Automazioni: README e DIARIO della repo bar dicono programmati il rendiconto mensile (1° verso le 8:40) e il controllo scorte (lunedì verso le 8:40), ma in `Codice.gs` in repo non compaiono funzioni di trigger o di invio. Verificare nel progetto Apps Script live quali trigger esistono e quali funzioni chiamano; se le funzioni vivono solo nel live, versionarle in repo.
 - File HTML `Sfondo` (banner) presente nel progetto live secondo il README, non nella cartella `apps-script/` in repo: il codice lo tollera (`sfondoInterno_` con try/catch) e `SFONDO_URL` può sostituirlo. Decidere se versionarlo o lasciare `img/banner.webp` + `SFONDO_URL`.
-- Installazione da confermare dal proprietario: deployment pubblicato, PIN amministratore impostato, prova veloce di `docs/ISTRUZIONI.md` eseguita e ripulita.
+- Da fare nel Foglio (proprietario): sostituire i 37 nomi di prova con i nomi veri (solo nel Foglio, mai in repo); confermare PIN amministratore e PIN area spesa impostati dai menu; prova veloce di `docs/ISTRUZIONI.md` eseguita e ripulita.

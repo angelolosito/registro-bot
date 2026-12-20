@@ -79,3 +79,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (AGENTS.md, CLAUDE.md); chat Muse "Bar AVIO"
 - Stato: da continuare
 - Note: nessuna modifica a Foglio Google, codice app o deployment in questa voce. Da verificare: automazioni del README senza funzioni trigger in Codice.gs in repo; file Sfondo live non in repo (il codice lo tollera); installazione/deployment e PIN amministratore da confermare dal proprietario. Cassa del bar separata da Calottino 154
+
+### 2026-12-20 22:24 | muse | Bar AVIO: allineamento a DIARIO e area spesa
+- Fatto: durante la lettura di Muse, Claude ha pubblicato nella repo bar i commit 62b4a9e (DIARIO.md e regola fissa di aggiornamento repo) e 1f78ff3 (area spesa per il secondo responsabile, app versione 3). Muse ha riletto DIARIO, README e codice aggiornati, allineato la scheda `progetti/bar-avionici.md` e la riga Bar AVIO in STATO.md; nella repo bar (commit 3e2ba4b) aggiunte la regola di coordinamento con questo registro in AGENTS.md/CLAUDE.md e la riga Muse in DIARIO.md
+- Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (AGENTS.md, CLAUDE.md, DIARIO.md)
+- Stato: da continuare
+- Note: dal DIARIO risultano Foglio creato con 37 nomi di prova, app pubblicata (v1-v3) e automazioni programmate; resta da verificare nel live quali trigger/funzioni eseguono rendiconto e controllo scorte, perché in Codice.gs in repo non compaiono funzioni trigger/invio. Nessuna modifica a Foglio, codice app o deployment da parte di Muse
