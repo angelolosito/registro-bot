@@ -31,3 +31,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: questo repository; chat Muse "Calottino 154 – registro-bot"
 - Stato: finito
 - Note: in quella chat Muse gestisce il calottino 154 con la regola "leggi prima, scrivi dopo". Nessuna modifica al Foglio Google in questa voce
+
+### 2026-12-20 14:57 | chatgpt | storico quote e nuovi pagamenti
+- Fatto: confrontati allegato, prospetti Drive e residui letti dall'app. Integrati i saldi confermati di Drive e verificati tutti i soci. Segnalate due incongruenze storiche tra mesi e subtotali.
+- Dove: Gestionale Calottino 154, Archivio quote 2025, Situazione quote 2026, Quote e LEGGIMI.
+- Stato: finito
+- Note: nessun movimento di cassa generato. Script invariato. Il riporto 2025 è già incluso nel 2026. Per i nuovi versamenti usare da 1 a 12 mesi oppure iscrizione una tantum.
