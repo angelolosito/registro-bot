@@ -41,10 +41,10 @@ Le righe di esempio nei fogli sono marcate "ESEMPIO – cancellare".
 Il progetto Google Apps Script “App vendite 154” scrive le note «da app #…» in Vendite. La funzione `prodotti154_` legge il catalogo da Prodotti a ogni caricamento. Per nuovi articoli, prezzi e scorte basta aggiornare il foglio. Senza foto dedicata, l'app usa un'icona predefinita. Il kit iscrizione è configurato separatamente.
 
 ## Quote
-10 € al mese, con pagamento mensile, trimestrale, semestrale o annuale. I pagamenti arrivano sulla colletta PayPal "Calottino 3" o in contanti.
-- **Storico fino al 18/12/2026**: Foglio Google "QUOTE CALOTTINO 2026" (schede 2025 e 2026, una colonna per mese, più quota annuale, quote bar, altri debiti, totale da saldare, kit iscrizione). Il debito al 18/12/2026 di ogni socio è stato portato nel foglio Soci.
-- **Dal 19/12/2026**: i nuovi pagamenti si registrano nel foglio Quote del Gestionale; il foglio Soci calcola il dovuto (debito al 18/12 più 10 € al mese da gennaio 2027) e il residuo. Il foglio Quote può quindi essere vuoto o quasi finché non arrivano pagamenti nuovi: non è un errore.
-- Il vecchio Excel "QUOTE CALOTTINO 2026" è superato.
+- Per i pagamenti dal 19/12/2026 usare Quote. Selezionare Quota mensile e indicare da 1 a 12 mensilità a 10 € ciascuna. Iscrizione una sola volta all'ingresso, 30 € per entrambe le categorie, mesi vuoti. Pagamenti tramite PayPal o contanti.
+- Il foglio calcola l'importo per gli inserimenti manuali. App vendite 154 scrive l'importo direttamente. Controllare le iscrizioni duplicate evidenziate.
+- Archivio quote 2025 e Situazione quote 2026 conservano lo storico confermato al 18/12/2026. Il riporto 2025 è già compreso nel 2026 e nel saldo iniziale Soci, colonna O. Non registrare questi saldi come incassi. Le colonne mensili e bar servono solo per consultazione.
+- I residui correnti sono in Soci. La maturazione mensile riparte da gennaio 2027 per i soci già presenti. Il vecchio Excel è superato.
 
 ## Regole per i bot
 - Si scrive solo sul Foglio Google del Gestionale, mai su Excel o copie. Non cancellare righe: per correggere un errore aggiungi una riga di correzione e scrivilo nel log.
