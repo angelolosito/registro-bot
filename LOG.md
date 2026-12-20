@@ -37,3 +37,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154, Archivio quote 2025, Situazione quote 2026, Quote e LEGGIMI.
 - Stato: finito
 - Note: nessun movimento di cassa generato. Script invariato. Il riporto 2025 è già incluso nel 2026. Per i nuovi versamenti usare da 1 a 12 mesi oppure iscrizione una tantum.
+
+### 2026-12-20 15:03 | muse | correzioni Gestionale (4 punti critici)
+- Fatto: (1) cancellato il contenuto della riga ESEMPIO in Vendite, che contava 20 € nei totali (fondo ora 10 €, solo la vendita da app); (2) attivati i menu a tendina: codici prodotto, tipo cliente, metodi, socio, tipo quota, categorie e conti, categoria/stato/kit in Soci (avviso senza blocco, per non fermare app e script); (3) protezioni con avviso sulle celle calcolate di Vendite, Prodotti, Carichi, Soci, Progetti e Riepilogo; (4) costo in Vendite ora calcolato alla data della vendita (costo medio dai Carichi fino a quella data, altrimenti costo stimato), così i margini passati non cambiano con carichi successivi
+- Dove: Gestionale Calottino 154 (Vendite, Quote, Carichi, Prima nota, Soci, Prodotti, Progetti, Riepilogo)
+- Stato: finito
+- Note: su richiesta del proprietario Muse aggiorna sempre questo registro dopo ogni lavoro sul calottino 154. Dati nel foglio ancora fittizi, in attesa di approvazione del capo; costi e saldi reali restano da compilare dopo l'approvazione. Verifiche Muse in workspace calottino-154 (verifica-funzionamento.md)
