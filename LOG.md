@@ -183,3 +183,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (DIARIO.md)
 - Stato: da continuare
 - Note: nessuna modifica Muse a Foglio, codice o deployment. Si implementa la fase 0 solo su richiesta del proprietario: colonne Persone J/K (telefono/consenso, solo Foglio), pulsante wa.me in area responsabile, trigger email 1° e 9 del mese
+
+### 2026-12-21 19:42 | claude | Foto app Patch FBS e Spilla 154
+- Fatto: foto ritagliate 200×200 JPEG (8 KB e 6 KB) caricate in Drive "Foto app (piccole)" e collegate in Prodotti X38 (Patch FBS, id 14TNdHs47kAM9pmBKT2qx9bfnOnZYwo4g) e X39 (Spilla 154, id 1GMmuUIo2cU4PTt6_kkARRjhaXDffrsfi).
+- Dove: Gestionale, foglio Prodotti col. X; Drive cartella Foto app (piccole).
+- Stato: finito
+- Note: nessuna modifica al codice dell'app.
