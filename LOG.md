@@ -116,3 +116,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Foglio Bar Avionici (Movimenti A2:F2); bar-avionici (README, DIARIO)
 - Stato: finito
 - Note: i nomi non presenti in Persone contano nella cassa ma non nei saldi personali
+
+### 2026-12-21 15:48 | claude | Bar AVIO: budget iniziale +5,50 €
+- Fatto: aggiunta in Movimenti A3 una seconda voce "Budget iniziale" da 5,50 € (budget totale 153,50 €); cassa attuale 6,33 €
+- Dove: Foglio Bar Avionici (Movimenti A3:F3); bar-avionici (DIARIO)
+- Stato: finito
+- Note: nessuna
