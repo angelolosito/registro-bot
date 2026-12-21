@@ -110,3 +110,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Stato: da continuare
 - Note: codice app da incollare nell'editor e pubblicare come nuova versione. Quantità in pezzi degli snack non note (costo medio snack a 0 finché non si inseriscono). Cassa -147,17 € perché non ci sono ancora ricariche registrate
 
+
+### 2026-12-21 15:50 | claude | Bar AVIO: budget iniziale in cassa
+- Fatto: registrato in Movimenti il budget iniziale del bar (148,00 €, nome "Budget iniziale", non assegnato a nessun collega). Cassa attuale da −147,17 € a 0,83 €
+- Dove: Foglio Bar Avionici (Movimenti A2:F2); bar-avionici (README, DIARIO)
+- Stato: finito
+- Note: i nomi non presenti in Persone contano nella cassa ma non nei saldi personali
