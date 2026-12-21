@@ -201,3 +201,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Prodotti H23:I23.
 - Stato: finito
 - Note: zaino, borraccia e borsone restano senza prezzo (standby).
+
+### 2026-12-21 19:50 | claude | Bar AVIO: PIN nascosti con pallini
+- Fatto: campi PIN amministratore e area spesa ora type=password con tastiera numerica (pallini mentre si digita); il PIN personale usava già i pallini
+- Dove: bar-avionici (apps-script/Index.html, DIARIO)
+- Stato: da continuare
+- Note: da pubblicare come nuova versione dell'app
