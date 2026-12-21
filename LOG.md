@@ -195,3 +195,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, foglio Prodotti col. H/I.
 - Stato: finito
 - Note: restano senza prezzo (non in locandina, tenuti): PATCH-1054, ZAINO, BORRACCIA, BORSONE. PATCH-GRUPPO senza prezzo perché solo kit.
+
+### 2026-12-21 19:47 | claude | Prezzo patch 1054
+- Fatto: PATCH-1054 a 8/10 € su indicazione del proprietario.
+- Dove: Gestionale, Prodotti H23:I23.
+- Stato: finito
+- Note: zaino, borraccia e borsone restano senza prezzo (standby).
