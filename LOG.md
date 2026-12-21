@@ -134,3 +134,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Foglio Bar Avionici (Acquisti C19:F19); bar-avionici (DIARIO)
 - Stato: finito
 - Note: nessuna
+
+### 2026-12-21 16:29 | chatgpt | Locandina prodotti 154
+- Fatto: nuova impaginazione in due pagine A4 con prezzi interni ed esterni aggiornati. Esclusi zaino, borraccia e borsone dalla locandina.
+- Dove: PDF e due PNG in chat.
+- Stato: finito
+- Note: maglietta rossa illustrata in attesa di foto. Gestionale e app invariati.
