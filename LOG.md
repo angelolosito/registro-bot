@@ -128,3 +128,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Foglio Bar Avionici (Consumi A2:F8, H2:K8); bar-avionici (DIARIO)
 - Stato: finito
 - Note: nessun nome nel registro
+
+### 2026-12-21 15:51 | claude | Bar AVIO: quadratura cassa a 5,50 €
+- Fatto: su richiesta del proprietario cassa portata a 5,50 €; differenza di 0,83 € aggiunta alla riga acqua in Acquisti (4,00 → 4,83 €)
+- Dove: Foglio Bar Avionici (Acquisti C19:F19); bar-avionici (DIARIO)
+- Stato: finito
+- Note: nessuna
