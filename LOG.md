@@ -159,3 +159,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: PDF e due PNG in chat. Nessun numero telefonico pubblicato su GitHub.
 - Stato: finito
 - Note: modifiche limitate alla locandina. Gestionale e app invariati.
+
+### 2026-12-21 19:21 | chatgpt | Locandina rossonera v4
+- Fatto: riordinati i quattro contatti su entrambe le pagine e verificati i collegamenti telefonici.
+- Dove: PDF e due PNG in chat.
+- Stato: finito
+- Note: nessuna variazione al resto della locandina.
