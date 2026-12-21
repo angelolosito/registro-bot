@@ -122,3 +122,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Foglio Bar Avionici (Movimenti A3:F3); bar-avionici (DIARIO)
 - Stato: finito
 - Note: nessuna
+
+### 2026-12-21 15:50 | claude | Bar AVIO: cancellati i consumi di prova
+- Fatto: su richiesta del proprietario cancellate le 7 registrazioni di prova in Consumi (2 persone); tutti i saldi a 0, nessun debito, cassa 6,33 €
+- Dove: Foglio Bar Avionici (Consumi A2:F8, H2:K8); bar-avionici (DIARIO)
+- Stato: finito
+- Note: nessun nome nel registro
