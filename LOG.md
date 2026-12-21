@@ -207,3 +207,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: bar-avionici (apps-script/Index.html, DIARIO)
 - Stato: da continuare
 - Note: da pubblicare come nuova versione dell'app
+
+### 2026-12-21 19:55 | claude | Bar AVIO: app versione 6 pubblicata
+- Fatto: pubblicata la versione 6 dallo stesso deployment (link invariato) dal Chrome del proprietario: accessori bar, spese per categoria, magazzino solo capsule, PIN admin/area spesa nascosti. Repo allineato al live (setFaviconUrl della versione 5, che mancava nel repo)
+- Dove: Apps Script "Bar Avionici"; bar-avionici (apps-script/Codice.gs, DIARIO)
+- Stato: finito
+- Note: per tutti i bot: prima di pubblicare confrontare il codice live con il repo; la versione 5 era stata pubblicata senza aggiornare il repo
