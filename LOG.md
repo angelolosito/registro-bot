@@ -146,3 +146,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: PDF e due PNG in chat.
 - Stato: finito
 - Note: prezzi invariati. Nessun intervento su gestionale o app.
+
+### 2026-12-21 16:58 | chatgpt | Contatti locandina rossonera v2
+- Fatto: aggiornati i contatti su entrambe le pagine e verificati i collegamenti telefonici.
+- Dove: PDF e due PNG in chat.
+- Stato: finito
+- Note: grafica e prezzi invariati. Nessun dato di contatto nel registro.
