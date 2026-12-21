@@ -140,3 +140,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: PDF e due PNG in chat.
 - Stato: finito
 - Note: maglietta rossa illustrata in attesa di foto. Gestionale e app invariati.
+
+### 2026-12-21 16:55 | chatgpt | Locandina prodotti 154 rossonera
+- Fatto: sfumatura dal rosso al nero su entrambe le pagine e miniatura della maglietta rossa rielaborata dalla foto fornita.
+- Dove: PDF e due PNG in chat.
+- Stato: finito
+- Note: prezzi invariati. Nessun intervento su gestionale o app.
