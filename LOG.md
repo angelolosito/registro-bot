@@ -177,3 +177,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154, fogli Prodotti (righe 9, 22, 25, 31, 38-39, col. Z) e Soci (M/O righe 5, 6, 8, 10, 11, 12, 31). App: nessuna modifica al codice (legge i fogli dal vivo).
 - Stato: finito
 - Note: residuo debiti al 18/12 ora 3.350 € (file Da saldare 3.560 € include ARIETE 210, uscito dal gruppo) meno il credito Carenzio. Mancano le foto di Patch FBS e Spilla 154.
+
+### 2026-12-21 19:31 | muse | Bar AVIO: promemoria fase 0 rimandata, registrazione completata
+- Fatto: il proprietario ha approvato la scheda di sistema della scrittura fermata nel riavvio del 20/12 (l'approvazione da sola non l'ha eseguita); Muse ha riletto le teste aggiornate dei branch, incluse le modifiche Claude del 21/12 (scontrini 18/12, budget iniziale 153,50 €, cassa quadrata a 5,50 €, pulizia consumi di prova, snack solo in euro e consumabili non ripartiti sul caffè), e ha registrato ora la decisione del 20/12: fase 0 promemoria scelta, attuazione rimandata ("per il momento lasciamo tutto così"). Scheda allineata anche su costi snack/consumabili e app da pubblicare
+- Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (DIARIO.md)
+- Stato: da continuare
+- Note: nessuna modifica Muse a Foglio, codice o deployment. Si implementa la fase 0 solo su richiesta del proprietario: colonne Persone J/K (telefono/consenso, solo Foglio), pulsante wa.me in area responsabile, trigger email 1° e 9 del mese
