@@ -165,3 +165,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: PDF e due PNG in chat.
 - Stato: finito
 - Note: nessuna variazione al resto della locandina.
+
+### 2026-12-21 19:30 | claude | Bar AVIO: snack solo in euro, caffè senza consumabili
+- Fatto: decisioni del proprietario: snack non contati a pezzi (niente magazzino snack, solo spesa in euro); materiale di consumo non ripartito sul costo del caffè finché il caffè è offerto. Adeguati Magazzino (solo capsule) e Rendiconto (M13:M15, M20, M24); app: magazzino senza righe vuote, area spesa "Capsule in magazzino"
+- Dove: Foglio Bar Avionici (Magazzino, Rendiconto L13:M24); bar-avionici (apps-script, README, DIARIO)
+- Stato: da continuare
+- Note: app da pubblicare come nuova versione. Quando Angelo dà il via alla ripartizione dei consumabili, rimettere M20 = IF(Magazzino!C2>0;M12+M16/Magazzino!C2;M12)
