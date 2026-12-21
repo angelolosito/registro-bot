@@ -103,3 +103,10 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: registro-bot (STATO.md, LOG.md); bar-avionici (DIARIO.md); chat Muse "Bar AVIO"
 - Stato: finito
 - Note: le schede di approvazione di sistema del connettore GitHub possono ancora comparire finché il proprietario non imposta le azioni di scrittura su "Consenti" nelle impostazioni del connettore; non sono richieste di permesso in chat
+
+### 2026-12-21 15:00 | claude | Bar AVIO: scontrini 18/12 e categoria Accessori bar
+- Fatto: registrate in Acquisti 18 righe degli scontrini del 18/12/2026 (147,17 € in tutto): materiale di consumo 59,55 € (Tosano 55,55 + acqua 4,00), snack 54,31 € (Action 8,08 + Esselunga 46,23 in riga unica), accessori bar 33,31 € (Action 29,06 + tagliere 4,25). Nuova categoria "Accessori bar": Rendiconto M17 somma Accessori bar + Altro. App: categoria nel modulo acquisti e riquadro "Spese registrate per categoria" nell'Area spesa
+- Dove: Foglio Bar Avionici (Acquisti A2:F19, Rendiconto L16:M17); bar-avionici (apps-script, README, DIARIO)
+- Stato: da continuare
+- Note: codice app da incollare nell'editor e pubblicare come nuova versione. Quantità in pezzi degli snack non note (costo medio snack a 0 finché non si inseriscono). Cassa -147,17 € perché non ci sono ancora ricariche registrate
+
