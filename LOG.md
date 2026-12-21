@@ -171,3 +171,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Foglio Bar Avionici (Magazzino, Rendiconto L13:M24); bar-avionici (apps-script, README, DIARIO)
 - Stato: da continuare
 - Note: app da pubblicare come nuova versione. Quando Angelo dà il via alla ripartizione dei consumabili, rimettere M20 = IF(Magazzino!C2>0;M12+M16/Magazzino!C2;M12)
+
+### 2026-12-21 19:40 | claude | Gestionale: prezzi locandina v4 e quote dal file Da saldare
+- Fatto: Prodotti allineato alla locandina v4: SCALDACOLLO 12/15, BERRETTO 13/15, PORTACASCO 40/45; TELO-MARE rinominato "Telo mare/palestra"; nuove righe 38 PATCH-FBS "Patch FBS" 8/10 (Patch, ordine 3) e 39 SPILLA-154 "Spilla 154" 5/8 (Gadget, ordine 15), soglia 5, senza foto; ordine patch (col. Z) PATCH-LD 1, PATCH-TRI 2, PATCH-FBS 3, PATCH-STORICA 4, PATCH-GRECIA 5, PATCH-85 6, PATCH-1054 7, PATCH-GRUPPO 8. Non rimossi zaino, borraccia, borsone, patch 1054. Soci col. O/M riallineati al file Drive "Quote Calottino 2026 – Da saldare (18-12-2026)" (colonna SALDATO, file non toccato): PESARESI 120→0 (saldato 120), PEDROLLI 120→0 (non assegnato al gruppo, standby), GIORGI 120→0 (pagato 40, 4 mesi), SCIOLA 180→0 (pagato 60, 6 mesi), VENTURA 60→0 (saldato 60), MEROLA V. 80→0 (aveva già pagato), CARENZIO 120→-60 (pagato 120 su 60 dovuti: 60 € a credito per il 2027, l'app lo mostra "in regola (+60 €)").
+- Dove: Gestionale Calottino 154, fogli Prodotti (righe 9, 22, 25, 31, 38-39, col. Z) e Soci (M/O righe 5, 6, 8, 10, 11, 12, 31). App: nessuna modifica al codice (legge i fogli dal vivo).
+- Stato: finito
+- Note: residuo debiti al 18/12 ora 3.350 € (file Da saldare 3.560 € include ARIETE 210, uscito dal gruppo) meno il credito Carenzio. Mancano le foto di Patch FBS e Spilla 154.
