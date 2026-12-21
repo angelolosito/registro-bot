@@ -189,3 +189,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, foglio Prodotti col. X; Drive cartella Foto app (piccole).
 - Stato: finito
 - Note: nessuna modifica al codice dell'app.
+
+### 2026-12-21 19:45 | claude | Prodotti: tutti i prezzi della locandina v4
+- Fatto: inseriti i prezzi (interno/esterno) dalla locandina rossonera v4: Patch storica 8/10, Maglietta verde 10/15, Patch Grecia 8/10, Telo mare/palestra 15/20, Sticker 85° 3/3, Penna 3/5, Sticker Lightning Driver 3/3, Patch 85° 10/15, Pantaloncino F-35 10/15, Occhiali da sole 5/5. Controllati tutti gli altri: coincidono con la locandina.
+- Dove: Gestionale, foglio Prodotti col. H/I.
+- Stato: finito
+- Note: restano senza prezzo (non in locandina, tenuti): PATCH-1054, ZAINO, BORRACCIA, BORSONE. PATCH-GRUPPO senza prezzo perché solo kit.

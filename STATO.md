@@ -21,7 +21,7 @@ Ultimo aggiornamento: 2026-12-20
 ## Cose aperte
 - Scrivere nelle istruzioni personalizzate di ogni bot la regola "leggi prima, scrivi dopo".
 - Gestionale: compilare costi prodotti e saldi iniziali.
-- Prezzi ancora da inserire per diversi prodotti nuovi (compaiono come "prezzo da inserire" nell'app).
+- Prezzi ancora da inserire solo per patch 1054, zaino, borraccia e borsone (non in locandina v4).
 - App: il proprietario deve lanciare una volta `attivaVelocita` dall'editor e autorizzare.
 - Vendita di prova (1 patch triangolare, 20/12) da cancellare quando il proprietario lo dice.
 - Bar AVIO: verificare nel progetto Apps Script live i trigger delle automazioni (rendiconto 1° del mese, controllo scorte lunedì) e le funzioni chiamate — in `Codice.gs` in repo non compaiono funzioni trigger/invio; nomi veri inseriti nel Foglio (37 attivi, verificati 20/12 sera), restano PIN amministratore/area spesa da confermare; promemoria pagamenti fase 0 scelta ma attuazione rimandata dal proprietario (si parte solo su sua richiesta; fase 1 WhatsApp Business solo con approvazione e opt-in); app con modifiche del 21/12 (snack in euro) da pubblicare come nuova versione; decidere il versionamento del file Sfondo.
