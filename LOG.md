@@ -152,3 +152,10 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: PDF e due PNG in chat.
 - Stato: finito
 - Note: grafica e prezzi invariati. Nessun dato di contatto nel registro.
+
+### 2026-12-21 19:18 | chatgpt | Locandina rossonera v3
+- Fatto: aggiunto il quarto referente (1LGT Sanarica) sulle due pagine e verificati i collegamenti telefonici. Ridotto il riquadro personalizzazione (3 €). Abbassato il logo sullo sfondo della maglietta rossa. Telo mare rinominato Telo mare/palestra e spostato tra gli accessori.
+- Prezzi interni/esterni in euro: scaldacollo 12/15, berretto 13/15, portacasco 40/45. Aggiunte le immagini di Patch FBS 8/10 e Spilla 154 5/8. Spilla e occhiali tra i gadget. Tolta la patch 1054 ore dalla locandina. Ordine patch: Lightning Driver, triangolare, FBS, storica, Grecia, 85°.
+- Dove: PDF e due PNG in chat. Nessun numero telefonico pubblicato su GitHub.
+- Stato: finito
+- Note: modifiche limitate alla locandina. Gestionale e app invariati.
