@@ -267,3 +267,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Soci riga 123, Quote righe 8-9.
 - Stato: da continuare
 - Note: mancano metodo di pagamento (Contanti/PayPal) e chi ha ricevuto: finché manca il metodo i due importi non entrano nei saldi di cassa. Reparto non indicato.
+
+### 2026-12-22 15:02 | muse | ordine maglie: pagato e ricevuto
+- Fatto: su indicazione del proprietario aggiornato il foglio "Ordine maglie Calottino" (Foglio1): create le colonne Ricevuto (J) e Note (K) senza toccare formule e risposte del modulo, e segnato ok in Pagato e Ricevuto per un socio che ha saldato e ritirato maglietta verde e lupetto del suo ordine. Verificato con rilettura: pagati 3 su 34 con ordine, ricevuti 1 su 34
+- Dove: Drive, foglio Ordine maglie Calottino, Foglio1
+- Stato: da continuare
+- Note: in attesa delle altre liste pagati/ricevuti dal proprietario. Nel registro solo aggregati, niente nomi con importi
