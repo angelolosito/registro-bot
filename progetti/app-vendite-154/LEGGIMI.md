@@ -1,8 +1,8 @@
 # App vendite 154 — codice
 
-- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione 15, 22/12/2026: **pronta ma non ancora pubblicata**. Online c'è la 14, recuperabile dalla storia di questo file (commit precedente).
+- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione 15, 22/12/2026: **online** dalle 22:35 (versione Google 17). La 14 (versione Google 16) si recupera dalla storia di questo file o da Gestisci deployment.
 - `sorgenti/`: i pezzi da cui si genera. `src/server.gs` (funzioni del server), `src/app.html` (l'app), `src/qr.html` (pagina QR e widget), `foto/foto.json` (3 foto incorporate di riserva), `npm/qr.min.js` (libreria QR). Per rigenerare: `cd sorgenti && python3 build.py` crea "App vendite 154.gs".
-- Pubblicazione della 15 (l'ordine conta, perché chiede un permesso in più su Drive): prima confronta il codice online con la 14 del repository; incolla `codice-completo.gs`, salva; esegui `prova` e autorizza; esegui `attivaVelocita`; solo dopo Esegui il deployment > Gestisci deployment > matita > Nuova versione > Esegui il deployment. Il link /exec non cambia.
+- Pubblicazione di una versione nuova (se chiede permessi in più l'ordine conta): prima confronta il codice online con quello del repository; incolla `codice-completo.gs`, salva; esegui `prova` e autorizza; esegui `attivaVelocita`; solo dopo Esegui il deployment > Gestisci deployment > matita > Nuova versione > Esegui il deployment. Il link /exec non cambia.
 - Link dell'app: https://script.google.com/macros/s/AKfycbyEx8Igys5oEjbTbmYQ2rpE2nOsAeANZjGXLSiUhI-ajq567S-AHi_hSwUcE_vy8Yu1/exec
 - Progetto Apps Script: https://script.google.com/home/projects/1XDS4fBt5VkxyMH-7h3yfyWfmi1hhUDVLrNAeuj1b8R_vr6GXbtx-_xRg/edit
 

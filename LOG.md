@@ -345,3 +345,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale; Drive, cartella Calottino 154; progetti/app-vendite-154/; progetti/gestionale-calottino-154.md; STATO.md.
 - Stato: da continuare
 - Note: provato prima su copie, poi ripetizione generale, poi file vero. Prima e dopo identici: PayPal 4.912,20 €, Contanti 0 €, quote incassate 285 €, quote da incassare 3.225 €, soci attivi 117, giacenze uguali. Controlli: 0 punti da sistemare. Backup: "BACKUP Gestionale Calottino 154 – 22-12-2026 prima delle evoluzioni". App v15: 65 prove su 65 con dati inventati; PDF e copia mensile da provare dal vivo.
+
+### 2026-12-22 22:40 | claude | App vendite v15 pubblicata
+- Fatto: pubblicata la v15 (versione Google 17, stesso link) con autorizzazione del proprietario. Prima della pubblicazione il codice online era identico alla v14 del repository; quello pubblicato è identico a `codice-completo.gs`. Eseguite `prova` (tutto ok, 51 righe ordine lette, cartelle raggiunte) e `attivaVelocita` (copia mensile il primo del mese alle 5).
+- Dove: Apps Script "App vendite 154"; progetti/app-vendite-154/LEGGIMI.md; progetti/gestionale-calottino-154.md; STATO.md.
+- Stato: finito
+- Note: app aperta in sola lettura: 106 pezzi da consegnare, 1.180 € da incassare, PayPal 4.912,20 €, Contanti 0 €, quote da saldare 3.225 €, Controlli a posto. Nessuna registrazione di prova fatta nel Gestionale vero. Da provare al primo uso: registrazione di un ordine, rendiconto PDF, prima copia mensile (1 gennaio).
