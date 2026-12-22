@@ -273,3 +273,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Drive, foglio Ordine maglie Calottino, Foglio1
 - Stato: da continuare
 - Note: in attesa delle altre liste pagati/ricevuti dal proprietario. Nel registro solo aggregati, niente nomi con importi
+
+### 2026-12-22 17:06 | claude | Soci CARACCIOLO e IENGO, richieste tagname
+- Fatto: CARACCIOLO: metodo PayPal sulle quote (Quote G8:G9), kit consegnato (Soci F123 Sì). Nuovo socio IENGO (Andrea) in Soci riga 124 (Altro, 01/12/2026, Attivo, kit Sì, debito iniziale 40 €) con iscrizione 30 € e dicembre 10 € in Quote righe 10-11: in regola. Richieste righe 8-9: tagname da trovare e consegnare a IENGO; tagname di TAGLIAFIERRO da rifare con gruppo sanguigno 0-.
+- Dove: Gestionale, Soci 123-124, Quote 8-11, Richieste 8-9.
+- Stato: da continuare
+- Note: metodo di pagamento di IENGO non indicato. I kit consegnati sono segnati solo in Soci: le magliette del kit non sono scalate dal magazzino (taglie non indicate).
