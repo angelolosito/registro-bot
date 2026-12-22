@@ -285,3 +285,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Quote, Vendite righe 7-8 e 10-12; STATO.md.
 - Stato: finito
 - Note: nuova regola del proprietario: se non è indicato, il pagamento è PayPal.
+
+### 2026-12-22 20:03 | muse | quote da saldare: allineamento al Gestionale
+- Fatto: su richiesta del proprietario allineato il file "Quote Calottino 2026 – Da saldare" ai pagamenti registrati nel Gestionale Quote al 22/12/2026: segnato un ulteriore saldo completo (SALDATO totale da 515 € a 565 €), aggiunta una riga per un nuovo socio di dicembre con iscrizione e mensilita' da pagare (totale da saldare da 3.560 € a 3.600 €, formule TOTALE estese alla nuova riga), sottotitolo aggiornato con la data di allineamento. Verificato con rilettura e confronto riga per riga con Soci: residui coerenti
+- Dove: Drive, file Quote Da saldare (scheda Da saldare)
+- Stato: da continuare
+- Note: segnalata al proprietario una riga del file senza corrispondenza in Soci da verificare; i nuovi soci gia' a residuo zero non sono stati aggiunti. Nel registro solo aggregati, niente nomi con importi
