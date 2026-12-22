@@ -213,3 +213,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Apps Script "Bar Avionici"; bar-avionici (apps-script/Codice.gs, DIARIO)
 - Stato: finito
 - Note: per tutti i bot: prima di pubblicare confrontare il codice live con il repo; la versione 5 era stata pubblicata senza aggiornare il repo
+
+### 2026-12-22 11:35 | claude | Taglie XS–XXL in Gestionale e app
+- Fatto: nuovo foglio "Taglie" nel Gestionale (scorta iniziale per taglia da compilare + giacenza per taglia calcolata da Vendite col. O e Carichi col. L, nuove colonne "Taglia" con menu XS–XXL). Prodotti L delle 8 righe con taglie ora = somma delle scorte del foglio Taglie. Codice app v14 pronto: scelta taglia dentro il tasto del prodotto (Vendi, Carico, Modifica), pezzi per taglia sui pulsanti, kit con taglia in colonna O; elenco taglie XS–XXL (tolto 3XL).
+- Dove: Gestionale (fogli Taglie, Vendite O, Carichi L, Prodotti L5-L7, L16-L18, L20, L33); progetti/app-vendite-154 (codice-completo.gs, sorgenti).
+- Stato: da continuare
+- Note: v14 non ancora pubblicata nell'editor Apps Script (Chrome non collegato). Finché non è pubblicata l'app v13 non chiede la taglia. Scorte per taglia da compilare.
