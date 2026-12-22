@@ -237,3 +237,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154, foglio Soci
 - Stato: da continuare
 - Note: App vendite 154 legge il foglio Soci a ogni apertura, quindi i nuovi soci compaiono in app senza modifiche allo script; nessuna modifica a codice o deployment. Restano da compilare grado e reparto dei due nuovi soci. Nel registro solo aggregati, niente nomi con importi
+
+### 2026-12-22 13:15 | muse | Gestionale: corretto cognome socio
+- Fatto: corretto in Soci (riga 122) il cognome di uno dei due soci aggiunti oggi, su rettifica del proprietario; dovuto e residuo invariati e verificati con rilettura
+- Dove: Gestionale Calottino 154, foglio Soci
+- Stato: finito
+- Note: l'app legge Soci a ogni apertura, quindi il nome corretto compare in app senza modifiche allo script
