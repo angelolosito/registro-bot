@@ -231,3 +231,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154, fogli Quote (riga di correzione) e Soci/Riepilogo (calcoli)
 - Stato: finito
 - Note: l'app legge gli stessi fogli, quindi anche in app il versato netto risulta 115 €; nello storico restano visibili registrazione originale e correzione con nota esplicativa. Nel registro solo aggregati, niente nomi con importi
+
+### 2026-12-22 13:13 | muse | Gestionale: aggiunti due soci
+- Fatto: su indicazione del proprietario aggiunti in Soci due nuovi membri iscritti a dicembre 2026 (righe 121-122, Attivo, kit non consegnato, debito iniziale con iscrizione e mensilità di dicembre, dovuto/residuo calcolati dalle formule esistenti). Verificato che il terzo nominativo indicato era già presente in Soci da novembre 2026 con dovuto coerente: nessuna duplicazione
+- Dove: Gestionale Calottino 154, foglio Soci
+- Stato: da continuare
+- Note: App vendite 154 legge il foglio Soci a ogni apertura, quindi i nuovi soci compaiono in app senza modifiche allo script; nessuna modifica a codice o deployment. Restano da compilare grado e reparto dei due nuovi soci. Nel registro solo aggregati, niente nomi con importi
