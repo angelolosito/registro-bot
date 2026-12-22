@@ -297,3 +297,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Drive, file Quote Da saldare (scheda Da saldare, colonna I)
 - Stato: da continuare
 - Note: in attesa di chiarimento del proprietario sulla riga senza corrispondenza in Soci. Nel registro solo aggregati, niente nomi con importi
+
+### 2026-12-22 20:05 | muse | quote da saldare: residuo nella stessa colonna
+- Fatto: su indicazione del proprietario rimossa la colonna aggiuntiva appena creata e sistemata la colonna esistente "Totale da saldare": ora ogni riga calcola MAX(componenti-SALDATO;0), chi ha saldato tutto risulta a zero e il TOTALE e' il residuo vero da incassare, 3.435 €. Verificato con rilettura
+- Dove: Drive, file Quote Da saldare (scheda Da saldare, colonna F)
+- Stato: da continuare
+- Note: resta aperto il chiarimento sulla riga senza corrispondenza in Soci (210 €). Nel registro solo aggregati, niente nomi con importi
