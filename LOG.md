@@ -309,3 +309,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Apps Script "App vendite 154"; Gestionale; progetti/app-vendite-154/.
 - Stato: da continuare
 - Note: pulizia chiesta dal proprietario, backup fatto prima ("BACKUP Gestionale Calottino 154 – 22-12-2026 prima della pulizia"). Saldi prima e dopo: Contanti 115 €, PayPal 170 €, fondo 285 €. Le 8 righe di Vendite risultavano già tolte prima della pulizia: chiesto al proprietario se ripristinarle. Manca il saldo iniziale PayPal. Da oggi nel registro solo aggregati. L'annullo dall'app v14 non è stato provato dal vivo.
+
+### 2026-12-22 20:10 | claude | Vendite riparte da zero
+- Fatto: il proprietario ha deciso di non ripristinare le 8 righe tolte da Vendite il 22/12: il foglio parte vuoto.
+- Dove: Gestionale, Vendite.
+- Stato: finito
+- Note: anche i kit omaggio che erano in quelle righe non risultano scalati dal magazzino.
