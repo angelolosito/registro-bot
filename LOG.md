@@ -261,3 +261,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Richieste righe 6-7.
 - Stato: finito
 - Note: —
+
+### 2026-12-22 14:58 | claude | Nuovo socio CARACCIOLO
+- Fatto: aggiunto CARACCIOLO (Luigi) in Soci riga 123 (Altro, assegnato 01/12/2026, Attivo, kit No, debito iniziale 40 € = iscrizione 30 + dicembre 10) e registrati in Quote righe 8-9 iscrizione 30 € e 1 mensilità 10 € del 22/12/2026. Residuo 0, in regola.
+- Dove: Gestionale, Soci riga 123, Quote righe 8-9.
+- Stato: da continuare
+- Note: mancano metodo di pagamento (Contanti/PayPal) e chi ha ricevuto: finché manca il metodo i due importi non entrano nei saldi di cassa. Reparto non indicato.
