@@ -327,3 +327,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Prodotti righe 7 e 40-42, Taglie righe 9 e 13.
 - Stato: da continuare
 - Note: prezzo del Lupetto vecchio modello provvisorio, uguale al Lupetto (18/25 €), da confermare. Soglia di riordino lasciata vuota perché è a esaurimento.
+
+### 2026-12-22 20:22 | claude | Altre giacenze e saldo contanti
+- Fatto: su indicazione del proprietario scorta iniziale: portacasco 0, litografia piccola 50, litografia grande 50, borsone 0, borraccia 0. Saldo iniziale Contanti a 0 per il momento. Confermato dal proprietario che la cifra della colletta PayPal è al netto dei prelievi.
+- Dove: Gestionale, Prodotti colonna L (righe 9, 14, 15, 24, 27), Riepilogo C7.
+- Stato: da continuare
+- Note: ancora da contare (forse domani): maglietta nera F-35, maglietta verde, felpa, coin, patch di gruppo, storica, Grecia, 1054, sticker 85°, sticker Lightning Driver, zaino.
