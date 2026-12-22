@@ -243,3 +243,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154, foglio Soci
 - Stato: finito
 - Note: l'app legge Soci a ogni apertura, quindi il nome corretto compare in app senza modifiche allo script
+
+### 2026-12-22 13:24 | muse | Gestionale: registrazione quote unificata
+- Fatto: su richiesta esplicita del proprietario la registrazione da app del 21/12/2026 corretta in un'unica riga da 115 € (nota con traccia della correzione) e rimossa la riga di correzione da -5 € aggiunta in precedenza, così in app non compaiono più i 5 € mai versati. Verificato: Soci versato 115 €, dovuto 115 €, residuo 0; saldo Contanti invariato a 125 €
+- Dove: Gestionale Calottino 154, foglio Quote
+- Stato: finito
+- Note: eccezione alla regola di non cancellare righe, decisa dal proprietario per questa registrazione; la traccia resta nella nota della riga e in questo log. Nel registro solo aggregati, niente nomi con importi
