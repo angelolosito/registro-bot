@@ -315,3 +315,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Vendite.
 - Stato: finito
 - Note: anche i kit omaggio che erano in quelle righe non risultano scalati dal magazzino.
+
+### 2026-12-22 20:17 | claude | Conta di magazzino e saldo PayPal iniziale
+- Fatto: inserita come scorta iniziale la conta di magazzino del 22/12 data dal proprietario. Per taglia (foglio Taglie): Maglietta nera S12 M14 L10 XL11 XXL13, Maglietta rossa S14 M14 L13 XL15 XXL20, Lupetto (vecchio modello) M4, Pantalone tuta L9 XL7, Pantaloncino F-35 S16 M15 L12 XL12. In Prodotti: scaldacollo 58, berretto 58, cappellino 21, spilla 50, telo 78, occhiali 231, lanyard 56, Lightning Driver 48, portachiavi 97, triangolare 87, penna 54, patch 85° 58, patch FBS 33. Nuovi prodotti PATCH-REDAIR (14) e PATCH-5000 (7), senza prezzo e foto. Saldo iniziale PayPal: colletta "Calottino 3" 4.912,20 € meno 285 € già registrati in Quote = 4.627,20 € (Riepilogo C8), saldo reale in D17, differenza 0. Una quota da 115 € passata da Contanti a PayPal perché risulta versata nella colletta il 22/12.
+- Dove: Gestionale, Taglie, Prodotti (righe 40-41 nuove), Riepilogo C8 e D17, Quote riga 5.
+- Stato: da continuare
+- Note: saldi prima: Contanti 115 €, PayPal 170 €, fondo 285 €; dopo: Contanti 0 €, PayPal 4.912,20 €, fondo 4.912,20 €. Non contati, giacenza lasciata vuota: maglietta nera F-35, maglietta verde, felpa, coin, portacasco, patch di gruppo, storica, Grecia, 1054, litografie, sticker, borsone, borraccia, zaino. Cassa contanti non comunicata. Da confermare con chi organizza la colletta che la cifra mostrata sia al netto dei prelievi.

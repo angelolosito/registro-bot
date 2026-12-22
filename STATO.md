@@ -20,10 +20,11 @@ Ultimo aggiornamento: 2026-12-20
 
 ## Cose aperte
 - Scrivere nelle istruzioni personalizzate di ogni bot la regola "leggi prima, scrivi dopo".
-- Gestionale: compilare costi prodotti e saldi iniziali.
-- App vendite: online la v14 (versione 16 su Google) con la scelta della taglia XS–XXL. Manca la scorta iniziale per taglia nel foglio Taglie.
-- Saldo PayPal: deve sempre combaciare con quello reale (decisione del proprietario 22/12); saldo iniziale da impostare in Riepilogo C8/D17 appena letto dal conto.
+- Gestionale: compilare costi prodotti e saldo iniziale Contanti.
+- App vendite: online la v14 (versione 16 su Google) con la scelta della taglia XS–XXL. Magazzino contato il 22/12: mancano i prodotti non contati (vedi LOG).
+- Saldo PayPal: Riepilogo C17 deve sempre combaciare con la colletta "Calottino 3" (impostato il 22/12: 4.912,20 €). Ogni versamento nella colletta va registrato; le vendite pagate prima del 22/12 sera sono già nel saldo iniziale. Manca il saldo iniziale Contanti.
 - Quote: se il metodo di pagamento non è indicato, è PayPal (regola del proprietario, 22/12/2026).
 - Prezzi in standby (decisione proprietario 21/12): zaino, borraccia, borsone.
+- Patch Red Air e Patch 5000 ore: mancano prezzo e foto (il proprietario manda le immagini).
 - App: il proprietario deve lanciare una volta `attivaVelocita` dall'editor e autorizzare.
 - Bar AVIO: verificare nel progetto Apps Script live i trigger delle automazioni (rendiconto 1° del mese, controllo scorte lunedì) e le funzioni chiamate — in `Codice.gs` in repo non compaiono funzioni trigger/invio; nomi veri inseriti nel Foglio (37 attivi, verificati 20/12 sera), restano PIN amministratore/area spesa da confermare; promemoria pagamenti fase 0 scelta ma attuazione rimandata dal proprietario (si parte solo su sua richiesta; fase 1 WhatsApp Business solo con approvazione e opt-in); app versione 6 pubblicata il 21/12; decidere il versionamento del file Sfondo.
