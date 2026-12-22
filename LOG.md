@@ -303,3 +303,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Drive, file Quote Da saldare (scheda Da saldare, colonna F)
 - Stato: da continuare
 - Note: resta aperto il chiarimento sulla riga senza corrispondenza in Soci (210 €). Nel registro solo aggregati, niente nomi con importi
+
+### 2026-12-22 20:08 | claude | Taglie online nell'app e pulizia del Gestionale
+- Fatto: pubblicata l'app v14 con la taglia XS–XXL (versione 16 su Google, stesso link), provata dal vivo: senza taglia la vendita è bloccata, con la taglia M viene scritta in Vendite colonna O e scalata in Taglie; riga di prova tolta. Mantenuta la riga dell'icona (setFaviconUrl) che era già online nelle versioni 14-15 di Google ma non era nel repo. Gestionale: svuotate le righe ESEMPIO in Carichi, Prima nota e Progetti (solo i dati, formule intatte) e due taglie orfane in Vendite; fuso orario del foglio portato da Los Angeles a Roma e corrette le date di 5 righe di Quote (22/12/2026); aggiornata la nota sulle taglie in LEGGIMI.
+- Dove: Apps Script "App vendite 154"; Gestionale; progetti/app-vendite-154/.
+- Stato: da continuare
+- Note: pulizia chiesta dal proprietario, backup fatto prima ("BACKUP Gestionale Calottino 154 – 22-12-2026 prima della pulizia"). Saldi prima e dopo: Contanti 115 €, PayPal 170 €, fondo 285 €. Le 8 righe di Vendite risultavano già tolte prima della pulizia: chiesto al proprietario se ripristinarle. Manca il saldo iniziale PayPal. Da oggi nel registro solo aggregati. L'annullo dall'app v14 non è stato provato dal vivo.

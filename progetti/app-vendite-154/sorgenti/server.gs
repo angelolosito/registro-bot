@@ -130,6 +130,7 @@ function doGet(e) {
   return HtmlService.createHtmlOutput(html)
     .setTitle(titolo)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover')
+    .setFaviconUrl('https://angelolosito.github.io/calottino-avionici-154/assets/icona-154.png')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
