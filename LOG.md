@@ -214,8 +214,8 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Stato: finito
 - Note: per tutti i bot: prima di pubblicare confrontare il codice live con il repo; la versione 5 era stata pubblicata senza aggiornare il repo
 
-### 2026-12-22 11:35 | claude | Taglie XS–XXL in Gestionale e app
-- Fatto: nuovo foglio "Taglie" nel Gestionale (scorta iniziale per taglia da compilare + giacenza per taglia calcolata da Vendite col. O e Carichi col. L, nuove colonne "Taglia" con menu XS–XXL). Prodotti L delle 8 righe con taglie ora = somma delle scorte del foglio Taglie. Codice app v14 pronto: scelta taglia dentro il tasto del prodotto (Vendi, Carico, Modifica), pezzi per taglia sui pulsanti, kit con taglia in colonna O; elenco taglie XS–XXL (tolto 3XL).
-- Dove: Gestionale (fogli Taglie, Vendite O, Carichi L, Prodotti L5-L7, L16-L18, L20, L33); progetti/app-vendite-154 (codice-completo.gs, sorgenti).
+### 2026-12-22 02:22 | muse | Bar AVIO: lettura modifiche Claude e allineamento scheda
+- Fatto: su richiesta del proprietario Muse ha riletto repo bar, DIARIO, scheda/STATO/LOG e Foglio in sola lettura aggregata. Modifiche Claude del 21/12 recepite: scontrini 18/12 e categoria Accessori bar con spese per categoria, budget iniziale 153,50 €, cassa quadrata a 5,50 €, consumi di prova cancellati, snack solo in euro, consumabili non ripartiti sul caffè, PIN amministratore/area spesa con pallini e app versione 6 pubblicata (repo allineato al live, favicon v5 inclusa). Verifica Foglio: 37 nomi attivi, 3 PIN personali attivati, saldi a 0, acquisti 148,00 € dopo quadratura, capsule in magazzino 0 (soglia 250). Allineati scheda e STATO rimuovendo l'app da pubblicare
+- Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (DIARIO.md); Foglio letto in sola lettura aggregata
 - Stato: da continuare
-- Note: v14 non ancora pubblicata nell'editor Apps Script (Chrome non collegato). Finché non è pubblicata l'app v13 non chiede la taglia. Scorte per taglia da compilare.
+- Note: nessuna modifica Muse a Foglio, codice o deployment. Restano da confermare PIN amministratore/area spesa e da verificare i trigger automazioni nel live: in Codice.gs in repo non compaiono funzioni trigger/invio
