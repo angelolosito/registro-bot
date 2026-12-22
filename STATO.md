@@ -21,6 +21,7 @@ Ultimo aggiornamento: 2026-12-20
 ## Cose aperte
 - Scrivere nelle istruzioni personalizzate di ogni bot la regola "leggi prima, scrivi dopo".
 - Gestionale: compilare costi prodotti e saldi iniziali.
+- Quote: se il metodo di pagamento non è indicato, è PayPal (regola del proprietario, 22/12/2026).
 - Prezzi in standby (decisione proprietario 21/12): zaino, borraccia, borsone.
 - App: il proprietario deve lanciare una volta `attivaVelocita` dall'editor e autorizzare.
 - Vendita di prova (1 patch triangolare, 20/12) da cancellare quando il proprietario lo dice.

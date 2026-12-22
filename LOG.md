@@ -279,3 +279,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Soci 123-124, Quote 8-11, Richieste 8-9.
 - Stato: da continuare
 - Note: metodo di pagamento di IENGO non indicato. I kit consegnati sono segnati solo in Soci: le magliette del kit non sono scalate dal magazzino (taglie non indicate).
+
+### 2026-12-22 17:12 | claude | IENGO PayPal e kit L; regola PayPal
+- Fatto: quote di IENGO con metodo PayPal (Quote G10:G11). Kit di IENGO scalato dal magazzino come omaggio in Vendite righe 10-12 (maglietta rossa L, nera L, patch di gruppo), taglia in colonna O. Kit di CARACCIOLO non contato (decisione del proprietario). Aggiunta la taglia M (colonna O) alle righe 7-8 del kit DEMATTIA, che l'aveva solo nella nota.
+- Dove: Gestionale, Quote, Vendite righe 7-8 e 10-12; STATO.md.
+- Stato: finito
+- Note: nuova regola del proprietario: se non è indicato, il pagamento è PayPal.
