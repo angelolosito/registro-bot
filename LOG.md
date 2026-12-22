@@ -333,3 +333,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Prodotti colonna L (righe 9, 14, 15, 24, 27), Riepilogo C7.
 - Stato: da continuare
 - Note: ancora da contare (forse domani): maglietta nera F-35, maglietta verde, felpa, coin, patch di gruppo, storica, Grecia, 1054, sticker 85°, sticker Lightning Driver, zaino.
+
+### 2026-12-22 20:24 | claude | Prezzo Lupetto vecchio modello confermato
+- Fatto: il proprietario ha confermato per LUPETTO-OLD gli stessi prezzi del Lupetto (18/25 €); aggiornata la nota.
+- Dove: Gestionale, Prodotti riga 42.
+- Stato: finito
+- Note: —
