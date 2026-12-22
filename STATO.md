@@ -1,6 +1,6 @@
 # Stato attuale
 
-Ultimo aggiornamento: 2026-12-20
+Ultimo aggiornamento: 2026-12-22
 
 ## Progetti
 - **Gestionale Calottino 154** — scheda in `progetti/gestionale-calottino-154.md`. Foglio Google con vendite, quote, carichi, cassa e magazzino; modulo vendite creato da uno script Apps Script.
@@ -16,6 +16,7 @@ Ultimo aggiornamento: 2026-12-20
 - Bar AVIO: chat Muse dedicata "Bar AVIO" (20/12/2026). Codice e documenti nella repo `bar-avionici`; coordinamento tra bot in questo registro (leggi prima, scrivi dopo). Ogni modifica va scritta su GitHub: commit nella repo toccata + voce in `LOG.md`.
 - Bar AVIO: autorizzazione permanente del proprietario (20/12/2026, chat Bar AVIO): Muse è sempre autorizzato a scrivere su GitHub per il Bar (commit e push in `bar-avionici` e in questo registro) senza chiedere autorizzazioni in chat. Restano fuori azioni distruttive (cancellazioni) e scritture fuori dal perimetro Bar.
 
+- Gestionale 2.0 (22/12/2026): soci con ID fisso, ordini dentro il Gestionale (foglio Ordini; il vecchio "Ordine maglie" è archivio, non aggiornarlo), chiusura mensile, inventario con approvazione, controlli automatici, report capo senza nomi. Regole tecniche nella scheda di progetto. Prima di scrivere: niente date in mesi chiusi, niente ordini riscritti in Vendite, mai cambiare gli ID.
 - Quote del Gestionale: da 1 a 12 mensilità a 10 € e iscrizione unica di 30 €. Lo storico al 18/12/2026 è integrato nel Gestionale, con il 2025 già riportato nei saldi 2026.
 
 ## Cose aperte
@@ -26,5 +27,6 @@ Ultimo aggiornamento: 2026-12-20
 - Quote: se il metodo di pagamento non è indicato, è PayPal (regola del proprietario, 22/12/2026).
 - Prezzi in standby (decisione proprietario 21/12): zaino, borraccia, borsone.
 - Patch Red Air (15/15 €) e Patch 5000 ore (8/10 €): mancano le foto (le manda il proprietario). Lupetto vecchio modello (LUPETTO-OLD): 18/25 € come il Lupetto (confermato), manca la foto.
-- App: il proprietario deve lanciare una volta `attivaVelocita` dall'editor e autorizzare.
+- App v15 online dal 22/12/2026 22:35 (versione Google 17, stesso link): ordini, chiusure, solleciti e ruoli anche dal telefono. Copia mensile del Gestionale attiva, il primo del mese alle 5. Da provare al primo uso: rendiconto PDF.
+- Decisioni attese dal proprietario: soglia 50 €, chi è tesoriere e chi responsabile, testo dei solleciti, dati per reparto nel report capo, copia di sicurezza fuori da Drive, come sono stati consegnati gli ordini già pagati, un ordine con nota sulla consegna.
 - Bar AVIO: verificare nel progetto Apps Script live i trigger delle automazioni (rendiconto 1° del mese, controllo scorte lunedì) e le funzioni chiamate — in `Codice.gs` in repo non compaiono funzioni trigger/invio; nomi veri inseriti nel Foglio (37 attivi, verificati 20/12 sera), restano PIN amministratore/area spesa da confermare; promemoria pagamenti fase 0 scelta ma attuazione rimandata dal proprietario (si parte solo su sua richiesta; fase 1 WhatsApp Business solo con approvazione e opt-in); app versione 6 pubblicata il 21/12; decidere il versionamento del file Sfondo.
