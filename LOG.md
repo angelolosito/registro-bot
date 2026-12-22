@@ -255,3 +255,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154, foglio Richieste.
 - Stato: finito
 - Note: app v14 (taglie) ancora da pubblicare nell'editor.
+
+### 2026-12-22 14:27 | claude | Richieste: lupetti M
+- Fatto: aggiunte 2 righe nel foglio Richieste (22/12/2026): DEMATTIA Lupetto M ×2, TAGLIAFIERRO Lupetto M ×2, stato Da fare.
+- Dove: Gestionale, Richieste righe 6-7.
+- Stato: finito
+- Note: —
