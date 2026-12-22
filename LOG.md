@@ -225,3 +225,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Drive, file Quote Da saldare (scheda Da saldare) e Ordine maglie Calottino (sola lettura)
 - Stato: da continuare
 - Note: in attesa dal proprietario delle liste pagati/ricevuti per l'ordine maglie; proposta colonne Ricevuto/Note in Foglio1 senza toccare formule e risposte del modulo. Nel registro solo aggregati, niente nomi con importi
+
+### 2026-12-22 11:52 | muse | Gestionale: correzione pagamento quote
+- Fatto: su indicazione del proprietario aggiunta in Quote una riga di correzione da -5 € (Contanti) per un pagamento registrato da app il 21/12/2026 per 120 € a fronte di 115 € effettivamente pagati; nessuna riga cancellata o riscritta. Verificato: Soci versato 115 €, dovuto 115 €, residuo 0; saldo Contanti Riepilogo da 130 € a 125 €
+- Dove: Gestionale Calottino 154, fogli Quote (riga di correzione) e Soci/Riepilogo (calcoli)
+- Stato: finito
+- Note: l'app legge gli stessi fogli, quindi anche in app il versato netto risulta 115 €; nello storico restano visibili registrazione originale e correzione con nota esplicativa. Nel registro solo aggregati, niente nomi con importi
