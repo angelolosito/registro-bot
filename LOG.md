@@ -219,3 +219,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: registro-bot (progetti/bar-avionici.md, STATO.md, LOG.md); bar-avionici (DIARIO.md); Foglio letto in sola lettura aggregata
 - Stato: da continuare
 - Note: nessuna modifica Muse a Foglio, codice o deployment. Restano da confermare PIN amministratore/area spesa e da verificare i trigger automazioni nel live: in Codice.gs in repo non compaiono funzioni trigger/invio
+
+### 2026-12-22 11:51 | muse | quote da saldare: registrato un saldo
+- Fatto: su indicazione del proprietario registrato un saldo nel file "Quote Calottino 2026 – Da saldare (18-12-2026)" (colonna SALDATO); totale SALDATO ora 515 € su 3.560 € da saldare al 18/12/2026. Verificato anche l'accesso Drive al file (cartella Calottino 154, condiviso) e letto in sola lettura il foglio "Ordine maglie Calottino" (34 persone con ordine, 82 magliette verdi, 29 lupetti, totale 1.352 €, colonna Pagato con 2 ok, nessuna colonna Ricevuto in Foglio1)
+- Dove: Drive, file Quote Da saldare (scheda Da saldare) e Ordine maglie Calottino (sola lettura)
+- Stato: da continuare
+- Note: in attesa dal proprietario delle liste pagati/ricevuti per l'ordine maglie; proposta colonne Ricevuto/Note in Foglio1 senza toccare formule e risposte del modulo. Nel registro solo aggregati, niente nomi con importi
