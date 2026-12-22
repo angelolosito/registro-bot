@@ -249,3 +249,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale Calottino 154, foglio Quote
 - Stato: finito
 - Note: eccezione alla regola di non cancellare righe, decisa dal proprietario per questa registrazione; la traccia resta nella nota della riga e in questo log. Nel registro solo aggregati, niente nomi con importi
+
+### 2026-12-22 14:17 | claude | Gestionale: foglio Richieste
+- Fatto: nuovo foglio "Richieste" (richieste fatte al calottino: magliette, gadget, altro) con menu per Taglia e Stato. Prima riga: 22/12/2026, DE MASE, MAG-NERA-F35 Maglietta nera F-35 XXL ×1, Da fare.
+- Dove: Gestionale Calottino 154, foglio Richieste.
+- Stato: finito
+- Note: app v14 (taglie) ancora da pubblicare nell'editor.
