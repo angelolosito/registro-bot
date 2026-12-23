@@ -441,3 +441,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Ordini, Prima nota riga 6, Riepilogo D17); app versione Google 20, stesso link; progetti/app-vendite-154.
 - Stato: da continuare
 - Note: un'altra chat aveva già corretto due soci contati due volte (130 €). PayPal reale 2.569,20 €, calcolato prima 2.518,20 €, dopo 2.528,20 €: restano 41 € da chiarire (22 € di vendite non registrate, 14 € sul riordine, 5 € versati in più). Due versamenti quote del 21/12 (150 €) mancano in Quote: segnalati, non inseriti. Prove su dati inventati: 106 del server e tutte quelle delle schermate, 7 nuove, riuscite; controllo dal vivo in sola lettura.
+
+### 2026-12-23 21:20 | claude | Differenze PayPal, quote mancanti e portacasco
+- Fatto: su indicazione del proprietario registrati uno scaldacollo (12 €, magazzino da 56 a 55) e una patch della missione TLP (10 €, Prima nota e Missioni), pagati insieme su PayPal. Inserite in Quote due quote del 21/12 (150 €) e abbassato della stessa cifra il saldo iniziale PayPal, da 4.627,20 a 4.477,20 €. Un portacasco spostato da Ordini (O-0052 annullato, riga conservata) a Richieste. Ricontrollati i conti del riordine sull'elenco del fornitore: 3.957 € meno 943 € in contanti fa 3.014 €.
+- Dove: Gestionale (Vendite riga 20, Prima nota riga 7, Missioni riga 54, Quote righe 20-21, Riepilogo C8, Ordini riga 56, Richieste riga 11).
+- Stato: da continuare
+- Note: PayPal calcolato da 2.528,20 a 2.550,20 €, reale 2.569,20 € (riletto alle 21:15): restano 19 € (14 € prelevati in meno rispetto al riordine, 5 € versati in più senza causale). Ordini da incassare da 575 a 535 €. App non toccata.
