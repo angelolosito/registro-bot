@@ -429,3 +429,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Drive foto vetrina (una foto), workspace calottino-154 brief aggiornato, registro-bot LOG
 - Stato: da continuare
 - Note: niente GitHub Pages; da decidere rendere pubbliche tutte le foto vetrina una per una o per cartella, nessuna altra condivisione cambiata. Endpoint live resta lavoro script su brief. Solo aggregati nel registro
+
+### 2026-12-23 19:40 | muse | Vetrina app 154: cartella foto pubblica
+- Fatto: proprietario ha approvato solo cartella foto Calottino, non tutto Drive. Cartella Foto app (piccole), 33 JPEG solo foto, resa pubblica con link; miniature thumbnail senza credenziali 200 image/jpeg a campione. JSON test aggiornato image.url thumbnail, inviato al Muse del collega
+- Dove: Drive cartella Foto app (piccole), workspace brief/JSON, registro-bot LOG
+- Stato: da continuare
+- Note: 29 articoli con foto, 4 senza foto image null. Endpoint live resta lavoro script su brief. Solo aggregati
