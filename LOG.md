@@ -459,3 +459,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Prodotti colonna E; F38:G39). App non toccata.
 - Stato: da continuare
 - Note: i costi di felpa, berretto, scaldacollo, portachiavi e lupetto combaciano con l'elenco del riordine. PayPal calcolato invariato, 2.550,20 €. Valore del magazzino al costo da 0 a 4.115 € (solo articoli con costo). Al prezzo interno lanyard, berretto e scaldacollo sono venduti al costo. La pagina pubblica non riceve i costi (verificato nel codice della funzione vetrina). Aperto: nel Risultato dell'anno la merce del riordine conta due volte, come uscita e come costo del venduto.
+
+### 2026-12-23 21:21 | claude | Felpe: aggiunte 10 M e 10 XL alla conta
+- Fatto: il proprietario ha confermato che le felpe comprendono anche 10 M e 10 XL (nella conta mancava la M e la XL era scritta 1). Giacenza felpa da 21 a 40: S 5, M 10, L 15, XL 10. Valore del magazzino al costo da 4.115 a 4.913 €.
+- Dove: Gestionale (Taglie riga 10).
+- Stato: da continuare
+- Note: 40 è anche il numero delle felpe ordinate, ma 2 L risultano vendute il 23/12: chiesto al proprietario se le L rimaste sono 15 o 13.
