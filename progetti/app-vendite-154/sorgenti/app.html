@@ -71,7 +71,7 @@ nav button.on{background:var(--red);border-color:var(--red);color:#fff}
 
 .srow{width:100%;text-align:left}
 .srow .r{font-size:13px;font-weight:700;white-space:nowrap}
-.r.deve{color:var(--red2)}.r.ok{color:var(--ok)}
+.po{font-weight:700;white-space:nowrap}.po.g{color:var(--ok)}.po.n,.po.w{color:var(--red2)}.r.deve{color:var(--red2)}.r.ok{color:var(--ok)}
 .mesi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .mesi button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 2px;font-weight:700;font-size:18px;line-height:1.1}
 .mesi button small{display:block;font-size:11px;font-weight:500;color:var(--mut)}
@@ -85,7 +85,7 @@ nav button.on{background:var(--red);border-color:var(--red);color:#fff}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.kv:last-child{border:0}.kv span{color:var(--mut)}
 .bt{background:#26262c;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-weight:700;font-size:14px}.bt.r{background:var(--red);border-color:var(--red);color:#fff}.bts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bts .bt{flex:1 1 40%}
 .ck{width:26px;height:26px;border-radius:8px;border:2px solid #55555e;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;color:transparent}.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:#26262c;color:var(--txt);white-space:nowrap}.tag.w{background:#4a3205;color:#ffd48a}.tag.g{background:#0f3d22;color:#8ff0b5}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:#26262c;color:var(--txt);white-space:nowrap}.tag.w{background:#4a3205;color:#ffd48a}.tag.g{background:#0f3d22;color:#8ff0b5}.tag.n{background:#5a1218;color:#ffc2c6}.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.tags .tag{white-space:normal}#sbox .row>div{min-width:0}
 .msg{background:#0e0e10;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;margin-top:8px;white-space:pre-wrap}
 select.txt{appearance:auto}
 .cbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#000;border-top:2px solid var(--red);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;align-items:center}.cbar.on{display:flex}.cbar div{flex:1;font-size:14px;color:var(--mut)}.cbar b{display:block;font-size:19px;color:var(--txt)}.cbar .go{width:auto;padding:13px 22px;font-size:17px}
@@ -697,18 +697,27 @@ function apriRinomina(so){
 function caricaOrdini(){ srv('ordini',[S.pin],function(r){ if(CODA.some(function(o){return !o.errore&&/Ordin/.test(o.fn);})) return; S.ordini=r; if(S.tab==='ordini'&&!$('sheet').className) disegnaOrdini(); }); }
 function disegnaOrdini(){ var el=$('ord'); if(!el)return; el.innerHTML=vistaOrdini(); bindOrdini(); }
 function gruppiOrdini(){
-  var g={}, out=[]; S.ordini.forEach(function(o){ if(!g[o.sid||o.socio]){g[o.sid||o.socio]={k:o.sid||o.socio,socio:o.socio,oo:[],dare:0,pz:0};out.push(g[o.sid||o.socio]);} var x=g[o.sid||o.socio]; x.oo.push(o); if(o.dare>0)x.dare+=o.dare; if(!o.annullato&&!o.ritiro)x.pz+=o.qta; });
+  var g={}, out=[]; S.ordini.forEach(function(o){ if(!g[o.sid||o.socio]){g[o.sid||o.socio]={k:o.sid||o.socio,socio:o.socio,oo:[],dare:0,pz:0,att:0,nop:0};out.push(g[o.sid||o.socio]);} var x=g[o.sid||o.socio]; x.oo.push(o); if(o.dare>0)x.dare+=o.dare; if(!o.annullato){x.att++; if(!o.ritiro)x.pz+=o.qta; if(o.prezzo==null)x.nop++;} });
   return out.sort(function(a,b){return a.socio.localeCompare(b.socio);});
 }
+// Pagamento e consegna sono due cose diverse: si scrivono sempre tutte e due
+function pagO(o){
+  if(o.dare<0) return {t:'Da rimborsare '+eur(-o.dare),c:'w'};
+  if(o.annullato) return {t:'Annullato',c:''};
+  if(o.prezzo==null) return {t:'Manca il prezzo',c:'w'};
+  if(o.dare>0) return {t:'Da pagare '+eur(o.dare),c:'n',x:o.totale-o.dare>0?'già versati '+eur(o.totale-o.dare):''};
+  return {t:'Pagato',c:'g',x:/saldo iniziale/i.test(o.metodo)?'prima del 22/12/2026':[o.metodo,o.pagato?'il '+o.pagato:''].filter(String).join(' ')};
+}
+function pagG(g){ return g.dare>0?{t:'Da pagare '+eur(g.dare),c:'deve'}:!g.att?{t:'Annullato',c:''}:g.nop?{t:'Manca il prezzo',c:'deve'}:{t:'Pagato',c:'ok'}; }
 function vistaOrdini(){
   var f=S.of||'ritirare', q=(S.oq||'').trim().toLowerCase(), gg=gruppiOrdini();
   var tp=0,td=0; gg.forEach(function(g){tp+=g.pz;td+=g.dare;});
-  var ls=gg.filter(function(g){return (!q||(g.socio+' '+g.oo.map(function(o){return o.nome+' '+o.pers;}).join(' ')).toLowerCase().indexOf(q)>-1)&&(f==='tutti'||(f==='ritirare'?g.pz>0:g.dare>0));});
+  var ls=gg.filter(function(g){return (!q||(g.socio+' '+g.oo.map(function(o){return o.nome+' '+o.pers;}).join(' ')).toLowerCase().indexOf(q)>-1)&&(f==='tutti'||(f==='ritirare'?g.pz>0:f==='pagati'?pagG(g).c==='ok':g.dare>0));});
   return '<input id="cerca" type="search" placeholder="Cerca socio o personalizzazione…" value="'+esc(S.oq||'')+'">'+
-   '<div class="seg" id="of" style="margin:10px 12px 0">'+[['ritirare','Da ritirare'],['saldare','Da saldare'],['tutti','Tutti']].map(function(o){return '<button style="padding:9px 2px;font-size:14px" class="'+(f===o[0]?'on':'')+'" data-f="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div>'+
+   '<div class="seg" id="of" style="margin:10px 12px 0">'+[['ritirare','Da ritirare'],['saldare','Da pagare'],['pagati','Pagati'],['tutti','Tutti']].map(function(o){return '<button style="padding:9px 2px;font-size:14px" class="'+(f===o[0]?'on':'')+'" data-f="'+o[0]+'">'+o[1]+'</button>';}).join('')+'</div>'+
    '<p style="color:var(--mut);font-size:13px;margin:10px 14px 0"><b style="color:var(--txt)">'+tp+'</b> pezzi da consegnare · <b style="color:var(--txt)">'+eur(td)+'</b> da incassare</p>'+
    '<div class="list" style="padding-top:10px"><button class="go alt" id="nuovoO" style="padding:13px;font-size:16px;margin-bottom:10px">➕ Nuovo ordine</button>'+
-   ls.map(function(g){ var tot=g.oo.length; return '<button class="row srow" data-k="'+esc(g.k)+'"><div><b>'+esc(g.socio)+'</b><small>'+esc(g.oo.filter(function(o){return f==='tutti'||(f==='ritirare'?!o.ritiro&&!o.annullato:o.dare>0);}).map(function(o){return o.qta+'× '+o.nome+(o.taglia?' '+o.taglia:'');}).join(', '))+'</small></div>'+(g.dare>0?'<span class="r deve">'+eur(g.dare)+'</span>':'<span class="r ok">'+(g.pz?'pagato':'chiuso')+'</span>')+'</button>';}).join('')+
+   ls.map(function(g){ var st=pagG(g), vis=g.oo.filter(function(o){return f==='tutti'||f==='pagati'||(f==='ritirare'?!o.ritiro&&!o.annullato:o.dare>0);}); return '<button class="row srow" data-k="'+esc(g.k)+'"><div><b>'+esc(g.socio)+'</b>'+vis.map(function(o){var y=pagO(o);return '<small>'+esc(o.qta+'× '+o.nome+(o.taglia?' '+o.taglia:''))+' · <span class="po '+y.c+'">'+esc(y.t)+'</span>'+(o.ritiro&&!o.annullato?' · <span style="white-space:nowrap">ritirato</span>':'')+'</small>';}).join('')+'</div><span class="r '+st.c+'">'+esc(st.t)+'</span></button>';}).join('')+
    (ls.length?'':'<div class="empty">Nessun ordine qui</div>')+'</div>';
 }
 function bindOrdini(){
@@ -724,11 +733,11 @@ function apriOrdini(k,tieni){
   function scelti(){return g.oo.filter(function(o){return D.sel[o.id];});}
   function dis(){
     var ss=scelti(), dare=0, pz=0, giaR=false; ss.forEach(function(o){if(o.dare>0)dare+=o.dare; if(!o.ritiro)pz+=o.qta; else giaR=true;});
-    $('sbox').innerHTML='<div class="hd"><div class="ph emo" style="font-size:30px">🛍</div><div><h2>'+esc(g.socio)+'</h2><small>Tocca gli articoli che consegni o incassi adesso</small></div><button class="x" id="chiudi">✕</button></div>'+
-     g.oo.map(function(o){ var fin=o.annullato||(o.ritiro&&!(o.dare>0));
-       return '<div class="row"'+(fin?' style="opacity:.6"':'')+'><button class="ck '+(D.sel[o.id]?'on':'')+'" data-o="'+esc(o.id)+'"'+(fin?' disabled style="visibility:hidden"':'')+' aria-label="scegli">✓</button><div data-o="'+esc(o.id)+'"><b>'+esc(o.qta+'× '+o.nome+(o.taglia?' '+o.taglia:''))+'</b><small>'+esc([o.pers?'«'+o.pers+'»':'',o.prezzo==null?'prezzo da decidere':eur(o.totale),o.ritiro?'ritirato il '+o.ritiro:'',o.id].filter(String).join(' · '))+'</small><span class="tag '+(o.stato==='Ritirato'||o.stato==='Pagato'?'g':/saldare|rimborsare/.test(o.stato)?'w':'')+'">'+esc(o.stato)+'</span></div>'+(o.annullato?'':'<button class="del" data-c="'+esc(o.id)+'">Correggi</button>')+'</div>'; }).join('')+
+    $('sbox').innerHTML='<div class="hd"><div class="ph emo" style="font-size:30px">🛍</div><div><h2>'+esc(g.socio)+'</h2><div style="margin:3px 0"><span class="tag '+({ok:'g',deve:'n'}[pagG(g).c]||'')+'" id="statoP">'+esc(pagG(g).t)+'</span></div><small>Tocca gli articoli che consegni o incassi adesso</small></div><button class="x" id="chiudi">✕</button></div>'+
+     g.oo.map(function(o){ var fin=o.annullato||(o.ritiro&&!(o.dare>0)), y=pagO(o);
+       return '<div class="row"'+(fin?' style="opacity:.6"':'')+'><button class="ck '+(D.sel[o.id]?'on':'')+'" data-o="'+esc(o.id)+'"'+(fin?' disabled style="visibility:hidden"':'')+' aria-label="scegli">✓</button><div data-o="'+esc(o.id)+'"><b>'+esc(o.qta+'× '+o.nome+(o.taglia?' '+o.taglia:''))+'</b><small>'+esc([o.pers?'«'+o.pers+'»':'',o.prezzo==null?'prezzo da decidere':eur(o.totale),o.id].filter(String).join(' · '))+'</small><div class="tags"><span class="tag '+y.c+'">'+esc(y.t+(y.x?' · '+y.x:''))+'</span>'+(o.annullato?'':'<span class="tag">'+(o.ritiro?'Ritirato il '+esc(o.ritiro):'Da ritirare')+'</span>')+'</div></div>'+(o.annullato?'':'<button class="del" data-c="'+esc(o.id)+'">Correggi</button>')+'</div>'; }).join('')+
      (dare>0?'<div class="lbl">Pagamento</div><div class="seg" id="pag">'+['Contanti','PayPal'].map(function(c){return '<button class="'+(D.pag===c?'on':'')+'" data-v="'+c+'">'+(c==='Contanti'?'💶 ':'🅿️ ')+c+'</button>';}).join('')+'</div>':'')+
-     (ss.length?'<div class="tot"><span>'+(pz?pz+(pz===1?' pezzo':' pezzi'):'')+'</span><b>'+(dare>0?eur(dare):'già pagato')+'</b></div>'+
+     (ss.length?'<div class="tot"><span>'+(pz?pz+(pz===1?' pezzo':' pezzi'):'')+'</span><b>'+(dare>0?'Da pagare '+eur(dare):'Già pagato')+'</b></div>'+
        (dare>0&&pz&&!giaR?'<button class="go" id="tutto">Incassa e consegna</button>':'')+
        '<div class="bts">'+(dare>0?'<button class="bt" id="soloP">Solo incasso</button>':'')+(pz&&!giaR?'<button class="bt'+(dare>0?'':' r')+'" id="soloR">'+(dare>0?'Solo ritiro':'Segna ritirato')+'</button>':'')+'</div>':'<p class="hint">Nessun articolo scelto.</p>')+
      '<div class="foot" style="padding:16px 0 0"><button id="altro">Aggiungi un ordine a '+esc(g.socio)+'</button></div>';
