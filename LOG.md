@@ -405,3 +405,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Controlli, Riepilogo, Report capo, Movimenti, Prima nota, Vendite, Quote, Prodotti); registro-bot LOG
 - Stato: da continuare
 - Note: Controlli segnala 2 punti: saldo reale PayPal in Riepilogo D17 ancora 4.912,20 € (differenza 2.514 € dal calcolato, da aggiornare con la cifra attuale della colletta) e 5 prodotti con giacenza negativa (maglietta verde -16, lupetto -3, patch di gruppo -2, felpa -2, maglietta nera F-35 -1) per scorte iniziali non contate: da contare/rettificare in Inventario. Nel registro solo aggregati
+
+### 2026-12-23 16:15 | muse | Richeck: modifiche Claude del 23/12 viste e verificate
+- Fatto: su richiesta del proprietario riletti LOG/STATO e Gestionale. Viste le voci Claude del 23/12: riordine merce in Prima nota (uscita PayPal 3.014 €, seconda firma inserita con la v16), app v16 (carrello multi-articolo, iscrizione+mesi+kit in una conferma, mesi nuovi soci automatici nel dovuto), app v17 (pagina pubblica scorte senza prezzi, area privata con PIN, primo accesso con codice), foglio Missioni con TLP (anticipo 400 €, rientrati 253 €, saldo -147 €, 22 patch e 21 litografie rimaste; movimenti fuori da cassa/PayPal). Numeri Missioni e Riepilogo verificati sul foglio: PayPal calcolato 2.398,20 €.
+- Dove: registro-bot LOG/STATO; Gestionale Missioni, Controlli, Riepilogo
+- Stato: da continuare
+- Note: correzione alla voce muse delle 16:10: le voci Claude del 23/12 non erano ancora nel LOG alla prima lettura, sono arrivate dopo. Aperti invariati: saldo reale PayPal D17 da aggiornare (differenza 2.514 €), 5 giacenze negative da contare, STATO.md ancora datato 22/12, conferme TLP (natura dei 243 €, metodo/data incassi). Nel registro solo aggregati
