@@ -1,6 +1,6 @@
 const fs=require('fs');process.chdir(__dirname);const TMP=fs.mkdtempSync(require('os').tmpdir()+'/app154-');
 // prepara ui.js v16
-let u=fs.readFileSync('ui.js','utf8').split('(async()=>{')[0].replace("'approva']","'approva','registraTutto','aggiorna']").replace("},30);};});return r;}}};","},window.LENTO||30);};});return r;}}};").replace("var x;try","var x;window.CHIAMATE=(window.CHIAMATE||[]).concat(n);if(window.OFF)return k({message:'rete'});try");
+let u=fs.readFileSync('ui.js','utf8').split('(async()=>{')[0].replace("'approva',","'approva','registraTutto','aggiorna',").replace("},30);};});return r;}}};","},window.LENTO||30);};});return r;}}};").replace("var x;try","var x;window.CHIAMATE=(window.CHIAMATE||[]).concat(n);if(window.OFF)return k({message:'rete'});try");
 const {chromium}=require('playwright');const S=__dirname+'/../sorgenti/';
 const br=eval(u.slice(u.indexOf('const br=')+9).trim().replace(/;$/,''));
 let ko=0;const t=(n,c,d)=>{console.log((c?'✔ ':'✖ ')+n+(c?'':' '+JSON.stringify(d)));if(!c)ko++;};
@@ -46,5 +46,15 @@ await p.click('[data-k=S002]');await W(p);await shot(13);await p.click('#tutto')
 // 9 ultime
 await p.click('nav [data-t=ultime]');await W(p,300);await p.click('[data-ap] >> nth=0');await W(p);await shot(14);
 await p.click('.del:has-text("Annulla tutto") >> nth=0');await W(p);await p.click('#mp button >> nth=0');const v0=await piene(p);await p.click('#reg');await W(p,400);t('annulla gruppo',JSON.stringify(v0)!==JSON.stringify(await piene(p)),[v0,await p.innerText('#toast')]);
+// 10 pagina pubblica
+const pub=await (await b.newContext({viewport:{width:360,height:800},timezoneId:'Europe/Rome'})).newPage();pub.er=[];pub.on('pageerror',e=>pub.er.push(e.message));pub.setDefaultTimeout(5000);
+let hp=fs.readFileSync(S+'app.html','utf8').replace('__INIT__',JSON.stringify({url:'https://x',prodotto:'',pin:'',chi:'',venditori:[]})).replace('<header>',()=>br+'<header>');fs.writeFileSync(TMP+'/pub.html',hp);
+await pub.goto('file://'+TMP+'/pub.html');await pub.evaluate("DB.Prodotti[5][12]=5;DB.Venditori[7][1]=''");await pub.waitForSelector('#pub .tile');await pub.evaluate("CACHE={};leggiVetrina()");await W(pub,300);await pub.screenshot({path:TMP+'/v15.png'});
+const pt=await pub.innerText('body');t('pubblica: niente prezzi, nomi o menu',!/€|Rossi|Verdi|ALFA/.test(pt)&&await pub.locator('nav,.bdg,.cbar.on').count()===0&&/In aggiornamento/.test(pt)&&/20 pezzi/.test(pt),pt);
+t('toccare un prodotto non fa niente',await pub.locator('#pub .tile').first().click().then(async()=>!(await pub.getAttribute('#sheet','class'))));
+await pub.evaluate('window.scrollTo(0,99999)');await pub.screenshot({path:TMP+'/v16.png'});await pub.click('#priv');await pub.click('[data-v="Neri Banco"]');await pub.waitForSelector('#cod');await pub.screenshot({path:TMP+'/v17.png'});await pub.click('#tornaP');await pub.waitForSelector('#pub');
+await pub.click('#priv');await pub.click('[data-v="Rossi Capo"]');await pub.fill('#pin','1111');await pub.click('#entra');await pub.waitForSelector('nav');t('entra nell\'area privata',await pub.locator('nav button').count()===6);
+await pub.click('nav [data-t=gestione]');await pub.click('[data-acc]');await W(pub,200);await pub.screenshot({path:TMP+'/v18.png'});t('codice mostrato',/\d{6}/.test(await pub.innerText('#sbox')));await pub.click('#chiudi');
+await pub.click('#pubB');await pub.waitForSelector('#pub .tile');t('ritorno',/Torna all'app/.test(await pub.innerText('#priv')));await pub.click('#priv');t('di nuovo dentro',await pub.locator('nav button').count()===6&&await pub.isVisible('#chiBtn'));t('pubblica: nessun errore JS',!pub.er.length&&!(await pub.evaluate('window.ERR||[]')).length,[pub.er,await pub.evaluate('window.ERR')]);console.log(TMP);
 t('nessun errore JS',!p.er.length&&!(await p.evaluate('window.ERR||[]')).length,[p.er,await p.evaluate('window.ERR')]);
 console.log(ko?ko+' falliti':'tutto ok');await b.close();})().catch(e=>{console.error(String(e).slice(0,900));process.exit(1)});

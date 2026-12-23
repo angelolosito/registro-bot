@@ -9,7 +9,7 @@ function riga(n,r){ricalcola();return DB[n][r-1];} function saldi(){ricalcola();
 const go=ctx.go,saldi=()=>JSON.stringify(ctx.saldi()),riga=ctx.riga; let ok=0,ko=0;
 const t=(n,c,x)=>{if(c)ok++;else{ko++;console.log('✖ '+n,JSON.stringify(x));}};
 const C='Rossi Capo|1111',B='Bianchi Cassa|2222',V='Verdi Banco|3333',N='Neri Banco|4444'; let r;
-for(const k of [C,B,V,N]){const [a,b]=k.split('|');t('pin '+a,go('impostaPin',a,b).ok);}
+for(const k of [C,B,V,N]){const [a,b]=k.split('|');t('pin '+a,go('impostaPin',a,b,'111111').ok);}
 t('pin sbagliato',go('dati','Rossi Capo|9999').errore==='PIN');
 r=go('dati',V);t('dati',r.ruolo==='Venditore'&&r.soci.length===5&&r.soci[0].id==='S001'&&r.chiuso==='30/11/2026',r);
 // vendita
@@ -82,7 +82,7 @@ t('ultime',go('ultime',V).length>3);
 function go(f){VEND_CACHE154_=null;NOMI_CACHE154_=null;CHIUSO_CACHE154_=undefined;SS_CACHE154_=null;return JSON.parse(JSON.stringify(eval(f).apply(null,[].slice.call(arguments,1))));}
 function riga(n,r){ricalcola();return DB[n][r-1];} function saldi(){ricalcola();return JSON.stringify([DB.Riepilogo[15][2],DB.Riepilogo[16][2]]);} function piene(n){return DB[n].slice(4).filter(function(r){return r[1]!=='';}).length;}`;
 T0=new Date(2026,11,23,12).getTime(); const c2={Date:FD,console}; vm.createContext(c2); vm.runInContext(src2,c2); const g=c2.go;
-for(const k of [C,B,V]){const [a,b]=k.split('|');g('impostaPin',a,b);}
+for(const k of [C,B,V]){const [a,b]=k.split('|');g('impostaPin',a,b,'111111');}
 let r=g('registraTutto',V,{ref:'111111111',pagamento:'PayPal',cliente:'Interno',acquirente:'beta',righe:[{codice:'COIN',qta:2},{codice:'MAG-VERDE',taglia:'M',qta:1},{codice:'MAG-VERDE',taglia:'L',qta:2},{codice:'NUOVA',qta:1,omaggio:true}]});
 t('carrello',c2.saldi()==='[100,546]'&&c2.piene('Vendite')===4&&r.giacenze.COIN===18&&r.gts['MAG-VERDE'].L===2&&r.giacenze.NUOVA===2&&r.totale===46,[r,c2.saldi()]);
 t('giacenze calcolate = foglio',JSON.stringify(g('aggiorna',V).g.filter(x=>r.giacenze[x[0]]!==undefined).map(x=>x[1]))===JSON.stringify([18,18,2])||g('aggiorna',V).g.every(x=>r.giacenze[x[0]]===undefined||r.giacenze[x[0]]===x[1]),[r.giacenze,g('aggiorna',V).g]);
@@ -121,5 +121,23 @@ r=g('registraTutto',V,{ts:T0-86400000,righe:[{codice:'COIN',qta:1}],pagamento:'P
 c2.DB.Vendite.length=8;c2.FO.Vendite.length=8;r=g('registraTutto',V,{righe:Array(6).fill({codice:'COIN',qta:1}),pagamento:'PayPal'});t('foglio pieno',r.id&&c2.piene('Vendite')===7,[r,c2.piene('Vendite')]);
 // 2027: i mesi li conta il foglio da solo
 T0=new Date(2027,2,10,12).getTime();const mm=vm.runInContext("JSON.stringify(mesiAutomatici154_(D0('18/12/2026').getTime(),new Date(2027,2,10)))",c2);t('mesi automatici 2027',mm==='{"anno":10,"ora":1}',mm);
+}
+// ===== pagina pubblica e accessi =====
+{ const c3={Date:FD,console}; vm.createContext(c3); vm.runInContext(fs.readFileSync('mock.js','utf8')+'\n'+fs.readFileSync(src,'utf8')+`
+var ContentService={MimeType:{JSON:1},createTextOutput:function(t){return {setMimeType:function(){return t;}};}};
+function go(f){VEND_CACHE154_=null;SS_CACHE154_=null;return JSON.parse(JSON.stringify(eval(f).apply(null,[].slice.call(arguments,1))));}`,c3); const h=c3.go;
+h('impostaPin','Rossi Capo','1111','111111');h('impostaPin','Verdi Banco','3333','111111');
+c3.DB.Prodotti[4+1][12]=5; let v=h('vetrina'),txt=JSON.stringify(v),q=n=>v.prodotti.find(x=>x.nome===n);
+t('vetrina: solo i campi pubblici',v.prodotti.every(p=>Object.keys(p).every(k=>['nome','cat','ord','n','gt','foto','emoji'].includes(k)))&&Object.keys(v).join()==='ora,taglie,prodotti'&&!/ALFA|Rossi|"pi"|"pe"|COIN/.test(txt),txt);
+t('vetrina: numeri',q('Coin').n===20&&q('Maglietta verde').gt.L===4&&q('Lupetto').n===null&&!q('Lupetto').gt&&!q('Personalizzazione'),v.prodotti);
+c3.CACHE={};c3.DB.Prodotti[4][11]=0;v=h('vetrina');t('contato zero = 0',q('Coin').n===0);
+c3.CACHE={};c3.DB.Prodotti[4][11]='';v=h('vetrina');t('mai contato',q('Coin').n===null);
+c3.DB.Venditori[7][1]='';t('senza codice non si prende un nome libero',/Codice/.test(h('impostaPin','Neri Banco','4444').errore)&&/Codice/.test(h('impostaPin','Neri Banco','4444','').errore));
+t('codice solo da chi gestisce',h('nuovoAccesso','Verdi Banco|3333','Neri Banco').errore&&h('nuovoAccesso','x|1','Neri Banco').errore);
+r=h('nuovoAccesso','Rossi Capo|1111','Neri Banco');t('codice',/^\d{6}$/.test(r.codice)&&h('nuovoAccesso','Rossi Capo|1111','Neri Banco').codice===r.codice&&h('dati','Neri Banco|'+r.codice).errore==='NOPIN',r);
+t('entra col codice',h('impostaPin','Neri Banco','4444',r.codice).ok&&h('dati','Neri Banco|4444').ruolo==='Venditore'&&h('impostaPin','Neri Banco','5555',r.codice).errore);
+t('nome già preso',/già un PIN/.test(h('nuovoAccesso','Rossi Capo|1111','Neri Banco').errore));
+c3.DB.Venditori[7][1]='codice 222222';for(let i=0;i<5;i++)h('impostaPin','Neri Banco','4444','9'+i+'0000');t('troppi tentativi',/Troppi/.test(h('impostaPin','Neri Banco','4444','222222').errore));
+for(const a of ['wprodotti','wvendi','wannulla'])t('widget spento '+a,/sospeso/.test(h('doGet',{parameter:{azione:a,p:'COIN',cliente:'Interno',pag:'Contanti'}})));
 }
 console.log(ok+' ok, '+ko+' falliti');

@@ -35,6 +35,7 @@
 
 // ===================== CONFIGURAZIONE =====================
 const APP154 = {
+  WIDGET_SENZA_PIN: false, // il link dell'app ora è pubblico: true riaccende vendite e listino senza PIN per chiunque lo conosca
   SS_ID: '1F5F8jv7Xg1QTKc973hqWq88N2dr3I6-nWXAnDRiOIUA', // il Gestionale (non cambiarlo)
   VENDITORI: ['Nardi Lorenzo', 'Sanarica Luca', 'Caprara Giovanni', 'Losito Angelo', 'Marches Emanuele'],
   // Icona per i prodotti senza foto (codice: emoji)
@@ -54,18 +55,21 @@ const APP154 = {
 let SS_CACHE154_ = null;
 function ss154_() { return SS_CACHE154_ || (SS_CACHE154_ = SpreadsheetApp.openById(APP154.SS_ID)); }
 // ---------- PIN personali (foglio "Venditori" del Gestionale: A nome, B impronta del PIN) ----------
-// Ogni venditore sceglie il suo PIN al primo accesso. Per resettarlo: svuota la sua cella in colonna B.
+// Ogni venditore sceglie il suo PIN al primo accesso, con un codice usa e getta che gli dà il responsabile
+// (app > Gestione > Accessi, oppure a mano in colonna B: codice 123456). Il link è pubblico: senza codice
+// chiunque potrebbe prendersi un nome ancora libero. Per resettare un PIN: svuota la cella B e dai un codice nuovo.
 const INTERNO154 = 'interno-' + Utilities.getUuid(); // chiave valida solo dentro lo script (widget)
 let VEND_CACHE154_ = null;
 function venditoriSheet154_() { return ss154_().getSheetByName('Venditori'); }
 function venditoriPin154_() {
   if (VEND_CACHE154_) return VEND_CACHE154_;
-  const sh = venditoriSheet154_(); const out = { nomi: [], hash: {}, riga: {}, ruolo: {} };
+  const sh = venditoriSheet154_(); const out = { nomi: [], hash: {}, cod: {}, riga: {}, ruolo: {} };
   if (!sh || sh.getLastRow() < 5) { out.nomi = APP154.VENDITORI.slice(); return (VEND_CACHE154_ = out); }
   sh.getRange(5, 1, sh.getLastRow() - 4, 4).getValues().forEach(function (r, i) {
     const n = String(r[0] || '').trim(); if (!n) return;
     out.ruolo[n] = ['Tesoriere', 'Responsabile'].indexOf(String(r[3]).trim()) > -1 ? String(r[3]).trim() : 'Venditore';
-    out.nomi.push(n); out.hash[n] = String(r[1] || '').trim(); out.riga[n] = i + 5;
+    out.nomi.push(n); const b = String(r[1] || '').trim(), c = b.match(/^codice\s*:?\s*(\d{4,8})$/i);
+    out.hash[n] = /^[0-9a-f]{64}$/.test(b) ? b : ''; out.cod[n] = c ? c[1] : ''; out.riga[n] = i + 5;
   });
   if (!out.nomi.length) out.nomi = APP154.VENDITORI.slice();
   return (VEND_CACHE154_ = out);
@@ -99,7 +103,7 @@ function ruolo154_(tok) { return tok === INTERNO154 ? 'Widget' : (venditoriPin15
 function gestore154_(tok) { return ['Tesoriere', 'Responsabile'].indexOf(ruolo154_(tok)) > -1; }
 const SOLO_GESTORI154 = 'Lo può fare solo il tesoriere o il responsabile';
 function statoPin(chi) { const v = venditoriPin154_(); chi = String(chi || '').trim(); return { esiste: v.nomi.indexOf(chi) > -1, impostato: !!v.hash[chi] }; }
-function impostaPin(chi, pin) {
+function impostaPin(chi, pin, codice) {
   chi = String(chi || '').trim(); pin = String(pin || '').trim();
   if (!/^\d{4,8}$/.test(pin)) return { errore: 'Il PIN deve avere da 4 a 8 cifre' };
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -107,10 +111,27 @@ function impostaPin(chi, pin) {
     VEND_CACHE154_ = null; const v = venditoriPin154_(), sh = venditoriSheet154_();
     if (!sh || !v.riga[chi]) return { errore: 'Venditore non trovato nel foglio Venditori' };
     if (v.hash[chi]) return { errore: 'Questo venditore ha già un PIN. Chiedi ad Angelo di resettarlo.' };
+    const cache = CacheService.getScriptCache(), kc = 'cod_' + chi, n = Number(cache.get(kc) || 0);
+    if (n >= 5) return { errore: 'Troppi tentativi: riprova tra 15 minuti' };
+    if (!v.cod[chi] || String(codice || '').trim() !== v.cod[chi]) { cache.put(kc, String(n + 1), 900); return { errore: 'Codice di primo accesso non valido: chiedilo ad Angelo' }; }
     sh.getRange(v.riga[chi], 2).setValue(impronta154_(chi, pin));
     sh.getRange(v.riga[chi], 3).setValue(new Date());
     VEND_CACHE154_ = null;
     return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+// Codice di primo accesso per un venditore senza PIN: lo crea solo chi gestisce, vale una volta.
+function nuovoAccesso(pin, nome) {
+  if (!pinOk154_(pin)) return { errore: 'PIN' };
+  if (!gestore154_(pin)) return { errore: SOLO_GESTORI154 };
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    VEND_CACHE154_ = null; const v = venditoriPin154_();
+    if (!v.riga[nome]) return { errore: 'Venditore non trovato' };
+    if (v.hash[nome]) return { errore: nome + ' ha già un PIN' };
+    const cod = v.cod[nome] || String(100000 + parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 8), 16) % 900000);
+    venditoriSheet154_().getRange(v.riga[nome], 2).setValue('codice ' + cod); SpreadsheetApp.flush(); VEND_CACHE154_ = null;
+    return { nome: nome, codice: cod };
   } finally { lock.releaseLock(); }
 }
 function json154_(o) { return JSON.stringify(o).replace(/</g, '\\u003c'); }
@@ -128,17 +149,17 @@ function doGet(e) {
       url: url,
       pin: pinValido ? String(p.pin).trim() : '',
       chi: venditori154_().indexOf(p.chi) > -1 ? p.chi : '',
-      venditori: venditori154_(),
+      venditori: pinValido ? venditori154_() : [],
       prodotti: prodotti154_().map(function (x) { return { codice: x.codice, nome: x.nome }; })
     }));
   } else {
-    titolo = 'Vendite 154';
+    titolo = 'Calottino 154';
     html = PAGINA_APP_154.replace('__INIT__', json154_({
       url: url,
       prodotto: p.p || '',
       pin: pinValido ? String(p.pin).trim() : '',
-      chi: venditoriVeloci154_().indexOf(p.chi) > -1 ? p.chi : '',
-      venditori: venditoriVeloci154_()
+      chi: p.chi && venditoriVeloci154_().indexOf(p.chi) > -1 ? p.chi : '',
+      venditori: []
     }));
   }
   return HtmlService.createHtmlOutput(html)
@@ -170,7 +191,7 @@ function prodotti154_() {
       riga: i + 5, codice: codice, nome: String(r[1] || codice), variante: String(r[2] || ''),
       pi: num154_(r[7]), pe: num154_(r[8]),
       giacenza: String(r[2]).indexOf('nessuna giacenza') > -1 ? null : (num154_(r[14]) === null ? 0 : num154_(r[14])),
-      soglia: num154_(r[15]),
+      soglia: num154_(r[15]), scorta: num154_(r[11]), car: num154_(r[12]),
       fotoLink: colFoto < 0 ? '' : String(r[colFoto] || '').trim(),
       cat: colCat < 0 ? '' : String(r[colCat] || '').trim(),
       ord: colOrd < 0 ? null : num154_(r[colOrd])
@@ -259,6 +280,25 @@ function fotoDaDrive154_(link) {
 }
 
 // ---------- funzioni chiamate dall'app ----------
+// ---------- pagina pubblica: solo nomi, foto e pezzi. Niente prezzi, soci, vendite o cassa. ----------
+// n: null = mai contato né caricato, quindi il numero non si sa ancora.
+function vetrina() {
+  const cache = CacheService.getScriptCache(); let v = cache.get('vetrina1');
+  if (v) v = JSON.parse(v);
+  else {
+    const tg = taglieGiac154_(), su = function (n) { return Math.max(0, n || 0); };
+    v = { ora: Date.now(), taglie: APP154.TAGLIE, prodotti: prodotti154_().filter(function (p) { return p.giacenza !== null && (p.pi !== null || p.pe !== null); }).map(function (p) {
+      const t = tg[p.codice], saputo = t ? p.scorta > 0 || p.car > 0 : p.scorta !== null || p.car > 0, o = { c: p.codice, nome: p.nome, cat: p.cat, ord: p.ord, f: p.fotoLink, n: saputo ? su(p.giacenza) : null };
+      if (t && saputo) { o.gt = {}; APP154.TAGLIE.forEach(function (k) { o.gt[k] = su(t[k]); }); }
+      return o;
+    }) };
+    try { cache.put('vetrina1', JSON.stringify(v), 60); } catch (e) {}
+  }
+  const fm = fotoMolte154_(v.prodotti.map(function (p) { return p.f; }));
+  v.prodotti.forEach(function (p, i) { p.foto = (fm[i] != null ? fm[i] : fotoDaDrive154_(p.f)) || FOTO_154[p.c] || ''; p.emoji = APP154.EMOJI[p.c] || '📦'; delete p.f; delete p.c; });
+  return v;
+}
+
 function venditori() { return venditoriVeloci154_(); }
 
 function dati(pin) {
@@ -273,7 +313,7 @@ function dati(pin) {
       x.foto = (x.fotoPre != null ? x.fotoPre : fotoDaDrive154_(x.fotoLink)) || FOTO_154[x.codice] || ''; delete x.fotoPre;
       delete x.fotoLink;
       x.emoji = APP154.EMOJI[x.codice] || '📦';
-      delete x.riga;
+      delete x.riga; delete x.scorta; delete x.car;
       return x;
     })
   };
@@ -1099,7 +1139,8 @@ function gestione(pin) {
       nuovi: Number(r[8]) || 0, ultimo: r[11] instanceof Date ? giorno154_(r[11]) : '', giorni: r[11] instanceof Date ? Math.floor((oggi154_() - r[11]) / 86400000) : null, fatti: Number(r[12]) || 0, testo: String(r[13]) };
   });
   const elenchi = ss.getSheetByName('Elenchi').getRange(2, 1, 29, 1).getValues().map(function (r) { return String(r[0]); }).filter(function (x) { return x && x !== 'Giroconto'; });
-  return { chiusura: c, chiuso: giorno154_(chiusoFino154_()), controlli: ctrl, debitori: deb, approva: daApprovare154_(io), categorie: elenchi, soglia: soglia154_(), pausa: APP154.GIORNI_TRA_SOLLECITI };
+  const vp = venditoriPin154_();
+  return { accessi: vp.nomi.map(function (n) { return { nome: n, ok: !!vp.hash[n] }; }), chiusura: c, chiuso: giorno154_(chiusoFino154_()), controlli: ctrl, debitori: deb, approva: daApprovare154_(io), categorie: elenchi, soglia: soglia154_(), pausa: APP154.GIORNI_TRA_SOLLECITI };
 }
 
 // Due persone: la prima conta, la seconda controlla e chiude. I saldi del momento restano scritti e fissi.
@@ -1278,7 +1319,9 @@ function approva(pin, a) {
 
 // Copia di sicurezza del Gestionale, il primo di ogni mese
 function copiaMensile154() {
-  const nome = 'Copia Gestionale ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  const cache = CacheService.getScriptCache(), nome = 'Copia Gestionale ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  if (cache.get('copia') || DriveApp.getFolderById(APP154.CARTELLA_BACKUP).getFilesByName(nome).hasNext()) { console.log(nome + ' già presente'); return; }
+  cache.put('copia', '1', 21600);
   DriveApp.getFileById(APP154.SS_ID).makeCopy(nome, DriveApp.getFolderById(APP154.CARTELLA_BACKUP));
   console.log(nome + ' creata');
 }
@@ -1303,6 +1346,7 @@ function venditaRapida154_(p) {
 // ---------- widget della app Claude (senza PIN: solo listino e vendite Interno/Esterno) ----------
 function widgetClaude154_(p) {
   let out;
+  if (!APP154.WIDGET_SENZA_PIN) return ContentService.createTextOutput(JSON.stringify({ errore: 'Widget sospeso: usa l\'app' })).setMimeType(ContentService.MimeType.JSON);
   try {
     if (p.azione === 'wannulla') {
       const a = annulla(INTERNO154, String(p.id || ''));
