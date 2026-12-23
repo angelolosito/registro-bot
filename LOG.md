@@ -387,3 +387,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetti/app-vendite-154 (codice, prove), progetto Apps Script, Gestionale (Prima nota I5, Soci F), Drive 00 Regole e manuali.
 - Stato: da continuare
 - Note: 93 prove sul server e percorso completo delle schermate superati su dati inventati; dal vivo solo lettura, nessuna registrazione di prova nel Gestionale. Con la v16 i mesi dei nuovi soci entrano da soli nel dovuto: non serve più correggere Soci O a mano. Manca il saldo reale PayPal (Riepilogo D17).
+
+### 2026-12-23 14:55 | claude | App vendite v17: pagina pubblica con le scorte
+- Fatto: su richiesta del proprietario il link dell'app apre una pagina pubblica in sola lettura con i prodotti e i pezzi in magazzino, anche per taglia, senza prezzi; area privata con utenti e PIN in fondo. Gli articoli mai contati risultano "In aggiornamento", non esauriti. Per sicurezza, ora che il link gira: primo accesso solo con un codice dato dal responsabile e widget senza PIN spento.
+- Dove: progetti/app-vendite-154, progetto Apps Script (versione Google 19).
+- Stato: finito
+- Note: 106 prove sul server e percorso delle schermate superati su dati inventati; dal vivo controllate in sola lettura la pagina pubblica e la chiusura del widget. Locandina rimandata dal proprietario.
