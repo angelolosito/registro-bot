@@ -32,6 +32,7 @@ Fondo del gruppo "Diavoli Rossi" del 154°: cassa, inventario gadget, vendite, q
 | Solleciti | Registro dei contatti per le quote |
 | Chiusure | Chiusura mensile e riconciliazione: contato, differenza, spiegazione, chi ha contato e chi ha verificato |
 | Inventario | Conte fisiche e rettifiche, applicate solo se approvate |
+| Missioni | Una riga per missione (righe 6-15), articoli (19-48) e movimenti (dalla 52): anticipi, quote, vendite, pezzi rimasti. Separato da Prodotti, cassa e PayPal; la colonna "In cassa?" dice se il movimento è stato riportato anche in Prima nota. Non registrare le vendite delle missioni in Vendite |
 | Controlli | Verifiche automatiche: tutte OK se i conti tornano |
 | Report capo | Una pagina di soli totali, senza nomi |
 | Movimenti | Calcolato: tutti i movimenti di Contanti e PayPal in ordine di data |
@@ -42,7 +43,7 @@ Fondo del gruppo "Diavoli Rossi" del 154°: cassa, inventario gadget, vendite, q
 Le righe di esempio nei fogli sono marcate "ESEMPIO – cancellare".
 
 ## Come funzionano le evoluzioni del 22/12/2026
-- **ID socio**: Soci colonna P, S001 in poi, valore fisso legato alla riga (riga n = S(n-4)), mai riusato. Quote J, Vendite P e Ordini D ricavano l'ID dal nome (o da Nomi soci); l'app v15 lo scrive come valore. I totali dei soci si calcolano sull'ID, quindi rinominare non cambia i conti.
+- **ID socio**: Soci colonna P, S001 in poi, valore fisso legato alla riga (riga n = S(n-4)), mai riusato. Quote J, Vendite P e Ordini D ricavano l'ID dal nome (o da Nomi soci); l'app (dalla v15) lo scrive come valore. I totali dei soci si calcolano sull'ID, quindi rinominare non cambia i conti.
 - **Ordini**: importati i 51 articoli del modulo maglie (111 pezzi, 1.352 €). Il foglio "Ordine maglie Calottino" è archivio. Un ordine non si riscrive in Vendite: cassa e magazzino leggono Ordini direttamente. Due diciture speciali: metodo "Già nel saldo iniziale" (pagato prima del 22/12, non entra in cassa) e consegnato da "Prima del conteggio" (ritirato prima della conta, non scala il magazzino).
 - **Mese chiuso**: Chiusure B3 è l'ultimo giorno chiuso. Le date fino a quel giorno sono rifiutate in Vendite, Quote, Carichi, Prima nota e Ordini. Si corregge nel mese corrente.
 - **Ruoli** (Venditori colonna D): Venditore corregge le proprie voci entro 24 ore; Tesoriere e Responsabile fanno spese, conteggi, chiusure e solleciti. Ruoli attuali provvisori.

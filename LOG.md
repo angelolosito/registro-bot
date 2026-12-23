@@ -376,6 +376,30 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Stato: finito
 - Note: nel registro solo aggregati, niente nomi con importi
 
+### 2026-12-23 14:15 | claude | Spesa del riordine merce
+- Fatto: su indicazione del proprietario registrata in Prima nota riga 5 un'uscita PayPal di 3.014 € per il riordine (felpe, lupetti, berretti, scaldacollo, portachiavi). Totale ordine 3.957 €, meno 943 € già dati in contanti e mai entrati in cassa, citati solo nella nota.
+- Dove: Gestionale, Prima nota riga 5.
+- Stato: da continuare
+- Note: PayPal calcolato prima 5.199,20 €, dopo 2.185,20 €; Contanti 0 € invariato; giacenze non toccate. Mancano la seconda firma (Approvato da) e il saldo reale della colletta dopo il pagamento (Riepilogo D17, fermo al 22/12). Quando arriva la merce NON registrare di nuovo il costo in Carichi con metodo Contanti o PayPal: uscirebbe due volte.
+
+### 2026-12-23 14:35 | claude | App vendite v16 online
+- Fatto: su richiesta del proprietario pubblicata la versione 16 (versione Google 18, stesso link). Carrello con più articoli e un solo pagamento; iscrizione, mesi, kit e regali del socio in una sola conferma; al nuovo socio si chiede quanti mesi deve quest'anno; salvataggi in sottofondo con ripresa se manca la rete; carico per più taglie e ordini con più articoli. Seconda firma sulla spesa del riordine inserita. Un segno "kit consegnato" allineato in Soci (il kit era già registrato in Vendite). Manuale rapido aggiornato.
+- Dove: progetti/app-vendite-154 (codice, prove), progetto Apps Script, Gestionale (Prima nota I5, Soci F), Drive 00 Regole e manuali.
+- Stato: da continuare
+- Note: 93 prove sul server e percorso completo delle schermate superati su dati inventati; dal vivo solo lettura, nessuna registrazione di prova nel Gestionale. Con la v16 i mesi dei nuovi soci entrano da soli nel dovuto: non serve più correggere Soci O a mano. Manca il saldo reale PayPal (Riepilogo D17).
+
+### 2026-12-23 14:55 | claude | App vendite v17: pagina pubblica con le scorte
+- Fatto: su richiesta del proprietario il link dell'app apre una pagina pubblica in sola lettura con i prodotti e i pezzi in magazzino, anche per taglia, senza prezzi; area privata con utenti e PIN in fondo. Gli articoli mai contati risultano "In aggiornamento", non esauriti. Per sicurezza, ora che il link gira: primo accesso solo con un codice dato dal responsabile e widget senza PIN spento.
+- Dove: progetti/app-vendite-154, progetto Apps Script (versione Google 19).
+- Stato: finito
+- Note: 106 prove sul server e percorso delle schermate superati su dati inventati; dal vivo controllate in sola lettura la pagina pubblica e la chiusura del widget. Locandina rimandata dal proprietario.
+
+### 2026-12-23 15:20 | claude | Pagina Missioni nel Gestionale, con la TLP
+- Fatto: su richiesta del proprietario creato il foglio Missioni, valido per tutte le missioni: riepilogo, articoli e movimenti. Inserita la TLP: anticipo 400 €, quota dalla divisione 243 €, 23 patch a 10 € (1 venduta, 22 rimaste), 21 litografie a 5-10 €. Calcolato: rientrati 253 € su 400 €, valore dei pezzi rimasti da 325 a 430 €. Aggiunta la riga in LEGGIMI.
+- Dove: Gestionale, fogli Missioni e LEGGIMI. App non toccata.
+- Stato: da continuare
+- Note: articoli fuori da Prodotti, quindi fuori da magazzino, app e pagina pubblica. Movimenti della pagina fuori da cassa e PayPal. Da confermare dal proprietario: se i 243 € comprendono la restituzione dell'anticipo, metodo e data degli incassi. PayPal calcolato prima 2.185,20 €, dopo 2.225,20 €: i 40 € in più sono due saldi di ordini incassati dall'app nel frattempo, non le missioni.
+
 ### 2026-12-23 16:10 | muse | Check modifiche Claude e stato Gestionale/app
 - Fatto: riletti LOG e Gestionale su richiesta del proprietario. Nessuna nuova voce di Claude in data 23/12: il suo lavoro resta quello della sera 22/12 (Gestionale 2.0, app v15). Registrazioni odierne da app verificate in Vendite/Quote/Ordini con ID socio e taglie. Conti riconciliati: PayPal calcolato 2.398,20 € = saldo iniziale 4.627,20 + quote 495 + vendite 200 + saldi ordini 90 - riordine merce in Prima nota 3.014. Soci attivi 119, quote da incassare 3.105 €, ordini aperti 87 pezzi, 960 € da incassare.
 - Dove: Gestionale (Controlli, Riepilogo, Report capo, Movimenti, Prima nota, Vendite, Quote, Prodotti); registro-bot LOG
