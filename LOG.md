@@ -483,3 +483,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Riepilogo C27, C28, C29:D30, riga 46, E49:G60; Elenchi A13; Prima nota C5; Taglie C9:H9). App non toccata.
 - Stato: da continuare
 - Note: criterio del Risultato scelto da Claude, modificabile dal proprietario. Provato prima su una copia con righe finte, poi cestinata. Saldi invariati: PayPal 2.550,20 €, netto mensile di cassa invariato. Articoli sotto zero da 3 a 2 (maglietta verde, patch di gruppo). Gli ordini pagati prima del 22/12 sono nel saldo iniziale: il loro costo entra nel margine, l'incasso no. Lupetti ordinati 29 (13 personalizzati), nel riordine 27 (11 personalizzati): differenza da chiarire.
+
+### 2026-12-23 21:55 | claude | App v19: sezione Responsabile, ingresso Admin e richieste
+- Fatto: scritta e provata la versione 19 dell'app, su richiesta del proprietario. Il link apre la pagina pubblica con un pulsante Admin; scelto il nome si entra in Vendite o in Responsabile, con il cambio di sezione in fondo. Responsabile raccoglie tutto il Gestionale in sei schede, con modifiche vere nel foglio. In Ordini "Nuovo ordine" è diventato "Nuova richiesta", con sotto l'elenco a tendina.
+- Dove: `progetti/app-vendite-154/` (codice completo, sorgenti, prove, LEGGIMI). Gestionale non toccato.
+- Stato: da continuare
+- Note: non ancora online, serve l'ok del proprietario per pubblicare. 144 prove sul server e due percorsi completi delle schermate superati con dati inventati; schermate controllate anche su una copia locale del Gestionale, con totali uguali a Riepilogo. Ruolo nuovo "Solo vendite" per togliere la sezione a una persona. Nessun permesso Google in più.

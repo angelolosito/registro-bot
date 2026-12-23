@@ -1,6 +1,6 @@
 # App vendite 154 — codice
 
-- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione 18, 23/12/2026: **online** dalle 20:58 (versione Google 20). La 17 (versione Google 19) si recupera dalla storia di questo file o da Gestisci deployment.
+- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione **19**, 23/12/2026: pronta e provata, **non ancora online**: attende l'ok del proprietario. Online c'è la 18 (dalle 20:58, versione Google 20), che si recupera dalla storia di questo file o da Gestisci deployment.
 - `sorgenti/`: i pezzi da cui si genera. `src/server.gs` (funzioni del server), `src/app.html` (l'app), `src/qr.html` (pagina QR e widget), `foto/foto.json` (3 foto incorporate di riserva), `npm/qr.min.js` (libreria QR). Per rigenerare: `cd sorgenti && python3 build.py` crea "App vendite 154.gs".
 - Pubblicazione di una versione nuova (se chiede permessi in più l'ordine conta): prima confronta il codice online con quello del repository; incolla `codice-completo.gs`, salva; esegui `prova` e autorizza; esegui `attivaVelocita`; solo dopo Esegui il deployment > Gestisci deployment > matita > Nuova versione > Esegui il deployment. Il link /exec non cambia.
 - Link dell'app: https://script.google.com/macros/s/AKfycbyEx8Igys5oEjbTbmYQ2rpE2nOsAeANZjGXLSiUhI-ajq567S-AHi_hSwUcE_vy8Yu1/exec
@@ -9,10 +9,19 @@
 ## PIN personali (dalla versione 13)
 - Niente più PIN unico (il vecchio 1540 non funziona più). Ogni venditore sceglie il suo PIN (4–8 cifre) al primo accesso, con un codice usa e getta (dalla v17).
 - I venditori stanno nel foglio **Venditori** del Gestionale: colonna A nome, B impronta SHA-256 del PIN (non leggibile), C data in cui è stato scelto. Per aggiungere un venditore basta scrivere il nome in A.
-- Codice di primo accesso: Gestione > Accessi all'app > Dai il codice. In alternativa si scrive a mano `codice 123456` nella cella B.
+- Codice di primo accesso: Responsabile > Altro > Accessi > Dai il codice (fino alla v18: Gestione). In alternativa si scrive a mano `codice 123456` nella cella B.
 - Reset (PIN dimenticato): Angelo cancella la cella B di quella persona e le dà un codice nuovo.
 - 5 PIN sbagliati di fila bloccano quel venditore per 15 minuti.
 - Il widget Android dell'app Claude, senza PIN, è **spento** dalla v17: con il link pubblico chiunque avrebbe potuto leggere i prezzi e registrare vendite. Si riaccende con `WIDGET_SENZA_PIN: true`.
+
+## Novità della versione 19
+- **Ingresso**: il link apre sempre la pagina pubblica, con un solo pulsante **Admin** in alto. Si sceglie il nome (il PIN solo la prima volta sul telefono), poi **Vendite** o **Responsabile**. In fondo a ogni sezione c'è "Cambia sezione" (l'altra sezione o la pagina pubblica). Chi arriva da un QR va diretto al prodotto, come prima.
+- **Responsabile**: tutto il Gestionale in sei schede, in lettura e scrittura. Oggi (fondo, cose da fare, anno in breve), Soldi (saldo vero, movimenti con filtri, chiusura, PDF), Magazzino (filtri, prezzi, costo, soglia, conta, carico), Soci (scheda, storia, pagamento, sollecito), Ordini (cosa manca per taglia, ordini, richieste), Altro (approvazioni, controlli, missioni e progetti in sola lettura, accessi, registro). La vecchia scheda Gestione è confluita qui.
+- **Chi entra**: tutti i venditori. Per chiudere la sezione a una persona: ruolo `Solo vendite` (Altro > Accessi, solo il Responsabile, o Venditori colonna D). Chiusura del mese, codici di accesso e correzioni sulle voci degli altri restano a Tesoriere e Responsabile.
+- **Richieste**: nella scheda Ordini "Nuovo ordine" è diventato "Nuova richiesta" e scrive nel foglio Richieste; sotto, a tendina, tutte le richieste. Un ordine nuovo nasce da una richiesta con "Trasforma in ordine" (la richiesta diventa Ordinata, con il numero dell'ordine nelle note).
+- **Regole di scrittura**: ogni modifica passa dal server con il lucchetto e finisce nel Registro modifiche (le richieste nuove no); se nel frattempo il foglio è cambiato, si ferma e avvisa. Cambiando un prezzo, le vendite già scritte tengono il loro. Il costo calcolato dai Carichi non si modifica a mano.
+- Funzioni nuove: `entra`, `cruscotto`, `saldoReale`, `salvaProdotto`, `salvaSocio`, `richieste`, `salvaRichiesta`, `cambiaRuolo`. Nessun permesso Google in più, nessuna modifica alla struttura dei fogli.
+- Prove: `node test.js`; `node schermate.js vendite` e `node schermate.js responsabile` si possono lanciare insieme.
 
 ## Novità della versione 18
 - **Ordini: si legge sempre chi ha pagato.** Accanto a ogni socio c'è "Pagato" o "Da pagare X €"; lo stesso per ogni articolo, anche se già ritirato. Pagamento e ritiro sono due etichette separate.

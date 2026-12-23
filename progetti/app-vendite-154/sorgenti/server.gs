@@ -56,7 +56,7 @@ let SS_CACHE154_ = null;
 function ss154_() { return SS_CACHE154_ || (SS_CACHE154_ = SpreadsheetApp.openById(APP154.SS_ID)); }
 // ---------- PIN personali (foglio "Venditori" del Gestionale: A nome, B impronta del PIN) ----------
 // Ogni venditore sceglie il suo PIN al primo accesso, con un codice usa e getta che gli dà il responsabile
-// (app > Gestione > Accessi, oppure a mano in colonna B: codice 123456). Il link è pubblico: senza codice
+// (app > Responsabile > Altro > Accessi, oppure a mano in colonna B: codice 123456). Il link è pubblico: senza codice
 // chiunque potrebbe prendersi un nome ancora libero. Per resettare un PIN: svuota la cella B e dai un codice nuovo.
 const INTERNO154 = 'interno-' + Utilities.getUuid(); // chiave valida solo dentro lo script (widget)
 let VEND_CACHE154_ = null;
@@ -67,7 +67,7 @@ function venditoriPin154_() {
   if (!sh || sh.getLastRow() < 5) { out.nomi = APP154.VENDITORI.slice(); return (VEND_CACHE154_ = out); }
   sh.getRange(5, 1, sh.getLastRow() - 4, 4).getValues().forEach(function (r, i) {
     const n = String(r[0] || '').trim(); if (!n) return;
-    out.ruolo[n] = ['Tesoriere', 'Responsabile'].indexOf(String(r[3]).trim()) > -1 ? String(r[3]).trim() : 'Venditore';
+    out.ruolo[n] = RUOLI154.indexOf(String(r[3]).trim()) > -1 ? String(r[3]).trim() : 'Venditore';
     out.nomi.push(n); const b = String(r[1] || '').trim(), c = b.match(/^codice\s*:?\s*(\d{4,8})$/i);
     out.hash[n] = /^[0-9a-f]{64}$/.test(b) ? b : ''; out.cod[n] = c ? c[1] : ''; out.riga[n] = i + 5;
   });
@@ -306,7 +306,7 @@ function dati(pin) {
   return {
     venditori: venditori154_(),
     soci: soci154_(),
-    ruolo: ruolo154_(pin), chiuso: giorno154_(chiusoFino154_()),
+    ruolo: ruolo154_(pin), area: area154_(pin), chiuso: giorno154_(chiusoFino154_()),
     tariffe: tariffe154_(),
     kit: APP154.KIT, taglie: APP154.TAGLIE,
     prodotti: (function (ps) { const tg = taglieGiac154_(); ps.forEach(function (x) { if (tg[x.codice]) x.gt = tg[x.codice]; }); const fm = fotoMolte154_(ps.map(function (x) { return x.fotoLink; })); return ps.map(function (x, i) { x.fotoPre = fm[i]; return x; }); })(prodotti154_()).map(function (x) {
@@ -1019,6 +1019,13 @@ function nuovoOrdine(pin, o) {
       }
       sh.getRange(row, 26).setValue('da app · ' + chi154_(pin) + (o.note ? ' · ' + String(o.note).slice(0, 120) : '') + (ref ? ' · #' + ref : ''));
     });
+    if (o.richiesta) { // nato da una richiesta: resta scritto anche lì
+      const q = richieste154_().filter(function (y) { return y.riga === Number(o.richiesta.riga); })[0];
+      if (q && q.da === String(o.richiesta.da) && q.cosa === String(o.richiesta.cosa) && q.stato === 'Da fare') {
+        const sr = ss154_().getSheetByName('Richieste');
+        sr.getRange(q.riga, 7).setValue('Ordinata'); sr.getRange(q.riga, 9).setValue(testo154_([q.note, 'Ordine ' + ids.join(', ')].filter(String).join(' · '), 300));
+      }
+    }
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
   const m = { id: ids[0], ids: ids, messaggio: so.nome + ' · ' + rr.map(function (a) { return a.qta + '× ' + a.prod.nome + (a.taglia ? ' ' + a.taglia : ''); }).join(', ') + (versa ? ' · versati ' + versa + ' € ' + met : '') };
@@ -1106,7 +1113,7 @@ function correggiOrdine(pin, c) {
 }
 
 // ====================================================================
-// GESTIONE (tesoriere e responsabile): chiusure, controlli, solleciti, inventario
+// GESTIONE (sezione Responsabile): chiusure, controlli, solleciti, inventario
 // ====================================================================
 function primoGiorno154_(d, piu) { return new Date(d.getFullYear(), d.getMonth() + (piu || 0), 1); }
 // Il primo mese non ancora chiuso
@@ -1128,7 +1135,7 @@ function mese154_(d) { return ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio
 
 function gestione(pin) {
   if (!pinOk154_(pin)) return { errore: 'PIN' };
-  if (!gestore154_(pin)) return { errore: SOLO_GESTORI154 };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
   const ss = ss154_(), io = chi154_(pin);
   const c = chiusura154_(); if (c) { delete c.d; delete c.row; }
   const ctrl = ss.getSheetByName('Controlli').getRange(5, 1, 30, 4).getValues().filter(function (r) { return r[2] === 'Da sistemare'; })
@@ -1140,13 +1147,13 @@ function gestione(pin) {
   });
   const elenchi = ss.getSheetByName('Elenchi').getRange(2, 1, 29, 1).getValues().map(function (r) { return String(r[0]); }).filter(function (x) { return x && x !== 'Giroconto'; });
   const vp = venditoriPin154_();
-  return { accessi: vp.nomi.map(function (n) { return { nome: n, ok: !!vp.hash[n] }; }), chiusura: c, chiuso: giorno154_(chiusoFino154_()), controlli: ctrl, debitori: deb, approva: daApprovare154_(io), categorie: elenchi, soglia: soglia154_(), pausa: APP154.GIORNI_TRA_SOLLECITI };
+  return { accessi: vp.nomi.map(function (n) { return { nome: n, ok: !!vp.hash[n], ruolo: vp.ruolo[n] }; }), chiusura: c, chiuso: giorno154_(chiusoFino154_()), controlli: ctrl, debitori: deb, approva: daApprovare154_(io), categorie: elenchi, soglia: soglia154_(), pausa: APP154.GIORNI_TRA_SOLLECITI };
 }
 
 // Due persone: la prima conta, la seconda controlla e chiude. I saldi del momento restano scritti e fissi.
 function salvaConteggio(pin, c) {
   if (!pinOk154_(pin)) return { errore: 'PIN' };
-  if (!gestore154_(pin)) return { errore: SOLO_GESTORI154 };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
   const cont = num154_(c.contanti), pp = num154_(c.paypal);
   if (cont === null || pp === null) return { errore: 'Scrivi i contanti contati e il saldo PayPal' };
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
@@ -1186,7 +1193,7 @@ function chiudiMese(pin, c) {
 }
 function creaRendiconto(pin) {
   if (!pinOk154_(pin)) return { errore: 'PIN' };
-  if (!gestore154_(pin)) return { errore: SOLO_GESTORI154 };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
   return { pdf: rendiconto154_(primoGiorno154_(chiusoFino154_() && chiusoFino154_().getTime() >= new Date(2026, 11, 31).getTime() ? chiusoFino154_() : oggi154_())), messaggio: 'Rendiconto pronto ✔' };
 }
 // PDF del mese: solo totali, nessun nome di socio
@@ -1233,7 +1240,7 @@ function rendiconto154_(mese) {
 
 function registraSollecito(pin, r) {
   if (!pinOk154_(pin)) return { errore: 'PIN' };
-  if (!gestore154_(pin)) return { errore: SOLO_GESTORI154 };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
   const so = soci154_().filter(function (x) { return x.id === r.id; })[0];
   if (!so) return { errore: 'Socio non trovato' };
   if (!(so.residuo > 0)) return { errore: so.nome + ' è in regola' };
@@ -1252,7 +1259,7 @@ function registraSollecito(pin, r) {
 
 function contaMagazzino(pin, r) {
   if (!pinOk154_(pin)) return { errore: 'PIN' };
-  if (!gestore154_(pin)) return { errore: SOLO_GESTORI154 };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
   const prod = prodotti154_().filter(function (x) { return x.codice === String(r.codice); })[0];
   if (!prod) return { errore: 'Prodotto sconosciuto' };
   const tg = taglieGiac154_()[prod.codice], taglia = tg ? tagliaOk154_(r.taglia) : '';
@@ -1274,7 +1281,7 @@ function contaMagazzino(pin, r) {
 
 function movimentoCassa(pin, m) {
   if (!pinOk154_(pin)) return { errore: 'PIN' };
-  if (!gestore154_(pin)) return { errore: SOLO_GESTORI154 };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
   const imp = num154_(m.importo), conto = ['Contanti', 'PayPal'].indexOf(m.conto) > -1 ? m.conto : '', d = motivo154_(m.descrizione);
   if (!(imp > 0 && imp <= 100000)) return { errore: 'Importo non valido' };
   if (!conto) return { errore: 'Scegli contanti o PayPal' };
@@ -1304,7 +1311,7 @@ function daApprovare154_(io) {
 }
 function approva(pin, a) {
   if (!pinOk154_(pin)) return { errore: 'PIN' };
-  if (!gestore154_(pin)) return { errore: SOLO_GESTORI154 };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
   const io = chi154_(pin), lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     // riga e testo devono essere quelli visti sullo schermo
@@ -1315,6 +1322,206 @@ function approva(pin, a) {
     SpreadsheetApp.flush();
   } finally { lock.releaseLock(); }
   const g = gestione(pin); g.messaggio = 'Approvata ✔'; return g;
+}
+
+// ====================================================================
+// SEZIONE RESPONSABILE: lettura completa del Gestionale e modifiche dirette
+// Ci entrano tutti i venditori, tranne chi ha "Solo vendite" nel foglio Venditori, colonna D
+// (si cambia anche dall'app: Responsabile > Altro > Accessi). Chiudere il mese, dare i codici
+// e cambiare gli accessi resta a tesoriere e responsabile.
+// ====================================================================
+const RUOLI154 = ['Venditore', 'Tesoriere', 'Responsabile', 'Solo vendite'];
+const NIENTE_AREA154 = 'La sezione Responsabile non è attiva per il tuo nome';
+function area154_(tok) { return tok !== INTERNO154 && ruolo154_(tok) !== 'Solo vendite'; }
+// Controllo del PIN all'ingresso, prima di scegliere la sezione
+function entra(pin) {
+  const e = verificaPin154_(pin); if (e) return { errore: e };
+  return { ruolo: ruolo154_(pin), area: area154_(pin) };
+}
+// Il testo scritto a mano resta testo: "+39..." o "=..." non diventano numeri o formule
+function testo154_(s, max) { s = String(s == null ? '' : s).trim().replace(/\s+/g, ' ').slice(0, max || 200); return /^[=+\-@']/.test(s) ? "'" + s : s; }
+function righe154_(nome, cols, da) {
+  const sh = ss154_().getSheetByName(nome); if (!sh) return [];
+  da = da || 5; const n = sh.getLastRow() - da + 1; return n < 1 ? [] : sh.getRange(da, 1, n, Math.min(cols, sh.getMaxColumns())).getValues();
+}
+function n0154_(v) { return Math.round((Number(v) || 0) * 100) / 100; }
+// Riepilogo: le voci si cercano dal nome in colonna B, non dal numero di riga
+function riepilogo154_() {
+  const v = ss154_().getSheetByName('Riepilogo').getRange(1, 1, 80, 8).getValues();
+  return { v: v, riga: function (re, da) { for (let i = da || 0; i < v.length; i++) if (re.test(String(v[i][1]).trim())) return i; return -1; } };
+}
+
+function cruscotto(pin) {
+  const e = verificaPin154_(pin); if (e) return { errore: e };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
+  const R = riepilogo154_(), c = function (re, k) { const i = R.riga(re); return i < 0 ? '' : R.v[i][k || 2]; };
+  const saldo = function (re) { return { calc: n0154_(c(re)), reale: num154_(c(re, 3)) }; };
+  const im = R.riga(/^ANDAMENTO MENSILE/i), ic = R.riga(/^USCITE E ENTRATE PER CATEGORIA/i), mesi = [], cat = [];
+  if (im > -1) for (let i = im + 2; i < im + 14 && i < 80; i++) mesi.push({ m: String(R.v[i][1]), v: n0154_(R.v[i][2]), q: n0154_(R.v[i][3]), a: n0154_(R.v[i][4]), acq: n0154_(R.v[i][5]), u: n0154_(R.v[i][6]), n: n0154_(R.v[i][7]) });
+  if (ic > -1) for (let i = ic + 2; i < (im > -1 ? im : ic + 14); i++) { const x = { n: String(R.v[i][1]), e: n0154_(R.v[i][2]), u: n0154_(R.v[i][3]) }; if (x.n && (x.e || x.u)) cat.push(x); }
+  const out = {
+    ora: Date.now(), chi: chi154_(pin), ruolo: ruolo154_(pin), url: 'https://docs.google.com/spreadsheets/d/' + APP154.SS_ID + '/edit',
+    anno: Number(c(/^Anno di riferimento/i)) || new Date().getFullYear(), annoOggi: new Date().getFullYear(),
+    contanti: saldo(/^Contanti$/i), paypal: saldo(/^PayPal$/i), merce: n0154_(c(/^Valore merce/i)),
+    conto: { ricavi: n0154_(c(/^Ricavi vendite/i)), costo: n0154_(c(/Costo del venduto/i)), quote: n0154_(c(/^\+ Quote soci/i)), altre: n0154_(c(/^\+ Altre entrate/i)), uscite: n0154_(c(/^. Uscite \(/i)),
+      risultato: n0154_(c(/RISULTATO DELL.ANNO/i)), nota: String(c(/RISULTATO DELL.ANNO/i, 3) || ''), merce: n0154_(c(/^Acquisti merce/i)) },
+    quoteDa: n0154_(c(/^Quote ancora da incassare/i)), mesi: mesi, categorie: cat
+  };
+  const tg = taglieGiac154_(), tOrd = {};
+  righe154_('Taglie', 22).forEach(function (r) { if (r[0]) { const o = {}; APP154.TAGLIE.forEach(function (t, k) { o[t] = Number(r[16 + k]) || 0; }); tOrd[String(r[0]).trim()] = o; } });
+  out.prodotti = righe154_('Prodotti', 29).filter(function (r) { return String(r[0]).trim(); }).map(function (r) {
+    const k = String(r[0]).trim(), senza = String(r[2]).indexOf('nessuna giacenza') > -1;
+    return { c: k, nome: String(r[1] || k), var: String(r[2] || ''), costoM: num154_(r[4]), costoC: num154_(r[5]), costo: num154_(r[6]), pi: num154_(r[7]), pe: num154_(r[8]),
+      iniz: num154_(r[11]), car: Number(r[12]) || 0, usc: Number(r[13]) || 0, g: senza ? null : Number(r[14]) || 0, soglia: num154_(r[15]), stato: String(r[16] || ''), valore: n0154_(r[17]),
+      vend: Number(r[18]) || 0, ricavi: n0154_(r[19]), margine: num154_(r[20]), note: String(r[22] || ''), cat: String(r[24] || ''), ord: num154_(r[25]), imp: senza ? 0 : Number(r[27]) || 0, gt: tg[k] || null, go: tOrd[k] || null };
+  });
+  out.soci = righe154_('Soci', 16).filter(function (r) { return String(r[0]).trim() && !/ESEMPIO/i.test(r[0]); }).map(function (r) {
+    return { id: String(r[15] || ''), nome: String(r[0]).trim(), cat: String(r[2] || ''), dal: giorno154_(r[3]), stato: String(r[4] || ''), kit: String(r[5]) === 'Sì', iscr: String(r[6] || ''),
+      versato: n0154_(r[7]), dovuto: n0154_(r[8]), residuo: n0154_(r[9]), contatto: String(r[11] || ''), note: String(r[12] || ''), reparto: String(r[13] || '') };
+  });
+  out.movimenti = righe154_('Movimenti', 6).filter(function (r) { return r[0] instanceof Date && r[1]; }).map(function (r) { return [giorno154_(r[0]), String(r[1]), n0154_(r[2]), String(r[3]), String(r[4] || ''), String(r[5] || '')]; });
+  out.vendite = righe154_('Vendite', 16).filter(function (r) { return r[1]; }).map(function (r) { return [giorno154_(r[0]), String(r[1]), Number(r[3]) || 0, String(r[4]), n0154_(r[6]), String(r[7] || ''), String(r[8] || ''), String(r[9] || ''), String(r[14] || ''), String(r[15] || '')]; });
+  out.quote = righe154_('Quote', 10).filter(function (r) { return r[1]; }).map(function (r) { return [giorno154_(r[0]), String(r[9] || ''), String(r[2]), r[3] === '' ? '' : Number(r[3]), n0154_(r[5]), String(r[6] || '')]; });
+  out.ordini = ordini(pin);
+  out.richieste = richieste154_();
+  // Missioni: tre tabelle nello stesso foglio, si leggono fino alla prima riga vuota dopo ogni titolo
+  const mi = righe154_('Missioni', 12, 1), tab = function (re, n) {
+    let i = 0; while (i < mi.length && !re.test(String(mi[i][0]))) i++;
+    const o = []; for (i += 2; i < mi.length && !/^\d+\. /.test(String(mi[i][0])); i++) if (mi[i][0] !== '') o.push(mi[i].slice(0, n).map(function (x) { return x instanceof Date ? giorno154_(x) : x; }));
+    return o; };
+  out.missioni = { riepilogo: tab(/^1\. /, 12), articoli: tab(/^2\. /, 11), movimenti: tab(/^3\. /, 11) };
+  out.progetti = righe154_('Progetti', 16).filter(function (r) { return r[1]; }).map(function (r) { return r.slice(0, 16).map(function (x) { return x instanceof Date ? giorno154_(x) : x; }); });
+  out.registro = righe154_('Registro modifiche', 12).filter(function (r) { return r[0]; }).slice(-60).reverse().map(function (r) { return [giorno154_(r[0]), String(r[1]), String(r[3]), String(r[4]), String(r[5]), String(r[6]), String(r[7]), String(r[9]), String(r[11])]; });
+  out.gest = gestione(pin);
+  return out;
+}
+
+// Saldo vero letto sul conto (colonna "Contato / reale" di Riepilogo): non crea movimenti, serve a vedere se i conti tornano
+function saldoReale(pin, x) {
+  if (!pinOk154_(pin)) return { errore: 'PIN' };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
+  const conto = ['Contanti', 'PayPal'].indexOf(x.conto) > -1 ? x.conto : '', v = num154_(x.importo);
+  if (!conto) return { errore: 'Scegli contanti o PayPal' };
+  if (v === null || v < 0 || v > 1000000) return { errore: 'Scrivi il saldo vero' };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const R = riepilogo154_(), i = R.riga(new RegExp('^' + conto + '$', 'i')); if (i < 0) return { errore: 'Non trovo la riga ' + conto + ' in Riepilogo' };
+    const prima = num154_(R.v[i][3]);
+    ss154_().getSheetByName('Riepilogo').getRange(i + 1, 4).setValue(v);
+    registro154_(pin, 'Saldo reale', 'Riepilogo', conto, prima === null ? 'vuoto' : prima + ' €', v + ' €', 0, 'letto sul conto');
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return { messaggio: 'Saldo vero di ' + conto + ' aggiornato ✔' };
+}
+
+// Modifica di alcune celle di una riga. campi: { chiave: { col, tipo } }. Se nel frattempo qualcuno ha cambiato il foglio, si ferma.
+function cambiaCelle154_(sh, row, campi, prima, nuovi) {
+  const r = sh.getRange(row, 1, 1, sh.getLastColumn()).getValues()[0], uguale = function (a, b, t) { return t === 'numero' ? num154_(a) === num154_(b) : String(a == null ? '' : a).trim() === String(b == null ? '' : b).trim(); };
+  const da = [], a = [], scrivi = [];
+  for (const k in campi) {
+    if (!(k in nuovi)) continue;
+    const f = campi[k], ora = r[f.col - 1]; let v = nuovi[k];
+    if (f.tipo === 'numero') { v = v === '' || v === null ? null : num154_(v); if (nuovi[k] !== '' && nuovi[k] !== null && v === null || v !== null && !(v >= 0 && v <= 100000)) return { errore: f.nome + ': numero non valido' }; }
+    else if (f.valori && f.valori.indexOf(v) < 0) return { errore: f.nome + ': valore non valido' };
+    if (uguale(ora, v, f.tipo)) continue;
+    if (!uguale(ora, prima[k], f.tipo)) return { errore: f.nome + ' è appena stato cambiato da un\'altra persona. Aggiorna e riprova.' };
+    da.push(f.nome + ': ' + (ora === '' ? 'vuoto' : ora)); a.push(f.nome + ': ' + (v === null || v === '' ? 'vuoto' : v)); scrivi.push([f.col, v, f.tipo, k]);
+  }
+  scrivi.forEach(function (s) { const c = sh.getRange(row, s[0]); if (s[1] === null || s[1] === '') c.clearContent(); else c.setValue(s[2] === 'numero' ? s[1] : testo154_(s[1], 300)); });
+  return { da: da.join(', '), a: a.join(', '), chiavi: scrivi.map(function (s) { return s[3]; }) };
+}
+function salvaProdotto(pin, x) {
+  if (!pinOk154_(pin)) return { errore: 'PIN' };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
+  const n = x.nuovi || {}; if ('nome' in n && String(n.nome).trim().length < 2) return { errore: 'Scrivi il nome del prodotto' };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  let r, nome;
+  try {
+    const p = prodotti154_().filter(function (y) { return y.codice === String(x.codice); })[0]; if (!p) return { errore: 'Prodotto non trovato' };
+    const sh = ss154_().getSheetByName('Prodotti'); nome = p.nome;
+    if (num154_(sh.getRange(p.riga, 6).getValue()) !== null) delete n.costo; // costo già calcolato dai carichi: vince quello
+    // Le vendite scritte a mano prendono il prezzo dal listino con una formula: prima di cambiarlo si fissa quello di allora
+    if (('pi' in n && num154_(n.pi) !== p.pi) || ('pe' in n && num154_(n.pe) !== p.pe)) fermaPrezzi154_(p.codice);
+    r = cambiaCelle154_(sh, p.riga, { nome: { col: 2, nome: 'Nome' }, costo: { col: 5, nome: 'Costo', tipo: 'numero' }, pi: { col: 8, nome: 'Prezzo interno', tipo: 'numero' }, pe: { col: 9, nome: 'Prezzo esterno', tipo: 'numero' }, soglia: { col: 16, nome: 'Soglia', tipo: 'numero' } }, x.prima || {}, n);
+    if (r.errore) return r;
+    if (!r.chiavi.length) return { messaggio: 'Nessuna modifica' };
+    registro154_(pin, 'Prodotto', 'Prodotti', p.codice, r.da, r.a, 0, 'dalla sezione Responsabile');
+    SpreadsheetApp.flush();
+    try { CacheService.getScriptCache().remove('vetrina1'); } catch (e) {}
+  } finally { lock.releaseLock(); }
+  return { messaggio: nome + ' aggiornato ✔' };
+}
+function fermaPrezzi154_(codice) {
+  const sh = ss154_().getSheetByName('Vendite'), n = sh.getLastRow() - 4; if (n < 1) return;
+  const v = sh.getRange(5, 1, n, 6).getValues(), f = sh.getRange(5, 6, n, 1).getFormulas();
+  v.forEach(function (r, i) { if (String(r[1]).trim() === codice && f[i][0] && r[5] !== '') sh.getRange(i + 5, 6).setValue(r[5]); });
+}
+function salvaSocio(pin, x) {
+  if (!pinOk154_(pin)) return { errore: 'PIN' };
+  if (!area154_(pin)) return { errore: NIENTE_AREA154 };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  let so, r;
+  try {
+    so = soci154_().filter(function (y) { return y.id === String(x.id); })[0]; if (!so) return { errore: 'Socio non trovato' };
+    r = cambiaCelle154_(ss154_().getSheetByName('Soci'), so.riga, { cat: { col: 3, nome: 'Categoria', valori: ['Navigante', 'Altro'] }, stato: { col: 5, nome: 'Stato', valori: STATI_SOCIO154 }, kit: { col: 6, nome: 'Kit', valori: ['Sì', 'No'] },
+      contatto: { col: 12, nome: 'Contatto' }, note: { col: 13, nome: 'Note' }, reparto: { col: 14, nome: 'Reparto', valori: ['', 'PILOTI', 'OPS', 'SSTL'] } }, x.prima || {}, x.nuovi || {});
+    if (r.errore) return r;
+    if (!r.chiavi.length) return { messaggio: 'Nessuna modifica' };
+    registro154_(pin, 'Scheda socio', 'Soci', so.id, r.da, r.a, 0, 'dalla sezione Responsabile');
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return { messaggio: so.nome + ' aggiornato ✔' };
+}
+const STATI_SOCIO154 = ['Attivo', 'Sospeso (>6 mesi fuori)', 'Trasferito'];
+const STATI_RICHIESTA154 = ['Da fare', 'Ordinata', 'Consegnata', 'Annullata'];
+function richieste154_() {
+  return righe154_('Richieste', 9).map(function (r, i) { return { riga: i + 5, data: giorno154_(r[0]), da: String(r[1] || ''), codice: String(r[2] || ''), cosa: String(r[3] || ''), taglia: String(r[4] || ''), qta: Number(r[5]) || 1, stato: String(r[6] || 'Da fare'), presa: String(r[7] || ''), note: String(r[8] || '') }; })
+    .filter(function (x) { return x.da || x.cosa; });
+}
+// Le Richieste le leggono e le scrivono tutti i venditori, anche dalla scheda Ordini di Vendite
+function richieste(pin) { return pinOk154_(pin) ? richieste154_() : { errore: 'PIN' }; }
+// Senza riga = richiesta nuova; con la riga cambia stato, incaricato e note
+function salvaRichiesta(pin, x) {
+  if (!pinOk154_(pin)) return { errore: 'PIN' };
+  const ref = refOk154_(x.ref), fatto = giaFatto154_(ref); if (fatto) return fatto;
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = ss154_().getSheetByName('Richieste');
+    if (x.riga) {
+      const q = richieste154_().filter(function (y) { return y.riga === Number(x.riga); })[0];
+      if (!q || q.da !== String(x.da) || q.cosa !== String(x.cosa)) return { errore: 'La richiesta è cambiata: aggiorna e riprova' };
+      const r = cambiaCelle154_(sh, q.riga, { stato: { col: 7, nome: 'Stato', valori: STATI_RICHIESTA154 }, presa: { col: 8, nome: 'Incaricato' }, note: { col: 9, nome: 'Note' } }, x.prima || {}, x.nuovi || {});
+      if (r.errore) return r;
+      if (r.chiavi.length) registro154_(pin, 'Richiesta', 'Richieste', 'riga ' + q.riga, q.da + ', ' + q.cosa + ' · ' + r.da, r.a, 0, 'dall\'app');
+      SpreadsheetApp.flush();
+      return { messaggio: 'Richiesta aggiornata ✔' };
+    }
+    const da = socioDaTesto154_(x.da).nome, p = prodotti154_().filter(function (y) { return y.codice === String(x.codice || ''); })[0], cosa = p ? p.nome : String(x.cosa || '').trim(), q = Math.round(Number(x.qta));
+    if (da.length < 2) return { errore: 'Scrivi chi la chiede' };
+    if (cosa.length < 2) return { errore: 'Scrivi che cosa serve' };
+    if (!(q >= 1 && q <= 500)) return { errore: 'Quantità non valida' };
+    sh.getRange(primaRigaLiberaCol154_(sh, 1), 1, 1, 9).setValues([[oggi154_(), testo154_(da, 80), p ? p.codice : '', testo154_(cosa, 120), tagliaOk154_(x.taglia), q, 'Da fare', '', testo154_(x.note, 300)]]);
+    SpreadsheetApp.flush();
+    return segnaFatto154_(ref, { messaggio: 'Richiesta aggiunta ✔' });
+  } finally { lock.releaseLock(); }
+}
+// Chi può entrare nella sezione e con che ruolo: lo decide solo un Responsabile, e non su se stesso
+function cambiaRuolo(pin, x) {
+  if (!pinOk154_(pin)) return { errore: 'PIN' };
+  if (ruolo154_(pin) !== 'Responsabile') return { errore: 'Lo può fare solo il responsabile' };
+  if (RUOLI154.indexOf(x.ruolo) < 0) return { errore: 'Ruolo non valido' };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    VEND_CACHE154_ = null; const v = venditoriPin154_(), nome = String(x.nome || '');
+    if (!v.riga[nome]) return { errore: 'Venditore non trovato' };
+    if (nome === chi154_(pin)) return { errore: 'Il tuo ruolo lo cambia un altro responsabile' };
+    const prima = v.ruolo[nome], c = venditoriSheet154_().getRange(v.riga[nome], 4);
+    c.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(RUOLI154, true).build());
+    c.setValue(x.ruolo); VEND_CACHE154_ = null;
+    registro154_(pin, 'Accesso', 'Venditori', nome, prima, x.ruolo, 0, 'dalla sezione Responsabile');
+    SpreadsheetApp.flush();
+    return { messaggio: nome + ': ' + x.ruolo + ' ✔' };
+  } finally { lock.releaseLock(); }
 }
 
 // Copia di sicurezza del Gestionale, il primo di ogni mese
@@ -1376,7 +1583,7 @@ function prova() {
   console.log('TUTTO OK. Prodotti letti: ' + ps.length + '\n' + ps.map(function (p) {
     return p.codice + ' · ' + p.nome + ' · ' + (p.pi === null ? '-' : p.pi + ' €') + ' · giacenza ' + (p.giacenza === null ? '-' : p.giacenza) + (p.fotoLink ? (fotoDaDrive154_(p.fotoLink) ? ' · foto da Drive ✔' : ' · FOTO NON LEGGIBILE: controlla il link') : (FOTO_154[p.codice] ? ' · foto ✔' : ''));
   }).join('\n'));
-  ['Ordini', 'Consegne', 'Da saldare', 'Solleciti', 'Chiusure', 'Movimenti', 'Inventario', 'Registro modifiche', 'Controlli', 'Nomi soci', 'Report capo'].forEach(function (n) { if (!ss154_().getSheetByName(n)) throw new Error('Manca il foglio ' + n); });
+  ['Ordini', 'Consegne', 'Da saldare', 'Solleciti', 'Chiusure', 'Movimenti', 'Inventario', 'Registro modifiche', 'Controlli', 'Nomi soci', 'Report capo', 'Richieste', 'Missioni', 'Progetti'].forEach(function (n) { if (!ss154_().getSheetByName(n)) throw new Error('Manca il foglio ' + n); });
   const senzaId = soci154_().filter(function (x) { return !/^S\d+$/.test(x.id); }).length; if (senzaId) throw new Error(senzaId + ' soci senza ID');
   console.log('Ordini letti: ' + righeOrdini154_().length + ' · conti chiusi fino al ' + giorno154_(chiusoFino154_()));
   console.log('Cartelle: ' + DriveApp.getFolderById(APP154.CARTELLA_RENDICONTI).getName() + ', ' + DriveApp.getFolderById(APP154.CARTELLA_BACKUP).getName());
