@@ -32,6 +32,7 @@ Fondo del gruppo "Diavoli Rossi" del 154°: cassa, inventario gadget, vendite, q
 | Solleciti | Registro dei contatti per le quote |
 | Chiusure | Chiusura mensile e riconciliazione: contato, differenza, spiegazione, chi ha contato e chi ha verificato |
 | Inventario | Conte fisiche e rettifiche, applicate solo se approvate |
+| Missioni | Una riga per missione (righe 6-15), articoli (19-48) e movimenti (dalla 52): anticipi, quote, vendite, pezzi rimasti. Separato da Prodotti, cassa e PayPal; la colonna "In cassa?" dice se il movimento è stato riportato anche in Prima nota. Non registrare le vendite delle missioni in Vendite |
 | Controlli | Verifiche automatiche: tutte OK se i conti tornano |
 | Report capo | Una pagina di soli totali, senza nomi |
 | Movimenti | Calcolato: tutti i movimenti di Contanti e PayPal in ordine di data |

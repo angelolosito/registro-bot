@@ -393,3 +393,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetti/app-vendite-154, progetto Apps Script (versione Google 19).
 - Stato: finito
 - Note: 106 prove sul server e percorso delle schermate superati su dati inventati; dal vivo controllate in sola lettura la pagina pubblica e la chiusura del widget. Locandina rimandata dal proprietario.
+
+### 2026-12-23 15:20 | claude | Pagina Missioni nel Gestionale, con la TLP
+- Fatto: su richiesta del proprietario creato il foglio Missioni, valido per tutte le missioni: riepilogo, articoli e movimenti. Inserita la TLP: anticipo 400 €, quota dalla divisione 243 €, 23 patch a 10 € (1 venduta, 22 rimaste), 21 litografie a 5-10 €. Calcolato: rientrati 253 € su 400 €, valore dei pezzi rimasti da 325 a 430 €. Aggiunta la riga in LEGGIMI.
+- Dove: Gestionale, fogli Missioni e LEGGIMI. App non toccata.
+- Stato: da continuare
+- Note: articoli fuori da Prodotti, quindi fuori da magazzino, app e pagina pubblica. Movimenti della pagina fuori da cassa e PayPal. Da confermare dal proprietario: se i 243 € comprendono la restituzione dell'anticipo, metodo e data degli incassi. PayPal calcolato prima 2.185,20 €, dopo 2.225,20 €: i 40 € in più sono due saldi di ordini incassati dall'app nel frattempo, non le missioni.
