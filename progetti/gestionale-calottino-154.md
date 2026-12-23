@@ -87,4 +87,4 @@ Web app Google Apps Script "App vendite 154" (account del proprietario), sempre 
 
 ## Cose aperte
 - Esiste anche la pagina "Cruscotto Calottino 154" (solo lettura del gestionale).
-- Completare i costi dei prodotti (Prodotti colonna E, costo unitario di produzione): 17 inseriti il 23/12/2026, 22 mancanti. Se in Carichi c'è un costo per lo stesso articolo, vale quello medio dei carichi.
+- Completare i costi dei prodotti (Prodotti colonna E, costo unitario di produzione): 18 inseriti il 23/12/2026, 21 mancanti. Se in Carichi c'è un costo per lo stesso articolo, vale quello medio dei carichi.
