@@ -1,6 +1,6 @@
 # App vendite 154 — codice
 
-- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione 15, 22/12/2026: **online** dalle 22:35 (versione Google 17). La 14 (versione Google 16) si recupera dalla storia di questo file o da Gestisci deployment.
+- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione 16, 23/12/2026: **online** dalle 14:23 (versione Google 18). La 15 (versione Google 17) si recupera dalla storia di questo file o da Gestisci deployment.
 - `sorgenti/`: i pezzi da cui si genera. `src/server.gs` (funzioni del server), `src/app.html` (l'app), `src/qr.html` (pagina QR e widget), `foto/foto.json` (3 foto incorporate di riserva), `npm/qr.min.js` (libreria QR). Per rigenerare: `cd sorgenti && python3 build.py` crea "App vendite 154.gs".
 - Pubblicazione di una versione nuova (se chiede permessi in più l'ordine conta): prima confronta il codice online con quello del repository; incolla `codice-completo.gs`, salva; esegui `prova` e autorizza; esegui `attivaVelocita`; solo dopo Esegui il deployment > Gestisci deployment > matita > Nuova versione > Esegui il deployment. Il link /exec non cambia.
 - Link dell'app: https://script.google.com/macros/s/AKfycbyEx8Igys5oEjbTbmYQ2rpE2nOsAeANZjGXLSiUhI-ajq567S-AHi_hSwUcE_vy8Yu1/exec
@@ -12,6 +12,15 @@
 - Reset (PIN dimenticato o telefono nuovo): Angelo cancella la cella B di quella persona; al prossimo accesso l'app chiede un PIN nuovo.
 - 5 PIN sbagliati di fila bloccano quel venditore per 15 minuti.
 - Il widget Android dell'app Claude resta senza PIN (venditore fisso Losito Angelo, solo Interno/Esterno).
+
+## Novità della versione 16
+- **Carrello**: più prodotti e taglie in una sola vendita, un solo pagamento, omaggio per singolo articolo.
+- **Scheda socio unica**: iscrizione, mesi, kit, regali e altri articoli con una sola conferma. Vale anche per il **nuovo socio**, a cui si chiede subito quanti mesi deve per l'anno in corso: finiscono nel debito iniziale (Soci O), così dovuto e versato tornano.
+- **Salvataggio in sottofondo**: la scheda si chiude subito, l'invio va in coda nel telefono e riprova da solo se manca la rete. Ogni invio ha un numero `ref`: lo stesso invio non si scrive mai due volte. Gli errori restano visibili in alto (⚠️) finché non si riprova o si elimina.
+- **Carico** per più taglie insieme, **ordine** con più articoli e un solo versamento.
+- **Ultime**: le registrazioni fatte insieme sono raggruppate; si annullano tutte o una voce sola (note `#app-…/1`, `/2`…).
+- Server: `registraTutto` (tutto o niente, sotto lucchetto) e `aggiorna` (rilettura leggera). Le funzioni vecchie restano per i telefoni non ancora aggiornati e per il widget.
+- Prove in `prove/` con dati inventati: `node test.js` (server) e `node schermate.js` (schermate, serve Playwright).
 
 ## Novità della versione 15
 - **Ordini**: elenco da ritirare e da saldare, nuovo ordine con acconto, incasso e consegna in un solo gesto, correzioni con motivo.

@@ -381,3 +381,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Prima nota riga 5.
 - Stato: da continuare
 - Note: PayPal calcolato prima 5.199,20 €, dopo 2.185,20 €; Contanti 0 € invariato; giacenze non toccate. Mancano la seconda firma (Approvato da) e il saldo reale della colletta dopo il pagamento (Riepilogo D17, fermo al 22/12). Quando arriva la merce NON registrare di nuovo il costo in Carichi con metodo Contanti o PayPal: uscirebbe due volte.
+
+### 2026-12-23 14:35 | claude | App vendite v16 online
+- Fatto: su richiesta del proprietario pubblicata la versione 16 (versione Google 18, stesso link). Carrello con più articoli e un solo pagamento; iscrizione, mesi, kit e regali del socio in una sola conferma; al nuovo socio si chiede quanti mesi deve quest'anno; salvataggi in sottofondo con ripresa se manca la rete; carico per più taglie e ordini con più articoli. Seconda firma sulla spesa del riordine inserita. Un segno "kit consegnato" allineato in Soci (il kit era già registrato in Vendite). Manuale rapido aggiornato.
+- Dove: progetti/app-vendite-154 (codice, prove), progetto Apps Script, Gestionale (Prima nota I5, Soci F), Drive 00 Regole e manuali.
+- Stato: da continuare
+- Note: 93 prove sul server e percorso completo delle schermate superati su dati inventati; dal vivo solo lettura, nessuna registrazione di prova nel Gestionale. Con la v16 i mesi dei nuovi soci entrano da soli nel dovuto: non serve più correggere Soci O a mano. Manca il saldo reale PayPal (Riepilogo D17).

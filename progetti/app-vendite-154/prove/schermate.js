@@ -1,0 +1,50 @@
+const fs=require('fs');process.chdir(__dirname);const TMP=fs.mkdtempSync(require('os').tmpdir()+'/app154-');
+// prepara ui.js v16
+let u=fs.readFileSync('ui.js','utf8').split('(async()=>{')[0].replace("'approva']","'approva','registraTutto','aggiorna']").replace("},30);};});return r;}}};","},window.LENTO||30);};});return r;}}};").replace("var x;try","var x;window.CHIAMATE=(window.CHIAMATE||[]).concat(n);if(window.OFF)return k({message:'rete'});try");
+const {chromium}=require('playwright');const S=__dirname+'/../sorgenti/';
+const br=eval(u.slice(u.indexOf('const br=')+9).trim().replace(/;$/,''));
+let ko=0;const t=(n,c,d)=>{console.log((c?'✔ ':'✖ ')+n+(c?'':' '+JSON.stringify(d)));if(!c)ko++;};
+(async()=>{const b=await chromium.launch();
+const apri=async(chi,pin,w,ctx)=>{ctx=ctx||await b.newContext({viewport:{width:w,height:800},timezoneId:'Europe/Rome'});const p=await ctx.newPage();p.er=[];p.setDefaultTimeout(5000);p.on('pageerror',e=>p.er.push(e.message));p.ctx=ctx;
+ let h=fs.readFileSync(S+'app.html','utf8').replace('__INIT__',JSON.stringify({url:'https://x',prodotto:'',pin,chi,venditori:[]})).replace('<header>',()=>br+'<header>');
+ fs.writeFileSync(TMP+'/page.html',h);await p.clock.setFixedTime(new Date('2026-12-23T12:00:00+01:00'));await p.goto('file://'+TMP+'/page.html');await p.waitForSelector('.tile');return p;};
+const W=(p,s)=>p.waitForTimeout(s||150);
+const db=(p,f)=>p.evaluate(f);
+const piene=p=>db(p,"[DB.Vendite,DB.Quote,DB.Carichi].map(function(d){return d.slice(4).filter(function(r){return r[1]!==''}).length}).concat((ricalcola(),[DB.Riepilogo[15][2],DB.Riepilogo[16][2]]))");
+let p=await apri('Verdi Banco','3333',360);const shot=n=>p.screenshot({path:TMP+'/v'+n+'.png'});
+// 1 carrello
+await p.click('[data-c=COIN]');await p.click('[data-c=COIN]');await p.click('[data-c=MAG-VERDE]');await p.click('#tgv [data-t=M]');await p.click('#tgv [data-t=L]');await p.click('#tgv [data-t=L]');await shot(1);
+t('taglie',/×2/.test(await p.innerText('#tgv')));await p.click('#altri');await W(p);await shot(2);t('barra',/5 articoli\s*46 €/.test(await p.innerText('#cbar')),await p.innerText('#cbar'));
+await p.click('#vai');await p.click('[data-g="0"]');await p.fill('#acq','BETA');await p.click('#pag [data-v=PayPal]');await W(p);await shot(3);
+let prima=await piene(p);await p.click('#reg');t('scheda chiusa subito',!(await p.getAttribute('#sheet','class')));await W(p,300);
+t('carrello salvato',JSON.stringify(await piene(p))==='[3,0,0,100,530]',[prima,await piene(p),p.er,await p.evaluate('window.ERR')]);t('toast annulla',/Registrata ✔[\s\S]*Annulla/.test(await p.innerText('#toast')),await p.innerText('#toast'));t('acquirente',await db(p,"DB.Vendite[4][9]")==='BETA');
+await W(p,2800);t('riletto dal foglio',(await p.evaluate('CHIAMATE')).slice(-1)[0]==='aggiorna',await p.evaluate('CHIAMATE'));
+// 2 rete assente e poi torna
+await p.evaluate('OFF=true');await p.click('[data-c=COIN]');await p.click('#vai');await p.click('#pag [data-v=Contanti]');await p.click('#reg');await W(p,300);t('in attesa',/⏳ 1/.test(await p.innerText('#coda')));
+let ctx=p.ctx;let p2=await apri('Verdi Banco','3333',360,ctx);await W(p2,400);t('ripresa dopo riapertura',(await piene(p2)).join()==='1,0,0,108,500'&&!(await p2.isVisible('#coda')),[await piene(p2),p2.er]);await p.close();p=p2;
+// 3 stesso invio due volte (risposta persa)
+await p.evaluate("google.script.run.registraTutto(S.chi+'|'+S.pin,{ref:'987654321',ts:Date.now(),righe:[{codice:'COIN',qta:1}],pagamento:'Contanti'});google.script.run.registraTutto(S.chi+'|'+S.pin,{ref:'987654321',ts:Date.now(),righe:[{codice:'COIN',qta:1}],pagamento:'Contanti'})").catch(()=>0);await W(p,200);t('doppio invio',(await piene(p))[0]===2,await piene(p));
+// 4 errore dal foglio
+await p.evaluate("metti('registraTutto',{righe:[{codice:'NONC',qta:1}]},'prova sbagliata')");await W(p,300);t('errore visibile',/⚠️ 1/.test(await p.innerText('#coda')));await p.click('#tb');await W(p);await shot(4);await p.click('[data-e]');await p.click('#chiudi');t('eliminata',!(await p.isVisible('#coda')));
+// 5 nuovo socio
+await p.click('nav [data-t=quote]');await W(p);await shot(5);await p.click('#nuovo');await p.fill('#nn','trombini');await p.click('#cat [data-v=Altro]');await W(p);await shot(6);
+t('mesi predefiniti',await p.innerText('#dov .on')==='1');await p.click('#dov [data-m="3"]');t('pagati seguono',/^3/.test(await p.innerText('#mesi .on')));await p.click('#mesi [data-m="2"]');
+await p.click('.tg[data-k=MAG-ROSSA] [data-t=M]');await p.click('.tg[data-k=MAG-NERA] [data-t=L]');await p.selectOption('#agg','COIN');await p.click('#pag [data-v=PayPal]');await W(p);t('totale nuovo',/50 €/.test(await p.innerText('.tot')),await p.innerText('.tot'));
+await p.evaluate("$('sbox').scrollTop=350");await shot(7);await p.evaluate("$('sbox').scrollTop=9999");await shot(8);const a=await piene(p);await p.click('#reg');await W(p,300);const d=await piene(p);
+t('nuovo socio tutto insieme',d[0]===a[0]+4&&d[1]===2&&d[4]===a[4]+50,[a,d,await p.innerText('#toast'),p.er,await p.evaluate('window.ERR')]);t('residuo giusto',await p.evaluate("trovaSocio('TROMBINI').residuo")===10&&await p.evaluate("DB.Soci[9][5]+DB.Soci[9][14]")==='Sì30',await p.evaluate("[trovaSocio('TROMBINI'),DB.Soci[9]]"));
+await W(p,2800);t('residuo riletto',await p.evaluate("trovaSocio('TROMBINI').residuo")===10);
+// 6 socio esistente: chi non ha iscrizione
+await p.evaluate("google.script.run.registraTutto(S.chi+'|'+S.pin,{nuovo:{nome:'WALTERINI',mesiDovuti:2}})").catch(()=>0);await W(p,200);await p.evaluate("fresco(0)");await W(p,300);await p.click('[data-n=WALTERINI]');await W(p);await shot(9);
+t('proposta pronta',await p.locator('#isc.on').count()===1&&await p.locator('#kitV.on').count()===1&&/^2/.test(await p.innerText('#mesi .on')));await p.click('.tg[data-k=MAG-ROSSA] [data-t=S]');await p.click('#reg');await W(p,300);t('saldato',await p.evaluate("ricalcola();DB.Soci[10][9]")===0,await p.evaluate('[DB.Soci[10],$("toast").innerText]'));
+await p.click('[data-n=WALTERINI]');await W(p);t('gia fatto: niente iscrizione e kit',await p.locator('#isc').count()===0&&await p.locator('#kitV').count()===0);await shot(10);await p.click('#mesi [data-m="1"]');await p.click('#reg').catch(()=>0);await W(p,300);if(await p.getAttribute('#sheet','class'))await p.click('#chiudi');
+// 7 carico per taglie
+await p.click('nav [data-t=carico]');await p.click('[data-c=MAG-VERDE]');await p.fill('[data-tq=M]','5');await p.fill('[data-tq=XL]','2');await W(p);await shot(11);await p.click('#reg');await W(p,300);t('carico',(await piene(p))[2]===2,await p.innerText('#toast'));
+// 8 ordini
+await p.click('nav [data-t=ordini]');await p.waitForSelector('#nuovoO');const n0=await p.evaluate('S.ordini.length');await p.click('#nuovoO');await p.fill('#ns','BETA');await p.press('#ns','Tab');await p.selectOption('#nc','LUPETTO');await p.click('#tgn [data-t=M]');await p.fill('#np','Ace');await p.press('#np','Tab');await p.click('#altroA');await p.selectOption('#nc','MAG-VERDE');await p.click('#tgn [data-t=L]');await p.click('#nv [data-v=acconto]');await p.fill('#na','30');await W(p);await shot(12);await p.click('#reg');await W(p,3500);
+t('ordine due articoli',await p.evaluate('S.ordini.length')===n0+2,[n0,await p.evaluate('S.ordini.length'),await p.innerText('#toast'),p.er,await p.evaluate('window.ERR')]);
+await p.click('[data-k=S002]');await W(p);await shot(13);await p.click('#tutto');await W(p,300);t('consegna',/Registrat/.test(await p.innerText('#toast')),await p.innerText('#toast'));await W(p,3500);t('ordini a zero',await p.evaluate("S.ordini.filter(function(o){return o.idSocio==='S002'&&!o.ritiro&&o.stato!=='Annullato'}).length")===0,await p.evaluate("S.ordini.map(o=>[o.socio,o.idSocio,o.stato,o.ritiro,o.dare])"));
+// 9 ultime
+await p.click('nav [data-t=ultime]');await W(p,300);await p.click('[data-ap] >> nth=0');await W(p);await shot(14);
+await p.click('.del:has-text("Annulla tutto") >> nth=0');await W(p);await p.click('#mp button >> nth=0');const v0=await piene(p);await p.click('#reg');await W(p,400);t('annulla gruppo',JSON.stringify(v0)!==JSON.stringify(await piene(p)),[v0,await p.innerText('#toast')]);
+t('nessun errore JS',!p.er.length&&!(await p.evaluate('window.ERR||[]')).length,[p.er,await p.evaluate('window.ERR')]);
+console.log(ko?ko+' falliti':'tutto ok');await b.close();})().catch(e=>{console.error(String(e).slice(0,900));process.exit(1)});
