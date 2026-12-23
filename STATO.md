@@ -22,7 +22,7 @@ Ultimo aggiornamento: 2026-12-22
 ## Cose aperte
 - Scrivere nelle istruzioni personalizzate di ogni bot la regola "leggi prima, scrivi dopo".
 - Gestionale: compilare i costi dei prodotti.
-- App vendite: online la v14 (versione 16 su Google) con la scelta della taglia XS–XXL. Magazzino contato il 22/12: mancano maglietta nera F-35, maglietta verde, felpa, coin, patch di gruppo, storica, Grecia, 1054, sticker 85°, sticker Lightning Driver, zaino.
+- Magazzino contato il 22/12: mancano maglietta nera F-35, maglietta verde, felpa, coin, patch di gruppo, storica, Grecia, 1054, sticker 85°, sticker Lightning Driver, zaino.
 - Saldo PayPal: Riepilogo C17 deve sempre combaciare con la colletta "Calottino 3" (impostato il 22/12: 4.912,20 €). Ogni versamento nella colletta va registrato; le vendite pagate prima del 22/12 sera sono già nel saldo iniziale. Saldo iniziale Contanti: 0 per il momento (decisione del proprietario). La cifra della colletta è al netto dei prelievi.
 - Quote: se il metodo di pagamento non è indicato, è PayPal (regola del proprietario, 22/12/2026).
 - Prezzi in standby (decisione proprietario 21/12): zaino, borraccia, borsone.
