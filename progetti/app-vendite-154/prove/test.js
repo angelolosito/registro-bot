@@ -128,7 +128,7 @@ var ContentService={MimeType:{JSON:1},createTextOutput:function(t){return {setMi
 function go(f){VEND_CACHE154_=null;SS_CACHE154_=null;return JSON.parse(JSON.stringify(eval(f).apply(null,[].slice.call(arguments,1))));}`,c3); const h=c3.go;
 h('impostaPin','Rossi Capo','1111','111111');h('impostaPin','Verdi Banco','3333','111111');
 c3.DB.Prodotti[4+1][12]=5; let v=h('vetrina'),txt=JSON.stringify(v),q=n=>v.prodotti.find(x=>x.nome===n);
-t('vetrina: solo i campi pubblici',v.prodotti.every(p=>Object.keys(p).every(k=>['nome','cat','ord','n','gt','foto','emoji'].includes(k)))&&Object.keys(v).join()==='ora,taglie,prodotti'&&!/ALFA|Rossi|"pi"|"pe"|COIN/.test(txt),txt);
+t('vetrina: solo i campi pubblici',v.prodotti.every(p=>Object.keys(p).every(k=>['nome','cat','ord','n','gt','h','emoji'].includes(k)))&&Object.keys(v).join()==='ora,taglie,prodotti'&&!/ALFA|Rossi|"pi"|"pe"|COIN/.test(txt),txt);
 t('vetrina: numeri',q('Coin').n===20&&q('Maglietta verde').gt.L===4&&q('Lupetto').n===null&&!q('Lupetto').gt&&!q('Personalizzazione'),v.prodotti);
 c3.CACHE={};c3.DB.Prodotti[4][11]=0;v=h('vetrina');t('contato zero = 0',q('Coin').n===0);
 c3.CACHE={};c3.DB.Prodotti[4][11]='';v=h('vetrina');t('mai contato',q('Coin').n===null);

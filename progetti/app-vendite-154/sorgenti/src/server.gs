@@ -136,6 +136,46 @@ function nuovoAccesso(pin, nome) {
 }
 function json154_(o) { return JSON.stringify(o).replace(/</g, '\\u003c'); }
 
+// ---------- pochi dati: il link apre un guscio di pochi KB, il codice dell'app resta sul telefono ----------
+// e si riscarica solo quando cambia versione. La sezione Responsabile viaggia a parte. ?completa=1 dà la pagina intera.
+function breve154_(s) { let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = (a * 33 ^ c) | 0; b = (b * 31 + c) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); }
+let PEZZI_CACHE154_ = null;
+function pezzi154_() {
+  if (PEZZI_CACHE154_) return PEZZI_CACHE154_;
+  const resp = []; const h = PAGINA_APP_154.replace(/\/\*<RESP>\*\/([\s\S]*?)\/\*<\/RESP>\*\//g, function (_, x) { resp.push(x); return ''; });
+  const t = function (a, b) { const i = h.indexOf(a) + a.length; return h.slice(i, h.indexOf(b, i)); };
+  const o = { css: t('<style>', '</style>'), corpo: t('<body>', '<script>'), js: t('<script>', '<\/script>').replace('var INIT = __INIT__;', ''), resp: resp.join('\n') };
+  o.v = breve154_(o.css + o.corpo + o.js); o.vr = breve154_(o.resp);
+  return PEZZI_CACHE154_ = o;
+}
+// prima apertura: codice e magazzino in una sola risposta
+function avvio(conVetrina) { const p = pezzi154_(), o = { v: p.v, css: p.css, corpo: p.corpo, js: p.js }; if (conVetrina) { try { o.vetrina = vetrina(); } catch (e) {} } return o; }
+function codiceResp() { const p = pezzi154_(); return { v: p.vr, js: p.resp }; }
+const GUSCIO_154 = `<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><base target="_top">
+<style>html,body{margin:0;background:#0e0e10;color:#f4f4f5;font:16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}#gu{text-align:center;padding:80px 20px;color:#9a9aa3}#gu button{margin-top:16px;padding:12px 22px;border:0;border-radius:12px;background:#d71920;color:#fff;font:inherit;font-weight:700}</style></head>
+<body><div id="gu">Carico il magazzino…</div><div id="tutto"></div>
+<script>
+var INIT = __INIT__;
+(function(){
+  var V='__VER__', K='c154_codice', gu=document.getElementById('gu');
+  function via(c){
+    var s=document.createElement('style'); s.textContent=c.css; document.head.appendChild(s);
+    document.getElementById('tutto').innerHTML=c.corpo; gu.style.display='none';
+    var j=document.createElement('script'); j.text=c.js+'\\n;window.PARTITA=1;'; document.body.appendChild(j);
+    return !!window.PARTITA;
+  }
+  function male(){ try{localStorage.removeItem(K);}catch(e){} document.getElementById('tutto').innerHTML=''; gu.style.display=''; gu.innerHTML='Non riesco a caricare: la rete è debole.<br><button>Riprova</button>'; gu.lastChild.onclick=chiedi; }
+  function chiedi(){
+    gu.textContent='Carico il magazzino…';
+    google.script.run.withSuccessHandler(function(c){ INIT.vetrina=c.vetrina; delete c.vetrina; if(via(c)){ try{localStorage.setItem(K,JSON.stringify(c));}catch(e){} } else male(); })
+      .withFailureHandler(male).avvio(!INIT.prodotto&&!INIT.pin);
+  }
+  var c=null; try{c=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
+  if(!(c&&c.v===V&&via(c))) chiedi();
+})();
+<\/script></body></html>`;
+
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.azione === 'vendi') return venditaRapida154_(p);
@@ -154,8 +194,9 @@ function doGet(e) {
     }));
   } else {
     titolo = 'Calottino 154';
-    html = PAGINA_APP_154.replace('__INIT__', json154_({
-      url: url,
+    const pz = pezzi154_();
+    html = (p.completa ? PAGINA_APP_154 : GUSCIO_154.replace('__VER__', pz.v)).replace('__INIT__', json154_({
+      url: url, vr: pz.vr,
       prodotto: p.p || '',
       pin: pinValido ? String(p.pin).trim() : '',
       chi: p.chi && venditoriVeloci154_().indexOf(p.chi) > -1 ? p.chi : '',
@@ -243,6 +284,34 @@ function fotoMolte154_(links) {
   } catch (e) {}
   return out;
 }
+// Impronta di ogni foto: l'app la confronta con quelle che ha già e chiede solo le mancanti con immagini().
+function idFoto154_(l) { const m = String(l || '').match(/[-\w]{25,}/); return m ? m[0] : ''; }
+function improntaSerie154_(codice) { return FOTO_154[codice] ? 's' + breve154_(FOTO_154[codice]) : ''; }
+function impronte154_(ps) { // ps: prodotti con codice e fotoLink
+  const cache = CacheService.getScriptCache(), ids = ps.map(function (p) { return idFoto154_(p.fotoLink); }), k = ids.filter(String).map(function (i) { return 'h3_' + i; });
+  let n = {}; try { if (k.length) n = cache.getAll(k); } catch (e) {}
+  return ps.map(function (p, i) {
+    let h = ids[i] && n['h3_' + ids[i]];
+    if (ids[i] && !h) h = segnaImpronta154_(ids[i], fotoDaDrive154_(p.fotoLink));
+    return h || improntaSerie154_(p.codice);
+  });
+}
+function segnaImpronta154_(id, foto) {
+  if (!foto) return '';
+  const h = breve154_(foto), o = {}; o['h3_' + id] = h; o['i3_' + h] = id;
+  try { CacheService.getScriptCache().putAll(o, 21600); } catch (e) {}
+  return h;
+}
+function immagini(chiavi) {
+  const out = {}, ks = (Array.isArray(chiavi) ? chiavi : []).slice(0, 12).map(String).filter(function (k) { return /^s?[a-z0-9]{6,20}$/.test(k); });
+  if (!ks.length) return out;
+  const serie = {}; if (ks.some(function (k) { return k[0] === 's'; })) for (const c in FOTO_154) serie[improntaSerie154_(c)] = FOTO_154[c];
+  const n = CacheService.getScriptCache().getAll(ks.map(function (k) { return 'i3_' + k; })), con = ks.filter(function (k) { return n['i3_' + k]; });
+  const f = fotoMolte154_(con.map(function (k) { return n['i3_' + k]; }));
+  con.forEach(function (k, i) { const x = f[i] != null ? f[i] : fotoDaDrive154_(n['i3_' + k]); if (x) out[k] = x; });
+  ks.forEach(function (k) { if (!out[k] && serie[k]) out[k] = serie[k]; });
+  return out;
+}
 function fotoDaDrive154_(link) {
   if (!link) return '';
   const m = String(link).match(/[-\w]{25,}/);
@@ -273,7 +342,7 @@ function fotoDaDrive154_(link) {
     else {
       const CH = 90000, vals = {}; let c = 0;
       for (let k = 0; k < out.length; k += CH) vals[key + '_' + (c++)] = out.slice(k, k + CH);
-      cache.putAll(vals, 21600); cache.put(key, String(c), 21600);
+      cache.putAll(vals, 21600); cache.put(key, String(c), 21600); segnaImpronta154_(m[0], out);
     }
   } catch (e) {}
   return out;
@@ -283,19 +352,19 @@ function fotoDaDrive154_(link) {
 // ---------- pagina pubblica: solo nomi, foto e pezzi. Niente prezzi, soci, vendite o cassa. ----------
 // n: null = mai contato né caricato, quindi il numero non si sa ancora.
 function vetrina() {
-  const cache = CacheService.getScriptCache(); let v = cache.get('vetrina1');
+  const cache = CacheService.getScriptCache(); let v = cache.get('vetrina2');
   if (v) v = JSON.parse(v);
   else {
     const tg = taglieGiac154_(), su = function (n) { return Math.max(0, n || 0); };
     v = { ora: Date.now(), taglie: APP154.TAGLIE, prodotti: prodotti154_().filter(function (p) { return p.giacenza !== null && (p.pi !== null || p.pe !== null); }).map(function (p) {
-      const t = tg[p.codice], saputo = t ? p.scorta > 0 || p.car > 0 : p.scorta !== null || p.car > 0, o = { c: p.codice, nome: p.nome, cat: p.cat, ord: p.ord, f: p.fotoLink, n: saputo ? su(p.giacenza) : null };
+      const t = tg[p.codice], saputo = t ? p.scorta > 0 || p.car > 0 : p.scorta !== null || p.car > 0, o = { codice: p.codice, nome: p.nome, cat: p.cat, ord: p.ord, fotoLink: p.fotoLink, n: saputo ? su(p.giacenza) : null };
       if (t && saputo) { o.gt = {}; APP154.TAGLIE.forEach(function (k) { o.gt[k] = su(t[k]); }); }
       return o;
     }) };
-    try { cache.put('vetrina1', JSON.stringify(v), 60); } catch (e) {}
+    try { cache.put('vetrina2', JSON.stringify(v), 60); } catch (e) {}
   }
-  const fm = fotoMolte154_(v.prodotti.map(function (p) { return p.f; }));
-  v.prodotti.forEach(function (p, i) { p.foto = (fm[i] != null ? fm[i] : fotoDaDrive154_(p.f)) || FOTO_154[p.c] || ''; p.emoji = APP154.EMOJI[p.c] || '📦'; delete p.f; delete p.c; });
+  const im = impronte154_(v.prodotti);
+  v.prodotti.forEach(function (p, i) { p.h = im[i]; p.emoji = APP154.EMOJI[p.codice] || '📦'; delete p.fotoLink; delete p.codice; });
   return v;
 }
 
@@ -309,8 +378,7 @@ function dati(pin) {
     ruolo: ruolo154_(pin), area: area154_(pin), chiuso: giorno154_(chiusoFino154_()),
     tariffe: tariffe154_(),
     kit: APP154.KIT, taglie: APP154.TAGLIE,
-    prodotti: (function (ps) { const tg = taglieGiac154_(); ps.forEach(function (x) { if (tg[x.codice]) x.gt = tg[x.codice]; }); const fm = fotoMolte154_(ps.map(function (x) { return x.fotoLink; })); return ps.map(function (x, i) { x.fotoPre = fm[i]; return x; }); })(prodotti154_()).map(function (x) {
-      x.foto = (x.fotoPre != null ? x.fotoPre : fotoDaDrive154_(x.fotoLink)) || FOTO_154[x.codice] || ''; delete x.fotoPre;
+    prodotti: (function (ps) { const tg = taglieGiac154_(); ps.forEach(function (x) { if (tg[x.codice]) x.gt = tg[x.codice]; }); const im = impronte154_(ps); return ps.map(function (x, i) { x.h = im[i]; return x; }); })(prodotti154_()).map(function (x) {
       delete x.fotoLink;
       x.emoji = APP154.EMOJI[x.codice] || '📦';
       delete x.riga; delete x.scorta; delete x.car;
@@ -1367,7 +1435,8 @@ function statistiche154_(prodotti) {
   return out;
 }
 
-function cruscotto(pin) {
+// gia = impronta dei dati che il telefono ha già: se nel Gestionale non è cambiato niente si risponde solo "uguale"
+function cruscotto(pin, gia) {
   const e = verificaPin154_(pin); if (e) return { errore: e };
   if (!area154_(pin)) return { errore: NIENTE_AREA154 };
   const R = riepilogo154_(), c = function (re, k) { const i = R.riga(re); return i < 0 ? '' : R.v[i][k || 2]; };
@@ -1410,7 +1479,8 @@ function cruscotto(pin) {
   out.progetti = righe154_('Progetti', 16).filter(function (r) { return r[1]; }).map(function (r) { return r.slice(0, 16).map(function (x) { return x instanceof Date ? giorno154_(x) : x; }); });
   out.registro = righe154_('Registro modifiche', 12).filter(function (r) { return r[0]; }).slice(-60).reverse().map(function (r) { return [giorno154_(r[0]), String(r[1]), String(r[3]), String(r[4]), String(r[5]), String(r[6]), String(r[7]), String(r[9]), String(r[11])]; });
   out.gest = gestione(pin);
-  return out;
+  const ora = out.ora; delete out.ora; out.h = breve154_(JSON.stringify(out)); out.ora = ora;
+  return gia && gia === out.h ? { uguale: true, ora: ora } : out;
 }
 
 // Saldo vero letto sul conto (colonna "Contato / reale" di Riepilogo): non crea movimenti, serve a vedere se i conti tornano
@@ -1464,7 +1534,7 @@ function salvaProdotto(pin, x) {
     if (!r.chiavi.length) return { messaggio: 'Nessuna modifica' };
     registro154_(pin, 'Prodotto', 'Prodotti', p.codice, r.da, r.a, 0, 'dalla sezione Responsabile');
     SpreadsheetApp.flush();
-    try { CacheService.getScriptCache().remove('vetrina1'); } catch (e) {}
+    try { CacheService.getScriptCache().remove('vetrina2'); } catch (e) {}
   } finally { lock.releaseLock(); }
   return { messaggio: nome + ' aggiornato ✔' };
 }
@@ -1623,4 +1693,5 @@ function mantieniPronta154() {
   const ps = prodotti154_();
   const fm = fotoMolte154_(ps.map(function (x) { return x.fotoLink; }));
   ps.forEach(function (x, i) { if (fm[i] == null && x.fotoLink) fotoDaDrive154_(x.fotoLink); });
+  impronte154_(ps);
 }
