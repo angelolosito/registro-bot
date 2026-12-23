@@ -501,3 +501,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Prima nota F5 e K5, Vendite riga 21).
 - Stato: completato
 - Note: PayPal calcolato da 2.550,20 a 2.569,20 €, uguale al saldo letto la sera del 23/12 (differenza da 19 € a 0). Portachiavi da 97 a 96. Risultato dell'anno da 829 a 830,50 €, sempre parziale. Acquisti merce 3.000 €. Controlli: resta 1 punto. App non toccata.
+
+### 2026-12-23 22:20 | claude | App v20: statistiche dei prodotti
+- Fatto: scritta e provata la scheda Statistiche nell'area Responsabile, su richiesta del proprietario: prodotti più venduti, prodotti che fanno più utile, margine su ogni pezzo. Gli articoli senza costo restano nelle vendite, segnati "costo mancante".
+- Dove: `progetti/app-vendite-154/`. Gestionale non toccato.
+- Stato: da continuare
+- Note: non ancora online, serve l'ok del proprietario. 145 prove sul server e due percorsi delle schermate superati; controllata su una copia locale del Gestionale. L'utile dei capi personalizzati toglie anche i 2 € della personalizzazione, che il foglio Ordini (colonna AD) non conta: da valutare se allineare la formula.
