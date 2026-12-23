@@ -453,3 +453,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Taglie righe 7 e 10; Prodotti righe 21, 26, 30, 43). App non toccata.
 - Stato: completato
 - Note: la conta comprende le vendite già registrate, quindi la scorta iniziale è pezzi contati + pezzi già usciti (felpa L 17, F-35 L 6). Prodotti sotto zero da 5 a 3: maglietta verde, lupetto, patch di gruppo. Riletto il foglio e controllate dal vivo app e pagina pubblica: numeri uguali. Mancano da contare maglietta verde, coin, patch di gruppo, storica, 1054, zaino. Foto dello Sticker 154 in arrivo.
+
+### 2026-12-23 21:20 | claude | Costi di produzione di 17 articoli
+- Fatto: inseriti i costi unitari dati dal proprietario: tutte le patch di magazzino 3,50 €, lanyard 6, portachiavi 3,50, berretto 13, scaldacollo 12, lupetto 15, personalizzazione 2, felpa 42. Prezzi di vendita invariati, nessun movimento di cassa. Aggiunte due formule che mancavano (Prodotti F:G, righe 38 e 39), copiate dalle altre righe.
+- Dove: Gestionale (Prodotti colonna E; F38:G39). App non toccata.
+- Stato: da continuare
+- Note: i costi di felpa, berretto, scaldacollo, portachiavi e lupetto combaciano con l'elenco del riordine. PayPal calcolato invariato, 2.550,20 €. Valore del magazzino al costo da 0 a 4.115 € (solo articoli con costo). Al prezzo interno lanyard, berretto e scaldacollo sono venduti al costo. La pagina pubblica non riceve i costi (verificato nel codice della funzione vetrina). Aperto: nel Risultato dell'anno la merce del riordine conta due volte, come uscita e come costo del venduto.
