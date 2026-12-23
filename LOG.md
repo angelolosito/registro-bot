@@ -369,3 +369,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Taglie E6 e Prodotti L6
 - Stato: finito
 - Note: —
+
+### 2026-12-23 14:05 | muse | Soci nuovi: dovuto allineato al versato
+- Fatto: su indicazione del proprietario sistemati due soci aggiunti dall'app il 23/12 con iscrizione e mensilita' gia' pagate ma dovuto fermo alla sola iscrizione (residui negativi): impostato il debito iniziale pari alle mensilita' pagate, cosi' dovuto = versato e residuo 0 per entrambi, in regola. Importi ricevuti in Quote invariati, confermati corretti dal proprietario. Verificato con rilettura
+- Dove: Gestionale, Soci (debito iniziale e note)
+- Stato: finito
+- Note: nel registro solo aggregati, niente nomi con importi
