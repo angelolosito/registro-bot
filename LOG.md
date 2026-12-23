@@ -375,3 +375,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Soci (debito iniziale e note)
 - Stato: finito
 - Note: nel registro solo aggregati, niente nomi con importi
+
+### 2026-12-23 16:10 | muse | Check modifiche Claude e stato Gestionale/app
+- Fatto: riletti LOG e Gestionale su richiesta del proprietario. Nessuna nuova voce di Claude in data 23/12: il suo lavoro resta quello della sera 22/12 (Gestionale 2.0, app v15). Registrazioni odierne da app verificate in Vendite/Quote/Ordini con ID socio e taglie. Conti riconciliati: PayPal calcolato 2.398,20 € = saldo iniziale 4.627,20 + quote 495 + vendite 200 + saldi ordini 90 - riordine merce in Prima nota 3.014. Soci attivi 119, quote da incassare 3.105 €, ordini aperti 87 pezzi, 960 € da incassare.
+- Dove: Gestionale (Controlli, Riepilogo, Report capo, Movimenti, Prima nota, Vendite, Quote, Prodotti); registro-bot LOG
+- Stato: da continuare
+- Note: Controlli segnala 2 punti: saldo reale PayPal in Riepilogo D17 ancora 4.912,20 € (differenza 2.514 € dal calcolato, da aggiornare con la cifra attuale della colletta) e 5 prodotti con giacenza negativa (maglietta verde -16, lupetto -3, patch di gruppo -2, felpa -2, maglietta nera F-35 -1) per scorte iniziali non contate: da contare/rettificare in Inventario. Nel registro solo aggregati
