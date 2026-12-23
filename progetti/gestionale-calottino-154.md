@@ -85,6 +85,12 @@ Web app Google Apps Script "App vendite 154" (account del proprietario), sempre 
 - Nel registro (`LOG.md`, `STATO.md`) non scrivere nomi dei soci con importi, debiti o contatti: sono dati personali. Basta dire cosa è stato fatto.
 - Niente chiavi, password o token in nessun file.
 
+## Regole aggiunte il 23/12/2026
+- **Risultato dell'anno** (Riepilogo C29) = margine vendite + quote + altre entrate - uscite, senza giroconti e senza la categoria "Acquisto merce". La merce pesa quando si vende, con il costo di Prodotti. Gli acquisti stanno in Riepilogo C30 e nell'andamento mensile (colonna F). La cassa non cambia.
+- **Acquisto merce** è una categoria di Prima nota (Elenchi A13), da usare per la merce pagata senza passare da Carichi. Mai scrivere lo stesso costo in tutti e due i fogli.
+- **Lupetto attuale** (Taglie C9:H9): la scorta iniziale è una formula che conta i pezzi consegnati per gli ordini fatti fino al 23/12/2026, così la giacenza resta 0. Lupetti in più da vendere: Carichi. Non sovrascrivere le formule.
+- Non aggiungere né togliere righe nelle prime 80 di Riepilogo: l'app le legge per posizione.
+
 ## Cose aperte
 - Esiste anche la pagina "Cruscotto Calottino 154" (solo lettura del gestionale).
 - Completare i costi dei prodotti (Prodotti colonna E, costo unitario di produzione): 18 inseriti il 23/12/2026, 21 mancanti. Se in Carichi c'è un costo per lo stesso articolo, vale quello medio dei carichi.

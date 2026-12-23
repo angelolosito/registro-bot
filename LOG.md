@@ -477,3 +477,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Prodotti E42).
 - Stato: completato
 - Note: prezzi di vendita e cassa invariati.
+
+### 2026-12-23 21:27 | claude | Risultato dell'anno e lupetto a zero
+- Fatto: (1) nuova categoria "Acquisto merce" in Prima nota: il riordine da 3.014 € passa da "Altra uscita" a questa. Il Risultato dell'anno non lo conta più come spesa, la merce pesa quando si vende. Risultato da -2.185 a +829 €, segnato PARZIALE perché 21 articoli su 39 non hanno un costo. Nota con il metodo accanto al totale. (2) Lupetto attuale da -3 a 0, su indicazione del proprietario: i pezzi arrivati sono tutti per gli ordini, e le consegne future non lo mandano sotto zero.
+- Dove: Gestionale (Riepilogo C27, C28, C29:D30, riga 46, E49:G60; Elenchi A13; Prima nota C5; Taglie C9:H9). App non toccata.
+- Stato: da continuare
+- Note: criterio del Risultato scelto da Claude, modificabile dal proprietario. Provato prima su una copia con righe finte, poi cestinata. Saldi invariati: PayPal 2.550,20 €, netto mensile di cassa invariato. Articoli sotto zero da 3 a 2 (maglietta verde, patch di gruppo). Gli ordini pagati prima del 22/12 sono nel saldo iniziale: il loro costo entra nel margine, l'incasso no. Lupetti ordinati 29 (13 personalizzati), nel riordine 27 (11 personalizzati): differenza da chiarire.
