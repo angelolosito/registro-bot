@@ -417,3 +417,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Richieste riga 10.
 - Stato: da continuare
 - Note: giacenza rossa M 15, L 12, invariate. La L si scala solo alla consegna, come omaggio in Vendite con taglia L e senza importo.
+
+### 2026-12-23 17:32 | muse | Vetrina pubblica per app 154: preparazione endpoint
+- Fatto: su approvazione del proprietario condivisi con il Muse di un collega la struttura pubblica e il file vetrina (34 articoli, senza prezzi/soci/cassa). Ricevuta proposta schema JSON v1 in sola lettura. Preparati file di test normalizzato (33 articoli, Personalizzazione esclusa, numeri/null/taglie array) e brief per Claude con endpoint JSON, verifica CORS e permessi foto Drive
+- Dove: workspace calottino-154 (vetrina-pubblica.json, vetrina-endpoint-test.json, brief-claude-endpoint-vetrina.md); registro-bot LOG
+- Stato: da continuare
+- Note: endpoint vero da implementare nello script (lavoro Claude su brief); limiti proprietario: solo parte pubblica, cose private nascoste. Nel registro solo aggregati
