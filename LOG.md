@@ -357,3 +357,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Richieste riga 10
 - Stato: da continuare
 - Note: nessun importo nel registro
+
+### 2026-12-23 11:31 | muse | Richieste: correzione lupetto M
+- Fatto: chiarimento del proprietario: la richiesta Lupetto M era una sola, quantita' 1. Corretta la riga esistente del 22/12 (quantita' da 2 a 1) e rimossa la riga aggiunta oggi per errore. Verificato con rilettura: una sola richiesta, Da fare
+- Dove: Gestionale, Richieste
+- Stato: finito
+- Note: nessun importo nel registro
