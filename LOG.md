@@ -363,3 +363,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Richieste
 - Stato: finito
 - Note: nessun importo nel registro
+
+### 2026-12-23 13:15 | muse | Magazzino: maglietta rossa M +1
+- Fatto: su indicazione del proprietario aggiunta 1 maglietta rossa taglia M alla scorta iniziale: Taglie M da 14 a 15, Prodotti MAG-ROSSA scorta iniziale da 76 a 77. Verificato con rilettura, giacenza allineata
+- Dove: Gestionale, Taglie E6 e Prodotti L6
+- Stato: finito
+- Note: —
