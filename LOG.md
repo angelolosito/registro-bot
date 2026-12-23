@@ -351,3 +351,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Apps Script "App vendite 154"; progetti/app-vendite-154/LEGGIMI.md; progetti/gestionale-calottino-154.md; STATO.md.
 - Stato: finito
 - Note: app aperta in sola lettura: 106 pezzi da consegnare, 1.180 € da incassare, PayPal 4.912,20 €, Contanti 0 €, quote da saldare 3.225 €, Controlli a posto. Nessuna registrazione di prova fatta nel Gestionale vero. Da provare al primo uso: registrazione di un ordine, rendiconto PDF, prima copia mensile (1 gennaio).
+
+### 2026-12-23 11:30 | muse | Richieste: lupetto M
+- Fatto: su indicazione del proprietario aggiunta in Richieste riga 10 una richiesta Lupetto taglia M quantita' 1, stato Da fare (23/12/2026). Verificato con rilettura. Nota: esisteva gia' dal 22/12 una richiesta analoga quantita' 2 per lo stesso socio: segnalato al proprietario, in attesa di conferma se e' un pezzo in piu' o la stessa richiesta
+- Dove: Gestionale, Richieste riga 10
+- Stato: da continuare
+- Note: nessun importo nel registro
