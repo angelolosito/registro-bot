@@ -471,3 +471,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Taglie F7 e F10).
 - Stato: completato
 - Note: corregge le voci precedenti di stasera, dove la conta era stata letta come giacenza finale. Ora la scorta iniziale è uguale ai pezzi contati e le vendite si scalano da sole. Le vendite non sono state toccate.
+
+### 2026-12-23 21:23 | claude | Costo del lupetto vecchio modello
+- Fatto: costo di produzione 15 €, come il lupetto attuale (indicazione del proprietario). Articoli con costo da 17 a 18.
+- Dove: Gestionale (Prodotti E42).
+- Stato: completato
+- Note: prezzi di vendita e cassa invariati.
