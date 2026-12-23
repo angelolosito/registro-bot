@@ -11,7 +11,8 @@ const apri=async(chi,pin,w,ctx)=>{ctx=ctx||await b.newContext({viewport:{width:w
 const W=(p,s)=>p.waitForTimeout(s||150);
 const db=(p,f)=>p.evaluate(f);
 const piene=p=>db(p,"[DB.Vendite,DB.Quote,DB.Carichi].map(function(d){return d.slice(4).filter(function(r){return r[1]!==''}).length}).concat((ricalcola(),[DB.Riepilogo[15][2],DB.Riepilogo[16][2]]))");
-let p=await apri('Verdi Banco','3333',360);const shot=n=>p.screenshot({path:TMP+'/v'+n+'.png'});
+const parte=process.argv[2];
+if(parte!=='responsabile'){let p=await apri('Verdi Banco','3333',360);const shot=n=>p.screenshot({path:TMP+'/v'+n+'.png'});
 // 1 carrello
 await p.click('[data-c=COIN]');await p.click('[data-c=COIN]');await p.click('[data-c=MAG-VERDE]');await p.click('#tgv [data-t=M]');await p.click('#tgv [data-t=L]');await p.click('#tgv [data-t=L]');await shot(1);
 t('taglie',/×2/.test(await p.innerText('#tgv')));await p.click('#altri');await W(p);await shot(2);t('barra',/5 articoli\s*46 €/.test(await p.innerText('#cbar')),await p.innerText('#cbar'));
@@ -40,8 +41,13 @@ await p.click('[data-n=WALTERINI]');await W(p);t('gia fatto: niente iscrizione e
 // 7 carico per taglie
 await p.click('nav [data-t=carico]');await p.click('[data-c=MAG-VERDE]');await p.fill('[data-tq=M]','5');await p.fill('[data-tq=XL]','2');await W(p);await shot(11);await p.click('#reg');await W(p,300);t('carico',(await piene(p))[2]===2,await p.innerText('#toast'));
 // 8 ordini
-await p.click('nav [data-t=ordini]');await p.waitForSelector('#nuovoO');const n0=await p.evaluate('S.ordini.length');await p.click('#nuovoO');await p.fill('#ns','BETA');await p.press('#ns','Tab');await p.selectOption('#nc','LUPETTO');await p.click('#tgn [data-t=M]');await p.fill('#np','Ace');await p.press('#np','Tab');await p.click('#altroA');await p.selectOption('#nc','MAG-VERDE');await p.click('#tgn [data-t=L]');await p.click('#nv [data-v=acconto]');await p.fill('#na','30');await W(p);await shot(12);await p.click('#reg');await W(p,3500);
-t('ordine due articoli',await p.evaluate('S.ordini.length')===n0+2,[n0,await p.evaluate('S.ordini.length'),await p.innerText('#toast'),p.er,await p.evaluate('window.ERR')]);
+await p.click('nav [data-t=ordini]');await p.waitForSelector('#tend');t('tendina chiusa con il conto',/Tutte le richieste\s*3 \(2 aperte\)/.test(await p.innerText('#tend'))&&!(await p.isVisible('#tend [data-r]')),await p.innerText('#tend'));const n0=await p.evaluate('S.ordini.length');
+await p.click('#nuovoO');await p.fill('#qa','BETA');await p.selectOption('#qx','LUPETTO');await p.click('#qt [data-t=M]');await p.fill('#qn','Ace');await W(p);await shot(12);await p.click('#reg');await W(p,400);
+t('richiesta nel foglio',await p.evaluate("DB.Richieste[7].slice(1,9).join()")==='BETA,LUPETTO,Lupetto,M,1,Da fare,,Ace'&&await p.evaluate('S.ordini.length')===n0,await p.evaluate("DB.Richieste[7]"));
+await p.click('#tend summary');await W(p);await shot(21);t('tendina aperta',await p.locator('#tend [data-r]').count()===4&&/Ace/.test(await p.innerText('#tend')));
+await p.click('#tend [data-r="8"]');await W(p);await p.click('#qo');await p.click('#nv [data-v=acconto]');await p.fill('#na','10');await W(p);await p.click('#reg');await W(p,3500);
+t('richiesta trasformata in ordine',await p.evaluate('S.ordini.length')===n0+1&&await p.evaluate("DB.Richieste[7][6]")==='Ordinata',[await p.evaluate('S.ordini.length'),await p.innerText('#toast'),p.er,await p.evaluate('window.ERR')]);
+await p.click('[data-k=S002]');await p.click('#altro');t('richiesta dalla scheda del socio',await p.inputValue('#qa')==='BETA');await p.click('#chiudi');
 await p.click('[data-k=S002]');await W(p);await shot(13);await p.click('#tutto');await W(p,300);t('consegna',/Registrat/.test(await p.innerText('#toast')),await p.innerText('#toast'));await W(p,3500);t('ordini a zero',await p.evaluate("S.ordini.filter(function(o){return o.idSocio==='S002'&&!o.ritiro&&o.stato!=='Annullato'}).length")===0,await p.evaluate("S.ordini.map(o=>[o.socio,o.idSocio,o.stato,o.ritiro,o.dare])"));
 // 8b stato del pagamento: per socio e per articolo, anche se ritirato
 const lo=k=>p.innerText('#ord [data-k='+k+']');
@@ -49,21 +55,36 @@ await p.evaluate(`S.ordini=[['P1','PAGATONE','Già nel saldo iniziale','',10,0,'
 t('lista: pagato',/Pagato$/.test((await lo('P1')).trim())&&/Lupetto M · Pagato · ritirato/.test(await lo('P1'))&&!/Da pagare/.test(await lo('P1')),await lo('P1'));
 t('lista: misto',/Da pagare 60 €$/.test((await lo('P2')).trim())&&/· Pagato/.test(await lo('P2'))&&/Da pagare 40 €/.test(await lo('P2')),await lo('P2'));
 t('lista: senza prezzo e annullato',/Manca il prezzo$/.test((await lo('P3')).trim())&&/Annullato$/.test((await lo('P4')).trim()),[await lo('P3'),await lo('P4')]);
-await p.click('#of [data-f=pagati]');t('filtro pagati',await p.locator('#ord .srow').count()===1&&/PAGATONE/.test(await p.innerText('#ord')));await p.click('#of [data-f=saldare]');t('filtro da pagare',await p.locator('#ord .srow').count()===1&&/MISTO/.test(await p.innerText('#ord')));
+await p.click('#of [data-f=pagati]');t('filtro pagati',await p.locator('#ord [data-k]').count()===1&&/PAGATONE/.test(await p.innerText('#ord')));await p.click('#of [data-f=saldare]');t('filtro da pagare',await p.locator('#ord [data-k]').count()===1&&/MISTO/.test(await p.innerText('#ord')));
 await p.click('[data-k=P2]');await W(p);await shot(20);const sb=await p.innerText('#sbox');t('scheda: ogni articolo',/Da pagare 60 €/.test(await p.innerText('#statoP'))&&/Pagato · PayPal il 23\/12\/2026/.test(sb)&&/Da pagare 20 € · già versati 10 €/.test(sb)&&/Ritirato il 23\/12\/2026/.test(sb)&&/Da ritirare/.test(sb),sb);await p.click('#chiudi');
 await p.click('#of [data-f=tutti]');await p.click('[data-k=P1]');await W(p);t('scheda: pagato prima',await p.innerText('#statoP')==='Pagato'&&/Pagato · prima del 22\/12\/2026/.test(await p.innerText('#sbox')),await p.innerText('#sbox'));await p.click('#chiudi');
 // 9 ultime
 await p.click('nav [data-t=ultime]');await W(p,300);await p.click('[data-ap] >> nth=0');await W(p);await shot(14);
 await p.click('.del:has-text("Annulla tutto") >> nth=0');await W(p);await p.click('#mp button >> nth=0');const v0=await piene(p);await p.click('#reg');await W(p,400);t('annulla gruppo',JSON.stringify(v0)!==JSON.stringify(await piene(p)),[v0,await p.innerText('#toast')]);
-// 10 pagina pubblica
+t('nessun errore JS',!p.er.length&&!(await p.evaluate('window.ERR||[]')).length,[p.er,await p.evaluate('window.ERR')]);
+}
+if(parte!=='vendite'){// 10 pagina pubblica, ingresso e sezione Responsabile
 const pub=await (await b.newContext({viewport:{width:360,height:800},timezoneId:'Europe/Rome'})).newPage();pub.er=[];pub.on('pageerror',e=>pub.er.push(e.message));pub.setDefaultTimeout(5000);
 let hp=fs.readFileSync(S+'app.html','utf8').replace('__INIT__',JSON.stringify({url:'https://x',prodotto:'',pin:'',chi:'',venditori:[]})).replace('<header>',()=>br+'<header>');fs.writeFileSync(TMP+'/pub.html',hp);
 await pub.goto('file://'+TMP+'/pub.html');await pub.evaluate("DB.Prodotti[5][12]=5;DB.Venditori[7][1]=''");await pub.waitForSelector('#pub .tile');await pub.evaluate("CACHE={};leggiVetrina()");await W(pub,300);await pub.screenshot({path:TMP+'/v15.png'});
 const pt=await pub.innerText('body');t('pubblica: niente prezzi, nomi o menu',!/€|Rossi|Verdi|ALFA/.test(pt)&&await pub.locator('nav,.bdg,.cbar.on').count()===0&&/In aggiornamento/.test(pt)&&/20 pezzi/.test(pt),pt);
 t('toccare un prodotto non fa niente',await pub.locator('#pub .tile').first().click().then(async()=>!(await pub.getAttribute('#sheet','class'))));
-await pub.evaluate('window.scrollTo(0,99999)');await pub.screenshot({path:TMP+'/v16.png'});await pub.click('#priv');await pub.click('[data-v="Neri Banco"]');await pub.waitForSelector('#cod');await pub.screenshot({path:TMP+'/v17.png'});await pub.click('#tornaP');await pub.waitForSelector('#pub');
-await pub.click('#priv');await pub.click('[data-v="Rossi Capo"]');await pub.fill('#pin','1111');await pub.click('#entra');await pub.waitForSelector('nav');t('entra nell\'area privata',await pub.locator('nav button').count()===6);
-await pub.click('nav [data-t=gestione]');await pub.click('[data-acc]');await W(pub,200);await pub.screenshot({path:TMP+'/v18.png'});t('codice mostrato',/\d{6}/.test(await pub.innerText('#sbox')));await pub.click('#chiudi');
-await pub.click('#pubB');await pub.waitForSelector('#pub .tile');t('ritorno',/Torna all'app/.test(await pub.innerText('#priv')));await pub.click('#priv');t('di nuovo dentro',await pub.locator('nav button').count()===6&&await pub.isVisible('#chiBtn'));t('pubblica: nessun errore JS',!pub.er.length&&!(await pub.evaluate('window.ERR||[]')).length,[pub.er,await pub.evaluate('window.ERR')]);console.log(TMP);
-t('nessun errore JS',!p.er.length&&!(await p.evaluate('window.ERR||[]')).length,[p.er,await p.evaluate('window.ERR')]);
+await pub.click('#adm');await pub.click('[data-v="Neri Banco"]');await pub.waitForSelector('#cod');await pub.click('#tornaP');await pub.waitForSelector('#pub');
+await pub.click('#adm');await pub.click('[data-v="Rossi Capo"]');await pub.fill('#pin','1111');await pub.click('#entra');await pub.waitForSelector('#pR');await W(pub,300);await pub.screenshot({path:TMP+'/v17.png'});
+await pub.click('#pV');await pub.waitForSelector('nav');t('vendite: cinque schede',await pub.locator('nav button').count()===5&&await pub.locator('[data-vai]').count()===2);
+await pub.click('[data-vai=pub]');await pub.waitForSelector('#pub .tile');await pub.click('#adm');await pub.click('#pR');await pub.waitForSelector('.fondo');const T=()=>pub.innerText('#rc'),sR=n=>pub.screenshot({path:TMP+'/r-'+n+'.png',fullPage:true});
+t('responsabile: sei schede',await pub.locator('nav button').count()===6);t('oggi',/Nel fondo adesso\s*600 €/.test(await T())&&/PARZIALE|parziale/.test(await T())&&/2 richieste aperte/.test(await T()),await T());await sR('oggi');
+const vai=async n=>{await pub.click('nav [data-t='+n+']');await W(pub,100);};
+await vai('soldi');await sR('soldi');await pub.click('[data-sal=PayPal]');await pub.fill('#sv','519,50');t('differenza a vista',/\+19,50/.test(await pub.innerText('#sd')),await pub.innerText('#sd'));await pub.click('#reg');await W(pub,300);t('saldo vero salvato',/519,50/.test(await T())&&await pub.evaluate('DB.Riepilogo[16][3]')===519.5);
+await vai('magazzino');await sR('magazzino');await pub.click('[data-p=COIN]');await pub.fill('#ei','9,5');await W(pub);await pub.screenshot({path:TMP+'/r-prodotto.png'});await pub.click('#reg');await W(pub,400);t('prezzo cambiato',await pub.evaluate('DB.Prodotti[4][7]')===9.5&&/9,50 €/.test(await T()),await T());
+await pub.click('#mf [data-v=cos]');t('filtro senza costo',!/Coin/.test((await T()).split('Per categoria').pop()));await pub.fill('#rcerca','rossa');t('cerca articolo',await pub.locator('[data-p]').count()===1);
+await pub.click('[data-p]');await pub.click('#pc');t('conta dal prodotto',await pub.getAttribute('#sheet','class')==='on'&&/rossa/i.test(await pub.innerText('#sbox')),await pub.innerText('#sbox'));await pub.click('#chiudi');
+await vai('soci');await sR('soci');await pub.click('#sf [data-v=deve]');t('chi deve',await pub.locator('[data-s]').count()===3);await pub.click('[data-s=S001]');await pub.fill('#zn','nota di prova');await W(pub);await pub.screenshot({path:TMP+'/r-socio.png'});await pub.click('#reg');await W(pub,400);t('scheda socio salvata',await pub.evaluate('DB.Soci[4][12]')==='nota di prova');
+await pub.click('[data-s=S001]');await pub.click('#sp');await W(pub);await pub.click('#pag [data-v=PayPal]');await pub.click('#reg');await W(pub,300);await W(pub,3200);t('pagamento dal responsabile',await pub.evaluate('S.R.soci[0].versato')===10,[await pub.evaluate('S.R.soci[0]'),await pub.innerText('#toast')]);
+await vai('richieste');t('cosa manca',/Lupetto/.test(await T())&&/Mancano/i.test(await T()),await T());await sR('manca');await pub.click('#ro [data-v=lista]');await W(pub);await sR('ordini');t('ordini nel responsabile',await pub.locator('#ord .srow[data-k]').count()===2);await pub.click('#ro [data-v=rich]');await sR('richieste');await pub.click('[data-r="5"]');await pub.selectOption('#qs','Consegnata');await pub.click('#reg');await W(pub,400);t('richiesta chiusa',await pub.evaluate('DB.Richieste[4][6]')==='Consegnata'&&await pub.locator('[data-r]').count()===1);
+await vai('altro');await sR('altro');await pub.click('[data-acc]');await W(pub,200);t('codice mostrato',/\d{6}/.test(await pub.innerText('#sbox')));await pub.click('#chiudi');await pub.selectOption('#ru3','Solo vendite');await W(pub,400);t('accesso cambiato',await pub.evaluate('DB.Venditori[7][3]')==='Solo vendite'||await pub.evaluate('DB.Venditori[6][3]')==='Solo vendite');
+await pub.click('[data-vai=vendite]');await pub.waitForSelector('.tile');t('cambio sezione',await pub.locator('nav button').count()===5);await pub.click('[data-vai=resp]');await pub.waitForSelector('nav [data-t=altro].on');
+await pub.setViewportSize({width:1280,height:900});await vai('oggi');await sR('pc-oggi');await vai('magazzino');await sR('pc-magazzino');await vai('soldi');await sR('pc-soldi');
+for(const w of [320,360,1280]){await pub.setViewportSize({width:w,height:800});for(const n of ['oggi','soldi','magazzino','soci','richieste','altro']){await vai(n);const x=await pub.evaluate('document.documentElement.scrollWidth');if(x>w)t('niente sbordi '+w+' '+n,false,x);}}
+t('pubblica: nessun errore JS',!pub.er.length&&!(await pub.evaluate('window.ERR||[]')).length,[pub.er,await pub.evaluate('window.ERR')]);console.log(TMP);}
 console.log(ko?ko+' falliti':'tutto ok');await b.close();})().catch(e=>{console.error(String(e).slice(0,900));process.exit(1)});

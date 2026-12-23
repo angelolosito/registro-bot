@@ -54,7 +54,7 @@ t('senza prezzo non si consegna',/manca il prezzo/.test(go('consegnaOrdini',V,{i
 r=go('consegnaOrdini',V,{ids:['O-0004'],paga:true,pagamento:'Contanti'});t('saldo dopo acconto',r.ordini[3].stato==='Pagato'&&saldi()==='[222,490]',[r,saldi()]);
 // carico e approvazioni
 go('registraCarico',V,{codice:'COIN',qta:20,costo:4,pagato:'Contanti'});t('carico da firmare',riga('Carichi',5)[9]===''&&saldi()==='[142,490]');
-t('gestione vietata',/tesoriere/.test(go('gestione',V).errore));
+t('gestione aperta a tutti e cinque',go('gestione',V).accessi.length===4);
 r=go('movimentoCassa',B,{tipo:'uscita',conto:'PayPal',importo:'60,50',categoria:'Altra uscita',descrizione:'cena'});t('spesa',saldi()==='[142,429.5]',[r.errore,saldi()]);
 let ap=r.approva;t('da approvare',ap.some(x=>x.foglio==='Prima nota'&&x.mio)&&ap.some(x=>x.foglio==='Carichi'&&x.da==='Verdi Banco'),ap);
 let mia=ap.find(x=>x.foglio==='Prima nota');t('non approvo la mia',/altra persona/.test(go('approva',B,mia).errore));r=go('approva',C,mia);t('approva',!r.approva.some(x=>x.foglio==='Prima nota'),r);
@@ -139,5 +139,39 @@ t('entra col codice',h('impostaPin','Neri Banco','4444',r.codice).ok&&h('dati','
 t('nome già preso',/già un PIN/.test(h('nuovoAccesso','Rossi Capo|1111','Neri Banco').errore));
 c3.DB.Venditori[7][1]='codice 222222';for(let i=0;i<5;i++)h('impostaPin','Neri Banco','4444','9'+i+'0000');t('troppi tentativi',/Troppi/.test(h('impostaPin','Neri Banco','4444','222222').errore));
 for(const a of ['wprodotti','wvendi','wannulla'])t('widget spento '+a,/sospeso/.test(h('doGet',{parameter:{azione:a,p:'COIN',cliente:'Interno',pag:'Contanti'}})));
+}
+{ // sezione Responsabile (v19)
+const c4={Date:FD,console};vm.createContext(c4);vm.runInContext(fs.readFileSync('mock.js','utf8')+'\n'+fs.readFileSync(src,'utf8')+`function go(f){VEND_CACHE154_=NOMI_CACHE154_=SS_CACHE154_=null;CHIUSO_CACHE154_=undefined;return JSON.parse(JSON.stringify(eval(f).apply(null,[].slice.call(arguments,1))));}`,c4);
+const h=c4.go,D=c4.DB,reg=()=>D['Registro modifiche'].slice(4).filter(x=>x[0]!=='').length;for(const k of [C,B,V,N]){const [a,b]=k.split('|');h('impostaPin',a,b,'111111');}
+t('entra',h('entra',V).area===true&&h('entra','Rossi Capo|0').errore);
+let q=h('cruscotto',V);t('cruscotto',q.anno===2026&&q.paypal.calc===500&&q.conto.costo===-40&&/PARZIALE/.test(q.conto.nota)&&q.mesi.length===12&&q.mesi[11].acq===50&&q.categorie.length===2&&q.soci.length===5&&q.ordini.length===3&&q.richieste.length===3&&q.missioni.riepilogo.length===1&&q.missioni.articoli.length===1&&q.missioni.movimenti.length===1&&q.progetti.length===1&&q.gest.controlli.length===1,q);
+t('cruscotto senza PIN',h('cruscotto','x|1').errore);
+r=h('saldoReale',V,{conto:'PayPal',importo:'519,50'});t('saldo vero',D.Riepilogo[16][3]===519.5&&h('cruscotto',V).paypal.reale===519.5&&h('cruscotto',V).paypal.calc===500,r);t('saldo vero sbagliato',h('saldoReale',V,{conto:'PayPal',importo:''}).errore&&h('saldoReale',V,{conto:'Altro',importo:1}).errore);
+// prodotto
+h('registraVendita',V,{codice:'COIN',qta:2,cliente:'Interno',pagamento:'Contanti'});
+r=h('salvaProdotto',V,{codice:'COIN',prima:{pi:8,pe:10,soglia:5,nome:'Coin',costo:4},nuovi:{pi:9,pe:10,soglia:5,nome:'Coin',costo:'4,5'}});t('prezzo e costo',D.Prodotti[4][7]===9&&D.Prodotti[4][4]===4.5&&D.Prodotti[4][8]===10,[r,D.Prodotti[4]]);c4.ricalcola();t('le vendite fatte tengono il vecchio prezzo',D.Vendite[4][6]===16,D.Vendite[4]);
+t('conflitto',/altra persona/.test(h('salvaProdotto',V,{codice:'COIN',prima:{pi:8},nuovi:{pi:12}}).errore)&&D.Prodotti[4][7]===9);
+t('numero sbagliato',/non valido/.test(h('salvaProdotto',V,{codice:'COIN',prima:{pi:9},nuovi:{pi:-1}}).errore));
+r=h('salvaProdotto',V,{codice:'LUPETTO',prima:{pi:18,costo:null},nuovi:{pi:18,costo:20}});t('il costo dai carichi non si tocca',D.Prodotti[6][4]==='',[r,D.Prodotti[6]]);
+r=h('salvaProdotto',V,{codice:'NUOVA',prima:{pi:null},nuovi:{pi:''}});t('niente da cambiare',D.Prodotti[11][7]==='',r);
+// socio
+r=h('salvaSocio',V,{id:'S002',prima:{stato:'Attivo',reparto:'SSTL',cat:'Altro',kit:'No',contatto:'',note:''},nuovi:{stato:'Trasferito',reparto:'OPS',cat:'Navigante',kit:'Sì',contatto:'+39 333',note:'=1+1'}});const sb=D.Soci[5];t('scheda socio',sb[2]==='Navigante'&&sb[4]==='Trasferito'&&sb[5]==='Sì'&&sb[11]==='+39 333'&&sb[12]==='=1+1'&&sb[13]==='OPS',[r,sb]);
+t('stato inventato',/non valido/.test(h('salvaSocio',V,{id:'S001',prima:{stato:'Attivo'},nuovi:{stato:'Boh'}}).errore));t('socio inesistente',h('salvaSocio',V,{id:'S099',prima:{},nuovi:{}}).errore);
+// richieste
+const ref='12345678901';r=h('salvaRichiesta',N,{da:'alfa',cosa:'Portachiavi nuovo',qta:2,note:'blu',ref});h('salvaRichiesta',N,{da:'alfa',cosa:'Portachiavi nuovo',qta:2,note:'blu',ref});t('richiesta una volta sola',D.Richieste[7][1]==='ALFA'&&D.Richieste[7][6]==='Da fare'&&D.Richieste[7][5]===2&&D.Richieste[8][0]==='',[r,D.Richieste.slice(7,9)]);
+r=h('salvaRichiesta',V,{da:'BETA',codice:'LUPETTO',cosa:'',taglia:'XL',qta:1});t('richiesta con codice',D.Richieste[8][2]==='LUPETTO'&&D.Richieste[8][3]==='Lupetto'&&D.Richieste[8][4]==='XL',D.Richieste[8]);
+t('richiesta vuota',h('salvaRichiesta',V,{da:'',cosa:'x y',qta:1}).errore&&h('salvaRichiesta',V,{da:'ALFA',cosa:'',qta:1}).errore);
+r=h('salvaRichiesta',V,{riga:5,da:'BETA',cosa:'Tagname da rifare',prima:{stato:'Da fare',presa:'',note:''},nuovi:{stato:'Ordinata',presa:'Verdi Banco',note:''}});t('richiesta avanti',D.Richieste[4][6]==='Ordinata'&&D.Richieste[4][7]==='Verdi Banco',r);
+t('richiesta spostata',h('salvaRichiesta',V,{riga:5,da:'ALFA',cosa:'altro',prima:{},nuovi:{stato:'Consegnata'}}).errore);
+t('elenco richieste',h('richieste',N).length===5&&h('richieste','x|1').errore);
+r=h('nuovoOrdine',V,{socio:'ALFA',articoli:[{codice:'LUPETTO',taglia:'M',qta:2}],versa:0,veloce:true,richiesta:{riga:6,da:'ALFA',cosa:'Lupetto'}});t('richiesta che diventa ordine',r.ids.length===1&&D.Richieste[5][6]==='Ordinata'&&D.Richieste[5][8]==='per Natale · Ordine '+r.ids[0],[r,D.Richieste[5]]);
+// ruoli
+t('ruoli: solo il responsabile',h('cambiaRuolo',V,{nome:'Neri Banco',ruolo:'Solo vendite'}).errore&&h('cambiaRuolo',B,{nome:'Neri Banco',ruolo:'Solo vendite'}).errore&&h('cambiaRuolo',C,{nome:'Rossi Capo',ruolo:'Venditore'}).errore);
+r=h('cambiaRuolo',C,{nome:'Neri Banco',ruolo:'Solo vendite'});t('solo vendite',D.Venditori[7][3]==='Solo vendite'&&c4.CONVALIDA[3].length===4&&h('entra',N).area===false&&h('dati',N).area===false&&h('dati',N).ruolo,[r,h('entra',N)]);
+for(const [f,x] of [['cruscotto'],['gestione'],['saldoReale',{conto:'PayPal',importo:1}],['salvaProdotto',{codice:'COIN',prima:{},nuovi:{}}],['salvaSocio',{id:'S001',prima:{},nuovi:{}}],['movimentoCassa',{}],['contaMagazzino',{}],['creaRendiconto'],['registraSollecito','S001'],['salvaConteggio',{}],['approva','x']])t('solo vendite fuori da '+f,h(f,N,x).errore,h(f,N,x));
+t('solo vendite vende e chiede',h('registraVendita',N,{codice:'COIN',qta:1,cliente:'Interno',pagamento:'Contanti'}).id&&!h('salvaRichiesta',N,{da:'ALFA',cosa:'Zaino',qta:1}).errore);
+t('mese e accessi restano di chi gestisce',h('chiudiMese',V).errore&&h('nuovoAccesso',V,'Neri Banco').errore&&h('rinominaSocio',V,{id:'S001',nome:'ZZ',motivo:'xx'}).errore);
+t('registro delle modifiche',reg()===5&&D['Registro modifiche'].slice(4,4+reg()).every(x=>x[8]===0),reg());
+t('pagina pubblica: niente richieste e costi',!/richiest|costo|Tagname/i.test(JSON.stringify(h('vetrina'))));
 }
 console.log(ok+' ok, '+ko+' falliti');
