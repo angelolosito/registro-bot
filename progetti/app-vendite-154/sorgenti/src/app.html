@@ -120,7 +120,9 @@ select.txt{appearance:auto}
 .tend{background:var(--card);border-radius:12px;padding:4px 14px;margin-bottom:12px}.tend summary{cursor:pointer;padding:12px 0;font-weight:700}.tend summary span{color:var(--mut);font-weight:400;font-size:14px;margin-left:4px}.tend p{color:var(--mut);font-size:14px;padding:8px 0}.tend .lis{border-top:1px solid var(--line)}
 .tab{margin-top:10px}.tab summary{cursor:pointer;color:var(--txt);font-size:14px;font-weight:600;padding:8px 0}
 .pr{display:flex;align-items:center;gap:11px;width:100%;background:none;text-align:left;padding:9px 0;border-bottom:1px solid var(--line)}.pr .ph{width:50px;height:50px;border-radius:9px;flex:none;font-size:26px}.pr .n{flex:1;min-width:0}.pr small{display:block;color:var(--mut);font-size:13px}.pr .g{text-align:right;flex:none}.pr .g b{font-size:20px}
-@media(max-width:379px){.resp nav button{font-size:10px}}
+@media(max-width:899px){.resp nav{flex-wrap:wrap}.resp nav button{flex:1 1 22%}}
+@media(max-width:599px){.due2{grid-template-columns:1fr 1fr}}
+.st td:not(:first-child){white-space:nowrap}.st td:first-child{min-width:112px}.st button{background:none;color:var(--txt);text-align:left;padding:6px 0;font-weight:600;font-size:14px}.st th button{color:var(--mut);font-size:13px;text-align:center}.st th button.on{color:#fff;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:900px){.cols:not(.uno){display:block;columns:340px;column-gap:12px}.cols:not(.uno)>.sc{break-inside:avoid;margin:0 0 12px}.tabp{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.resp nav button{font-size:13px}}
 .scorri{overflow-x:auto}.tt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.tt th{color:var(--mut);font-weight:600;font-size:13px}.tt th,.tt td{padding:6px 5px;text-align:center;border-bottom:1px solid var(--line)}.tt td:first-child{text-align:left;color:var(--mut)}.tt .f td{font-weight:800;border:0}
 .campi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.campi label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.txt:disabled{opacity:.55}
@@ -965,7 +967,7 @@ function leggiResp(){
   if(!S.pin||S.area!=='resp') return; if(leggendo){ rifai=true; return; }
   leggendo=true; statoR();
   srv('cruscotto',[S.pin],function(r){
-    leggendo=false; S.R=r; S.g=r.gest; tR=Date.now(); if(rifai){ rifai=false; leggiResp(); }
+    leggendo=false; S.R=r; S.g=r.gest; allineaStat(); tR=Date.now(); if(rifai){ rifai=false; leggiResp(); }
     if(CODA.some(function(o){return !o.errore;})===false) S.ordini=r.ordini;
     if(S.area!=='resp') return; statoR(); var a=document.activeElement; if($('sheet').className||(a&&/INPUT|SELECT/.test(a.tagName))) S.daRifare=true; else disegnaR();
   },function(){ leggendo=false; rifai=false; statoR(); if(!S.R&&$('rc')&&S.area==='resp') $('rc').innerHTML='<div class="empty">Non riesco a leggere il Gestionale. Controlla la rete e tocca Aggiorna.</div>'; });
@@ -974,7 +976,7 @@ function statoR(){ var e=$('rora'); if(!e) return; e.textContent=leggendo?'Leggo
 setInterval(function(){ if(S.area==='resp'&&!document.hidden&&Date.now()-tR>120000&&!$('sheet').className) leggiResp(); },30000);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden&&S.area==='resp'&&Date.now()-tR>60000) leggiResp(); });
 
-var RT=[['oggi','🏠','Oggi'],['soldi','💰','Soldi'],['magazzino','📦','Magazzino'],['soci','👥','Soci'],['richieste','🛍','Ordini'],['altro','⚙️','Altro']];
+var RT=[['oggi','🏠','Oggi'],['soldi','💰','Soldi'],['magazzino','📦','Magazzino'],['soci','👥','Soci'],['richieste','🛍','Ordini'],['statistiche','📊','Statistiche'],['altro','⚙️','Altro']];
 function renderResp(){
   S.rt=S.tab; $('cbar').className='cbar';
   $('app').innerHTML='<div class="resp"><nav>'+RT.map(function(t){return '<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'"><i>'+t[1]+'</i>'+t[2]+'</button>';}).join('')+'</nav>'+
@@ -985,7 +987,7 @@ function renderResp(){
 function disegnaR(){
   S.daRifare=false; var el=$('rc'); if(!el) return;
   if(!S.R){ el.innerHTML='<div class="load">Leggo tutto il Gestionale…<br><small>la prima volta ci vuole qualche secondo</small></div>'; return; }
-  ({oggi:vOggi,soldi:vSoldi,magazzino:vMagazzino,soci:vSoci,richieste:vOrdiniR,altro:vAltro})[S.tab](el);
+  ({oggi:vOggi,soldi:vSoldi,magazzino:vMagazzino,soci:vSoci,richieste:vOrdiniR,statistiche:vStat,altro:vAltro})[S.tab](el);
 }
 function vaiR(tab,f){ S.tab=tab; if(f) for(var k in f) S[k]=f[k]; renderResp(); window.scrollTo(0,0); }
 /* dopo una modifica: chiude la scheda, avvisa e rilegge */
@@ -1052,9 +1054,9 @@ function vOggi(el){
    card('Da fare',f.length?f.map(function(x){return '<button class="fare'+(x[4]?' u':'')+'" data-k="'+x[3]+'"><i>'+x[0]+'</i><span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></span><em>›</em></button>';}).join(''):'<p>Tutto in ordine ✔</p>')+
    card('Il '+R.anno+' in breve',kv('Vendite e ordini consegnati',eur(cc.ricavi))+kv('Costo di quella merce','−'+eur(Math.abs(cc.costo)))+kv('Quote e iscrizioni',eur(cc.quote))+kv('Altre entrate',eur(cc.altre))+kv('Altre uscite',cc.uscite?'−'+eur(Math.abs(cc.uscite)):eur(0))+kv('<b style="color:var(--txt)">Risultato</b>',segno(cc.risultato),cc.risultato<0?'neg':'pos')+(/PARZIALE/i.test(cc.nota)?'<p>Dato parziale: '+plur(P.noCosto.length,'articolo','articoli')+' su '+R.prodotti.length+' non hanno ancora un costo.</p>':'')+(cc.merce?'<p>Merce comprata nell\'anno: '+eur(cc.merce)+'. Pesa sul risultato solo quando si vende.</p>':''))+
    (mesiPieni().length>1?card('Entrate e uscite per mese',graficoMesi()):'')+
-   card('Cosa si vende di più',top.length?barre(top.map(function(p){return [p.nome+' · '+plur(p.vend,'pezzo','pezzi'),p.ricavi];})):'<p>Ancora nessuna vendita.</p>')+
+   card('Cosa si vende di più',top.length?barre(top.map(function(p){return [p.nome+' · '+plur(p.vend,'pezzo','pezzi'),p.ricavi];}))+'<button class="bt" data-k="stat" style="width:100%;margin-top:10px">Vedi le statistiche</button>':'<p>Ancora nessuna vendita.</p>')+
    card('Ultimi movimenti',R.movimenti.length?R.movimenti.slice(-6).reverse().map(rigaMov).join('')+'<button class="bt" data-k="soldi" style="width:100%;margin-top:10px">Vedi tutti</button>':'<p>Ancora nessun movimento.</p>')+'</div>';
-  var D={soldi:['soldi'],altro:['altro'],neg:['magazzino',{mf:'neg'}],rio:['magazzino',{mf:'rio'}],cos:['magazzino',{mf:'cos'}],rich:['richieste',{ro:'rich'}],ord:['richieste',{ro:'manca'}],deve:['soci',{sf:'deve'}],kit:['soci',{sf:'kit'}]};
+  var D={stat:['statistiche'],soldi:['soldi'],altro:['altro'],neg:['magazzino',{mf:'neg'}],rio:['magazzino',{mf:'rio'}],cos:['magazzino',{mf:'cos'}],rich:['richieste',{ro:'rich'}],ord:['richieste',{ro:'manca'}],deve:['soci',{sf:'deve'}],kit:['soci',{sf:'kit'}]};
   Q$('[data-k]',function(b){b.onclick=function(){var d=D[b.getAttribute('data-k')];S.mostra=0;vaiR(d[0],d[1]);};},el);
 }
 function mesiPieni(){ return S.R.mesi.map(function(m){return {m:m.m,e:m.v+m.q+m.a,u:m.acq+m.u};}).filter(function(m){return m.e||m.u;}); }
@@ -1205,6 +1207,52 @@ function apriRichiesta(r,nome){
     $('qx').onchange=function(){dati();N.c=this.value;N.t='';dis();}; bindTg('qt',function(t){dati();N.t=t;dis();});
     $('reg').onclick=function(){dati();salvaR(this,'salvaRichiesta',{da:N.da,codice:N.c,cosa:N.cosa,taglia:N.t,qta:N.q,note:N.n,ref:N.ref},fattoRich);};
   })();
+}
+
+/* ---------- STATISTICHE ----------
+   Utile = ricavi meno costo dei pezzi usciti. Un articolo senza costo resta nelle vendite ma non ha utile: mai zero, mai pieno.
+   Regali e kit si contano a parte. Righe: [data, codice, pezzi, ricavo, costo, tipo] */
+function perProdotto(rr){
+  var g={}, out=[]; rr.forEach(function(r){ if(r[5]==='G') return; var x=g[r[1]]; if(!x){ x=g[r[1]]={c:r[1],nome:nomeP(r[1]),q:0,ric:0,cos:0,no:false}; out.push(x); } x.q+=r[2]; x.ric+=r[3]; if(r[4]==null) x.no=true; else x.cos+=r[4]; });
+  out.forEach(function(x){ x.ric=cent(x.ric); x.ut=x.no?null:cent(x.ric-x.cos); x.pc=x.ut==null||!x.ric?null:Math.round(x.ut/x.ric*100); });
+  return out;
+}
+function cent(n){ return Math.round(n*100)/100; }
+/* stessi numeri in Oggi, Magazzino e Statistiche */
+function allineaStat(){ var m={}; perProdotto(S.R.stat).forEach(function(x){m[x.c]=x;}); S.R.prodotti.forEach(function(p){ var x=m[p.c]; p.vend=x?x.q:0; p.ricavi=x?x.ric:0; p.margine=x?x.ut:null; }); }
+function vStat(el){
+  var R=S.R, k=function(d){return d.slice(3);}, mm=[], tt=R.stat, da='', giorno=function(d){return d.slice(6)+d.slice(3,5)+d.slice(0,2);};
+  tt.forEach(function(r){ if(!r[0]) return; if(mm.indexOf(k(r[0]))<0) mm.push(k(r[0])); if(!da||giorno(r[0])<giorno(da)) da=r[0]; });
+  mm.sort(function(a,b){return b.slice(3).localeCompare(a.slice(3))||b.localeCompare(a);}); var anni=[]; mm.forEach(function(m){if(anni.indexOf(m.slice(3))<0)anni.push(m.slice(3));});
+  var per=S.tp||''; if(per&&mm.indexOf(per)<0&&anni.indexOf(per)<0) per=S.tp='';
+  var src=S.ts||'', rr=tt.filter(function(r){return (!per||(per.length===4?r[0].slice(6)===per:k(r[0])===per))&&(!src||r[5]===src||r[5]==='G');}), pp=perProdotto(rr);
+  var con=pp.filter(function(x){return x.ut!=null;}), sen=pp.filter(function(x){return x.ut==null;}).sort(function(a,b){return b.ric-a.ric;}), som=function(a,f){return cent(a.reduce(function(t,x){return t+x[f];},0));};
+  var ric=som(pp,'ric'), ut=som(con,'ut'), rc=som(con,'ric'), rs=som(sen,'ric'), gp=0, gc=0, gn=0;
+  rr.forEach(function(r){ if(r[5]==='G'){ gp+=r[2]; if(r[4]==null) gn+=r[2]; else gc+=r[4]; } });
+  var mis=S.tv==='q'?'q':'ric', est=S.tm==='pe', ord=S.to||'ut', val=function(x){return x[ord]==null?-1e9:x[ord];};
+  // margine di listino, per pezzo
+  var lis=R.prodotti.map(function(p){return {p:p,z:est?p.pe:p.pi};}).filter(function(x){return x.p.costo!=null&&x.z;}).map(function(x){var m=cent(x.z-x.p.costo);return [x.p.nome+' · '+Math.round(m/x.z*100)+'%',m];}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);});
+  var manca=R.prodotti.filter(function(p){return p.costo==null;}).sort(function(a,b){return b.ricavi-a.ricavi||a.nome.localeCompare(b.nome);});
+  var ms=mm.slice().reverse().map(function(m){ var a=perProdotto(tt.filter(function(r){return k(r[0])===m&&(!src||r[5]===src);})); return [m,som(a,'ric'),som(a.filter(function(x){return x.ut!=null;}),'ut')]; });
+  // ordini non ancora consegnati
+  var cp={}; R.prodotti.forEach(function(p){cp[p.c]=p.costo;}); var oq=0, oe=0, ou=0, on=0;
+  R.ordini.forEach(function(o){ if(o.annullato||o.ritiro) return; oq+=o.qta; oe+=o.totale; if(cp[o.codice]==null||o.prezzo==null) on+=o.qta; else ou+=o.totale-o.qta*(cp[o.codice]+(o.pers?cp.PERSONALIZZ||0:0)); });
+  el.innerHTML='<div class="cols uno">'+card('','<div class="filtri" style="margin-top:0">'+selett('tp',[['','Tutto il periodo']].concat(anni.length>1?anni.map(function(a){return [a,'Anno '+a];}):[]).concat(mm.map(function(m){return [m,m];})),per)+selett('ts',[['','Vendite e ordini ritirati'],['V','Solo vendite'],['O','Solo ordini ritirati']],src)+'</div>'+
+     '<div class="kpis due2">'+kpi('Pezzi venduti',som(pp,'q'))+kpi('Ricavi',eur(ric))+kpi('Utile',con.length?segno(ut):'–',con.length?'su '+eur(rc)+' di ricavi':'manca il costo',ut<0?'neg':ut>0?'pos':'')+kpi('Senza costo',eur(rs),'ricavi con utile ignoto')+'</div>'+
+     '<p>'+(da?'I dati partono dal '+da+': prima di allora le vendite non erano registrate. ':'')+'Gli ordini contano quando vengono ritirati.</p>')+'</div><div class="cols">'+
+   card('Prodotti più venduti',chips('tv',[['ric','Ricavi'],['q','Pezzi']],mis)+(pp.length?barre(pp.slice().sort(function(a,b){return b[mis]-a[mis]||b.ric-a.ric;}).slice(0,12).map(function(x){return [x.nome+(mis==='ric'?' · '+plur(x.q,'pezzo','pezzi'):' · '+eur(x.ric)),x[mis]];}),mis==='q'?function(n){return n;}:eur):'<p>Nessuna vendita in questo periodo.</p>'))+
+   card('Prodotti che fanno più utile',(con.length?barre(con.slice().sort(function(a,b){return b.ut-a.ut||b.ric-a.ric;}).map(function(x){return [x.nome+(x.pc==null?'':' · '+x.pc+'% del ricavo'),x.ut];}),function(n){return n?segno(n):'0 €, al costo';},function(r){return r[1]<0?'u':'';}):'<p>Nessun articolo venduto ha già un costo.</p>')+
+     (sen.length?'<div class="lbl">Costo mancante: utile non calcolabile</div>'+sen.map(function(x){return '<button class="kv srow lis" data-p="'+esc(x.c)+'"><div><b>'+esc(x.nome)+'</b><small>'+plur(x.q,'pezzo','pezzi')+' · '+eur(x.ric)+' di ricavi</small></div><span class="tag w">Metti il costo</span></button>';}).join(''):''))+
+   card('Margine su ogni pezzo','<p>Prezzo di listino meno costo di produzione.</p>'+chips('tm',[['pi','Prezzo interno'],['pe','Prezzo esterno']],est?'pe':'pi')+(lis.length?barre(lis,function(n){return n?segno(n):'0 €, al costo';},function(r){return r[1]<0?'u':'';}):'<p>Nessun articolo ha costo e prezzo.</p>')+
+     (manca.length?'<details class="tab"><summary>'+plur(manca.length,'articolo senza costo','articoli senza costo')+'</summary>'+manca.map(function(p){return '<button class="kv srow lis" data-p="'+esc(p.c)+'"><div><b>'+esc(p.nome)+'</b></div><span class="tag w">Metti il costo</span></button>';}).join('')+'</details>':''))+
+   (ms.length>1?card('Mese per mese',barre(ms.map(function(m){return [m[0]+' · utile '+(m[2]?segno(m[2]):'0 €'),m[1]];}))):'')+
+   (oq?card('Ordini ancora da consegnare',kv('Pezzi',oq)+kv('Ricavi quando saranno ritirati',eur(cent(oe)))+kv('Utile previsto',on<oq?segno(cent(ou)):'–')+(on?'<p>Senza contare '+plur(on,'pezzo','pezzi')+' di articoli che non hanno ancora un costo.</p>':'')):'')+
+   (gp?card('Regali e kit',kv('Pezzi regalati',gp)+kv('Quanto sono costati',gn<gp?eur(cent(gc)):'–')+'<p>Non sono contati nelle vendite e nell\'utile qui sopra.'+(gn?' Per '+plur(gn,'pezzo','pezzi')+' manca il costo.':'')+'</p>'):'')+'</div>'+
+   (pp.length?'<div class="cols uno">'+card('Tutti i numeri','<p>Tocca un titolo per ordinare, un articolo per aprirlo.</p><div class="scorri"><table class="tt st"><tr><th></th>'+[['q','Pezzi'],['ric','Ricavi'],['ut','Utile'],['pc','%']].map(function(c){return '<th><button data-o="'+c[0]+'" class="'+(ord===c[0]?'on':'')+'">'+c[1]+'</button></th>';}).join('')+'</tr>'+
+     pp.slice().sort(function(a,b){return val(b)-val(a)||b.ric-a.ric;}).map(function(x){return '<tr><td><button data-p="'+esc(x.c)+'">'+esc(x.nome)+'</button></td><td>'+x.q+'</td><td>'+eur(x.ric)+'</td>'+(x.ut==null?'<td colspan="2" style="color:var(--mut)">costo mancante</td>':'<td class="'+(x.ut<0?'neg':x.ut>0?'pos':'')+'">'+(x.ut?segno(x.ut):'0 €')+'</td><td>'+(x.pc==null?'–':x.pc+'%')+'</td>')+'</tr>';}).join('')+'</table></div>')+'</div>':'');
+  ['tp','ts'].forEach(function(i){$(i).onchange=function(){S[i]=this.value;this.blur();disegnaR();};});
+  bindChips('tv',function(v){S.tv=v;}); bindChips('tm',function(v){S.tm=v;});
+  Q$('[data-o]',function(b){b.onclick=function(){S.to=b.getAttribute('data-o');disegnaR();};},el); Q$('[data-p]',function(b){b.onclick=function(){apriProdotto(b.getAttribute('data-p'));};},el);
 }
 
 /* ---------- ALTRO ---------- */

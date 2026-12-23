@@ -1,6 +1,6 @@
 # App vendite 154 — codice
 
-- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione 19, 23/12/2026: **online** dalle 21:46 (versione Google 21). La 18 (versione Google 20) si recupera dalla storia di questo file o da Gestisci deployment.
+- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione **20**, 23/12/2026: pronta e provata, **non ancora online**: attende l'ok del proprietario. Online c'è la 19 (dalle 21:46, versione Google 21), che si recupera dalla storia di questo file o da Gestisci deployment.
 - `sorgenti/`: i pezzi da cui si genera. `src/server.gs` (funzioni del server), `src/app.html` (l'app), `src/qr.html` (pagina QR e widget), `foto/foto.json` (3 foto incorporate di riserva), `npm/qr.min.js` (libreria QR). Per rigenerare: `cd sorgenti && python3 build.py` crea "App vendite 154.gs".
 - Pubblicazione di una versione nuova (se chiede permessi in più l'ordine conta): prima confronta il codice online con quello del repository; incolla `codice-completo.gs`, salva; esegui `prova` e autorizza; esegui `attivaVelocita`; solo dopo Esegui il deployment > Gestisci deployment > matita > Nuova versione > Esegui il deployment. Il link /exec non cambia.
 - Link dell'app: https://script.google.com/macros/s/AKfycbyEx8Igys5oEjbTbmYQ2rpE2nOsAeANZjGXLSiUhI-ajq567S-AHi_hSwUcE_vy8Yu1/exec
@@ -13,6 +13,12 @@
 - Reset (PIN dimenticato): Angelo cancella la cella B di quella persona e le dà un codice nuovo.
 - 5 PIN sbagliati di fila bloccano quel venditore per 15 minuti.
 - Il widget Android dell'app Claude, senza PIN, è **spento** dalla v17: con il link pubblico chiunque avrebbe potuto leggere i prezzi e registrare vendite. Si riaccende con `WIDGET_SENZA_PIN: true`.
+
+## Novità della versione 20
+- **Statistiche** (nuova scheda in Responsabile, solo prodotti): più venduti per ricavi o pezzi, quelli che fanno più utile, margine su ogni pezzo a prezzo interno o esterno, ordini ancora da consegnare, regali e kit, tabella ordinabile. Filtri per mese, anno e provenienza (vendite o ordini ritirati). Con due mesi di dati compare il confronto mese per mese.
+- Utile = ricavi meno costo dei pezzi usciti. Senza costo l'articolo resta nelle vendite con "costo mancante": mai utile zero o pieno. Omaggi e kit sono contati a parte. Gli ordini contano al ritiro.
+- Per i capi personalizzati l'app toglie anche il costo della personalizzazione (Prodotti, riga PERSONALIZZ). Il foglio Ordini, colonna AD, non lo toglie: lì il margine è un po' più alto. Anche Oggi e Magazzino ora usano il calcolo dell'app.
+- Server: `statistiche154_`, dentro `cruscotto`. Nessun permesso in più, fogli invariati, niente nella pagina pubblica.
 
 ## Novità della versione 19
 - **Ingresso**: il link apre sempre la pagina pubblica, con un solo pulsante **Admin** in alto. Si sceglie il nome (il PIN solo la prima volta sul telefono), poi **Vendite** o **Responsabile**. In fondo a ogni sezione c'è "Cambia sezione" (l'altra sezione o la pagina pubblica). Chi arriva da un QR va diretto al prodotto, come prima.

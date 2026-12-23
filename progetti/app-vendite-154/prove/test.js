@@ -145,6 +145,12 @@ const c4={Date:FD,console};vm.createContext(c4);vm.runInContext(fs.readFileSync(
 const h=c4.go,D=c4.DB,reg=()=>D['Registro modifiche'].slice(4).filter(x=>x[0]!=='').length;for(const k of [C,B,V,N]){const [a,b]=k.split('|');h('impostaPin',a,b,'111111');}
 t('entra',h('entra',V).area===true&&h('entra','Rossi Capo|0').errore);
 let q=h('cruscotto',V);t('cruscotto',q.anno===2026&&q.paypal.calc===500&&q.conto.costo===-40&&/PARZIALE/.test(q.conto.nota)&&q.mesi.length===12&&q.mesi[11].acq===50&&q.categorie.length===2&&q.soci.length===5&&q.ordini.length===3&&q.richieste.length===3&&q.missioni.riepilogo.length===1&&q.missioni.articoli.length===1&&q.missioni.movimenti.length===1&&q.progetti.length===1&&q.gest.controlli.length===1,q);
+{ // statistiche: costo di riga, ordini ritirati con personalizzazione, regali a parte, costo mancante
+const VZ=JSON.stringify(D.Vendite),OZ=JSON.stringify(D.Ordini.map(x=>x.slice()));const v0=(i,x)=>x.forEach(([c,y])=>D.Vendite[i][c]=y);
+D.Vendite[4][0]=new FD(2026,11,22);v0(4,[[1,'COIN'],[3,2],[4,'Interno'],[6,16],[8,'Verdi Banco'],[11,'']]);D.Vendite[5][0]=new FD(2026,11,23);v0(5,[[1,'COIN'],[3,1],[4,'Omaggio'],[6,0],[8,'Verdi Banco'],[11,5]]);D.Vendite[6][0]=new FD(2026,11,23);v0(6,[[1,'MAG-NERA'],[3,1],[4,'Interno'],[6,10],[11,'']]);
+D.Ordini[5][18]=new FD(2026,11,23);const cp=D.Prodotti.filter(x=>x[0]==='PERSONALIZZ')[0];cp[6]=2;
+const st=h('cruscotto',V).stat;t('statistiche',st.length===4&&st[0].slice(1,6).join()==='COIN,2,16,8,V'&&st[1].slice(1,6).join()==='COIN,1,0,5,G'&&st[2][4]===null&&st[3].slice(1,6).join()==='LUPETTO,1,20,17,O'&&st[3][0]==='23/12/2026',st);
+cp[6]='';for(let i=4;i<7;i++)for(let c=0;c<16;c++)D.Vendite[i][c]='';D.Ordini[5][18]='';}
 t('cruscotto senza PIN',h('cruscotto','x|1').errore);
 r=h('saldoReale',V,{conto:'PayPal',importo:'519,50'});t('saldo vero',D.Riepilogo[16][3]===519.5&&h('cruscotto',V).paypal.reale===519.5&&h('cruscotto',V).paypal.calc===500,r);t('saldo vero sbagliato',h('saldoReale',V,{conto:'PayPal',importo:''}).errore&&h('saldoReale',V,{conto:'Altro',importo:1}).errore);
 // prodotto

@@ -1351,6 +1351,22 @@ function riepilogo154_() {
   return { v: v, riga: function (re, da) { for (let i = da || 0; i < v.length; i++) if (re.test(String(v[i][1]).trim())) return i; return -1; } };
 }
 
+// Una riga per ogni uscita di merce: [data, codice, pezzi, ricavo, costo o null, tipo V vendita / O ordine ritirato / G regalo o kit].
+// Il costo è quello scritto sulla riga; se manca, quello attuale del prodotto. Gli ordini personalizzati portano anche il costo della personalizzazione.
+function statistiche154_(prodotti) {
+  const costo = {}, out = []; prodotti.forEach(function (p) { costo[p.c] = p.costo; });
+  const riga = function (unit, c) { const u = num154_(unit); return u === null ? (costo[c] === undefined ? null : costo[c]) : u; };
+  righe154_('Vendite', 16).forEach(function (r) {
+    const c = String(r[1]).trim(), q = Number(r[3]) || 0; if (!c || !q) return;
+    const u = riga(r[11], c); out.push([giorno154_(r[0]), c, q, n0154_(r[6]), u === null ? null : n0154_(u * q), r[4] === 'Omaggio' ? 'G' : 'V']);
+  });
+  righe154_('Ordini', 32).forEach(function (r) {
+    const c = String(r[4]).trim(), q = Number(r[7]) || 0; if (!c || !q || r[18] === '' || r[20] === 'Sì' || num154_(r[9]) === null) return;
+    const u = riga(r[29], c); out.push([giorno154_(r[18]), c, q, n0154_(r[10]), u === null ? null : n0154_((u + (r[8] ? costo.PERSONALIZZ || 0 : 0)) * q), 'O']);
+  });
+  return out;
+}
+
 function cruscotto(pin) {
   const e = verificaPin154_(pin); if (e) return { errore: e };
   if (!area154_(pin)) return { errore: NIENTE_AREA154 };
@@ -1383,6 +1399,7 @@ function cruscotto(pin) {
   out.vendite = righe154_('Vendite', 16).filter(function (r) { return r[1]; }).map(function (r) { return [giorno154_(r[0]), String(r[1]), Number(r[3]) || 0, String(r[4]), n0154_(r[6]), String(r[7] || ''), String(r[8] || ''), String(r[9] || ''), String(r[14] || ''), String(r[15] || '')]; });
   out.quote = righe154_('Quote', 10).filter(function (r) { return r[1]; }).map(function (r) { return [giorno154_(r[0]), String(r[9] || ''), String(r[2]), r[3] === '' ? '' : Number(r[3]), n0154_(r[5]), String(r[6] || '')]; });
   out.ordini = ordini(pin);
+  out.stat = statistiche154_(out.prodotti);
   out.richieste = richieste154_();
   // Missioni: tre tabelle nello stesso foglio, si leggono fino alla prima riga vuota dopo ogni titolo
   const mi = righe154_('Missioni', 12, 1), tab = function (re, n) {
