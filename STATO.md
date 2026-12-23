@@ -21,7 +21,8 @@ Ultimo aggiornamento: 2026-12-22
 
 ## Cose aperte
 - Scrivere nelle istruzioni personalizzate di ogni bot la regola "leggi prima, scrivi dopo".
-- Gestionale: compilare i costi dei prodotti.
+- Gestionale: costi di produzione inseriti il 23/12 per 17 articoli (Prodotti, colonna E). Mancano per 22: magliette nera, rossa, nera F-35 e verde, lupetto vecchio modello, pantalone, pantaloncino, cappellino, coin, portacasco, litografie, telo, sticker, penna, occhiali, spilla, borsone, borraccia, zaino. I costi non vanno mai nella pagina pubblica.
+- Riepilogo, Risultato dell'anno: il riordine da 3.014 € è già un'uscita in Prima nota, quindi la merce riordinata viene contata di nuovo come costo quando si vende. Cassa e PayPal sono giusti. Correzione da decidere dal proprietario.
 - Magazzino contato il 22/12 e, per patch Grecia, felpa, maglietta nera F-35 e sticker, il 23/12 sera. Mancano ancora maglietta verde, coin, patch di gruppo, storica, 1054, zaino; il lupetto risulta sotto zero (ritirati più pezzi di quelli contati).
 - Saldo PayPal: Riepilogo C17 deve sempre combaciare con la colletta "Calottino 3" (impostato il 22/12: 4.912,20 €). Ogni versamento nella colletta va registrato; le vendite pagate prima del 22/12 sera sono già nel saldo iniziale. Saldo iniziale Contanti: 0 per il momento (decisione del proprietario). La cifra della colletta è al netto dei prelievi. Letta il 23/12 sera: 2.569,20 €, calcolato 2.550,20 €, differenza 19 € da chiarire con il proprietario (14 € sul riordine: registrati 3.014 €, prelevati 3.000 €; 5 € versati in più su un ordine). Saldo iniziale PayPal ora 4.477,20 €: chi inserisce in Quote un versamento anteriore alla lettura del 22/12 sera deve toglierlo da lì.
 - Ordini pagati a novembre: segnati con metodo "Già nel saldo iniziale" e senza data, così la cassa non li conta due volte. Restano 535 € da incassare (23/12 sera). I portacasco chiesti e non ancora disponibili vanno in Richieste, non in Ordini.
