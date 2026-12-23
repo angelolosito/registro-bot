@@ -447,3 +447,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Vendite riga 20, Prima nota riga 7, Missioni riga 54, Quote righe 20-21, Riepilogo C8, Ordini riga 56, Richieste riga 11).
 - Stato: da continuare
 - Note: PayPal calcolato da 2.528,20 a 2.550,20 €, reale 2.569,20 € (riletto alle 21:15): restano 19 € (14 € prelevati in meno rispetto al riordine, 5 € versati in più senza causale). Ordini da incassare da 575 a 535 €. App non toccata.
+
+### 2026-12-23 21:25 | claude | Conta di magazzino del 23/12 e nuovo Sticker 154
+- Fatto: inseriti i totali contati dal proprietario la sera del 23/12. Giacenze prima e dopo: patch Grecia da non contata a 102; felpa da -2 a 21 (S 5, L 15, XL 1); maglietta nera F-35 da -1 a 24 (M 9, L 5, XL 10); sticker 85° da non contato a 59; sticker Lightning Driver da non contato a 75. Creato il prodotto STICKER-154 "Sticker 154": 92 pezzi, 2 € interni ed esterni, tra i Gadget dopo gli altri sticker.
+- Dove: Gestionale (Taglie righe 7 e 10; Prodotti righe 21, 26, 30, 43). App non toccata.
+- Stato: completato
+- Note: la conta comprende le vendite già registrate, quindi la scorta iniziale è pezzi contati + pezzi già usciti (felpa L 17, F-35 L 6). Prodotti sotto zero da 5 a 3: maglietta verde, lupetto, patch di gruppo. Riletto il foglio e controllate dal vivo app e pagina pubblica: numeri uguali. Mancano da contare maglietta verde, coin, patch di gruppo, storica, 1054, zaino. Foto dello Sticker 154 in arrivo.
