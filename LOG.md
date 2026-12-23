@@ -495,3 +495,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetto Apps Script "App vendite 154", versione Google 21.
 - Stato: completato
 - Note: controllati dal vivo pagina pubblica, ingresso Admin e, in sola lettura, le schede Oggi, Magazzino e Ordini di Responsabile: numeri uguali al Gestionale. Le scritture sono provate solo con dati inventati: da guardare la prima modifica vera.
+
+### 2026-12-23 22:06 | claude | Differenza PayPal chiusa
+- Fatto: su indicazione del proprietario la spesa del riordine passa da 3.014 a 3.000 €, pari a quanto prelevato dalla colletta. Registrata la vendita di 1 portachiavi a 5 € del 23/12, che spiega i 5 € versati in più su un ordine.
+- Dove: Gestionale (Prima nota F5 e K5, Vendite riga 21).
+- Stato: completato
+- Note: PayPal calcolato da 2.550,20 a 2.569,20 €, uguale al saldo letto la sera del 23/12 (differenza da 19 € a 0). Portachiavi da 97 a 96. Risultato dell'anno da 829 a 830,50 €, sempre parziale. Acquisti merce 3.000 €. Controlli: resta 1 punto. App non toccata.
