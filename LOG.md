@@ -375,3 +375,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale, Soci (debito iniziale e note)
 - Stato: finito
 - Note: nel registro solo aggregati, niente nomi con importi
+
+### 2026-12-23 14:15 | claude | Spesa del riordine merce
+- Fatto: su indicazione del proprietario registrata in Prima nota riga 5 un'uscita PayPal di 3.014 € per il riordine (felpe, lupetti, berretti, scaldacollo, portachiavi). Totale ordine 3.957 €, meno 943 € già dati in contanti e mai entrati in cassa, citati solo nella nota.
+- Dove: Gestionale, Prima nota riga 5.
+- Stato: da continuare
+- Note: PayPal calcolato prima 5.199,20 €, dopo 2.185,20 €; Contanti 0 € invariato; giacenze non toccate. Mancano la seconda firma (Approvato da) e il saldo reale della colletta dopo il pagamento (Riepilogo D17, fermo al 22/12). Quando arriva la merce NON registrare di nuovo il costo in Carichi con metodo Contanti o PayPal: uscirebbe due volte.
