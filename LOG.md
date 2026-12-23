@@ -507,3 +507,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: `progetti/app-vendite-154/`. Gestionale non toccato.
 - Stato: da continuare
 - Note: non ancora online, serve l'ok del proprietario. 145 prove sul server e due percorsi delle schermate superati; controllata su una copia locale del Gestionale. L'utile dei capi personalizzati toglie anche i 2 € della personalizzazione, che il foglio Ordini (colonna AD) non conta: da valutare se allineare la formula.
+
+### 2026-12-23 22:22 | claude | App v20 pubblicata
+- Fatto: pubblicata la versione 20 sullo stesso link, con l'ok del proprietario.
+- Dove: progetto Apps Script "App vendite 154", versione Google 22.
+- Stato: completato
+- Note: scheda Statistiche controllata dal vivo, numeri uguali alla copia di prova. Gestionale non toccato.
