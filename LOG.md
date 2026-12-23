@@ -435,3 +435,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Drive cartella Foto app (piccole), workspace brief/JSON, registro-bot LOG
 - Stato: da continuare
 - Note: 29 articoli con foto, 4 senza foto image null. Endpoint live resta lavoro script su brief. Solo aggregati
+
+### 2026-12-23 21:02 | claude | Pagamenti degli ordini controllati su PayPal e app v18
+- Fatto: confrontati i versamenti della colletta con il foglio Ordini. Segnati pagati 11 soci che avevano versato a novembre (16 righe, 425 €), metodo "Già nel saldo iniziale" senza data; per 3 di loro l'abbinamento è solo per importo ed è scritto in nota. Prima 1.000 € da incassare, dopo 575 €. Registrato in Prima nota un versamento di 10 € per merce uscita prima della conta del 22/12 (indicazione del proprietario, magazzino non toccato). Saldo reale PayPal aggiornato. Pubblicata l'app v18: in Ordini "Pagato" o "Da pagare X €" per ogni socio e articolo, separato dal ritiro; nuovo filtro Pagati.
+- Dove: Gestionale (Ordini, Prima nota riga 6, Riepilogo D17); app versione Google 20, stesso link; progetti/app-vendite-154.
+- Stato: da continuare
+- Note: un'altra chat aveva già corretto due soci contati due volte (130 €). PayPal reale 2.569,20 €, calcolato prima 2.518,20 €, dopo 2.528,20 €: restano 41 € da chiarire (22 € di vendite non registrate, 14 € sul riordine, 5 € versati in più). Due versamenti quote del 21/12 (150 €) mancano in Quote: segnalati, non inseriti. Prove su dati inventati: 106 del server e tutte quelle delle schermate, 7 nuove, riuscite; controllo dal vivo in sola lettura.

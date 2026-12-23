@@ -1,6 +1,6 @@
 # App vendite 154 — codice
 
-- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione 17, 23/12/2026: **online** dalle 14:49 (versione Google 19). La 16 (versione Google 18) si recupera dalla storia di questo file o da Gestisci deployment.
+- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione 18, 23/12/2026: **online** dalle 20:58 (versione Google 20). La 17 (versione Google 19) si recupera dalla storia di questo file o da Gestisci deployment.
 - `sorgenti/`: i pezzi da cui si genera. `src/server.gs` (funzioni del server), `src/app.html` (l'app), `src/qr.html` (pagina QR e widget), `foto/foto.json` (3 foto incorporate di riserva), `npm/qr.min.js` (libreria QR). Per rigenerare: `cd sorgenti && python3 build.py` crea "App vendite 154.gs".
 - Pubblicazione di una versione nuova (se chiede permessi in più l'ordine conta): prima confronta il codice online con quello del repository; incolla `codice-completo.gs`, salva; esegui `prova` e autorizza; esegui `attivaVelocita`; solo dopo Esegui il deployment > Gestisci deployment > matita > Nuova versione > Esegui il deployment. Il link /exec non cambia.
 - Link dell'app: https://script.google.com/macros/s/AKfycbyEx8Igys5oEjbTbmYQ2rpE2nOsAeANZjGXLSiUhI-ajq567S-AHi_hSwUcE_vy8Yu1/exec
@@ -13,6 +13,12 @@
 - Reset (PIN dimenticato): Angelo cancella la cella B di quella persona e le dà un codice nuovo.
 - 5 PIN sbagliati di fila bloccano quel venditore per 15 minuti.
 - Il widget Android dell'app Claude, senza PIN, è **spento** dalla v17: con il link pubblico chiunque avrebbe potuto leggere i prezzi e registrare vendite. Si riaccende con `WIDGET_SENZA_PIN: true`.
+
+## Novità della versione 18
+- **Ordini: si legge sempre chi ha pagato.** Accanto a ogni socio c'è "Pagato" o "Da pagare X €"; lo stesso per ogni articolo, anche se già ritirato. Pagamento e ritiro sono due etichette separate.
+- Nella scheda del socio si vedono anche metodo e data. "Pagato · prima del 22/12/2026" è il metodo "Già nel saldo iniziale" del foglio Ordini: soldi già compresi nel saldo di partenza.
+- Filtri: Da ritirare, Da pagare, Pagati, Tutti.
+- Cambia solo `app.html`: server, fogli e permessi restano quelli della 17.
 
 ## Novità della versione 17
 - **Pagina pubblica**: lo stesso link apre le scorte di magazzino (foto, nome, pezzi e taglie), in sola lettura. L'ingresso all'area privata è in fondo. Chi ha già il PIN sul telefono entra direttamente nell'app; da lì c'è "Pagina pubblica" in fondo.
