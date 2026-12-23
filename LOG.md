@@ -417,3 +417,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: workspace calottino-154 (vetrina-pubblica.json, vetrina-endpoint-test.json, brief-claude-endpoint-vetrina.md); registro-bot LOG
 - Stato: da continuare
 - Note: endpoint vero da implementare nello script (lavoro Claude su brief); limiti proprietario: solo parte pubblica, cose private nascoste. Nel registro solo aggregati
+
+### 2026-12-23 17:43 | muse | Vetrina app 154: prova foto Drive riuscita
+- Fatto: proprietario ha scelto prova singola foto Drive pubblica prima di GitHub Pages. Una foto vetrina resa pubblica con link; miniatura thumbnail senza credenziali restituisce 200 image/jpeg, riverificata dal Muse del collega. JSON di test corretto (sort_order per categoria, source) validato dal loro lato
+- Dove: Drive foto vetrina (una foto), workspace calottino-154 brief aggiornato, registro-bot LOG
+- Stato: da continuare
+- Note: niente GitHub Pages; da decidere rendere pubbliche tutte le foto vetrina una per una o per cartella, nessuna altra condivisione cambiata. Endpoint live resta lavoro script su brief. Solo aggregati nel registro
