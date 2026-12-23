@@ -411,3 +411,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: registro-bot LOG/STATO; Gestionale Missioni, Controlli, Riepilogo
 - Stato: da continuare
 - Note: correzione alla voce muse delle 16:10: le voci Claude del 23/12 non erano ancora nel LOG alla prima lettura, sono arrivate dopo. Aperti invariati: saldo reale PayPal D17 da aggiornare (differenza 2.514 €), 5 giacenze negative da contare, STATO.md ancora datato 22/12, conferme TLP (natura dei 243 €, metodo/data incassi). Nel registro solo aggregati
+
+### 2026-12-23 17:32 | muse | Vetrina pubblica per app 154: preparazione endpoint
+- Fatto: su approvazione del proprietario condivisi con il Muse di un collega la struttura pubblica e il file vetrina (34 articoli, senza prezzi/soci/cassa). Ricevuta proposta schema JSON v1 in sola lettura. Preparati file di test normalizzato (33 articoli, Personalizzazione esclusa, numeri/null/taglie array) e brief per Claude con endpoint JSON, verifica CORS e permessi foto Drive
+- Dove: workspace calottino-154 (vetrina-pubblica.json, vetrina-endpoint-test.json, brief-claude-endpoint-vetrina.md); registro-bot LOG
+- Stato: da continuare
+- Note: endpoint vero da implementare nello script (lavoro Claude su brief); limiti proprietario: solo parte pubblica, cose private nascoste. Nel registro solo aggregati
