@@ -465,3 +465,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Taglie riga 10).
 - Stato: da continuare
 - Note: 40 è anche il numero delle felpe ordinate, ma 2 L risultano vendute il 23/12: chiesto al proprietario se le L rimaste sono 15 o 13.
+
+### 2026-12-23 21:23 | claude | Conta del 23/12: tolte le vendite di oggi
+- Fatto: il proprietario ha precisato che la conta del 23/12 è prima delle vendite del giorno. Giacenza felpa da 40 a 38 (L da 15 a 13); maglietta nera F-35 da 24 a 23 (L da 5 a 4). Patch Grecia e sticker non hanno vendite: restano uguali.
+- Dove: Gestionale (Taglie F7 e F10).
+- Stato: completato
+- Note: corregge le voci precedenti di stasera, dove la conta era stata letta come giacenza finale. Ora la scorta iniziale è uguale ai pezzi contati e le vendite si scalano da sole. Le vendite non sono state toccate.
