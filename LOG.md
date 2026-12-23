@@ -519,3 +519,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetti/app-vendite-154 (tabella dei consumi in LEGGIMI.md).
 - Stato: da continuare
 - Note: riapertura da 233 a 6 KB, misurata con la versione di prova sul server di Google. Non ancora online, serve l'ok del proprietario. Gestionale non toccato.
+
+### 2026-12-23 22:41 | claude | App v21 pubblicata
+- Fatto: pubblicata la versione leggera sullo stesso link, con l'ok del proprietario.
+- Dove: progetto Apps Script "App vendite 154", versione Google 23.
+- Stato: completato
+- Note: controllata dal vivo, riapertura 6 KB. Nel primo minuto dopo la pubblicazione Google può ancora rispondere con la versione vecchia e le foto mancano: si sistema riaprendo. Da valutare: la prima lettura di Responsabile dura circa 12 secondi. Gestionale non toccato.
