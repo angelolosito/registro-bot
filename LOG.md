@@ -513,3 +513,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetto Apps Script "App vendite 154", versione Google 22.
 - Stato: completato
 - Note: scheda Statistiche controllata dal vivo, numeri uguali alla copia di prova. Gestionale non toccato.
+
+### 2026-12-23 22:32 | claude | App v21: pochi dati
+- Fatto: misurati i dati scaricati e preparata la v21. Foto e codice restano sul telefono, Responsabile si scarica solo entrando.
+- Dove: progetti/app-vendite-154 (tabella dei consumi in LEGGIMI.md).
+- Stato: da continuare
+- Note: riapertura da 233 a 6 KB, misurata con la versione di prova sul server di Google. Non ancora online, serve l'ok del proprietario. Gestionale non toccato.

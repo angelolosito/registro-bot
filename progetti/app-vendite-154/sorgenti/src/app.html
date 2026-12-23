@@ -233,8 +233,23 @@ function toast(msg, err, btn, cb){
 function gestore(){return S.ruolo==='Tesoriere'||S.ruolo==='Responsabile';}
 function soloKit(c){return (S.kit||[]).some(function(k){return k.codice===c;});}
 function foto(p, cls){
-  return p.foto ? '<div class="ph '+(cls||'')+'"><img src="'+p.foto+'" alt=""></div>'
-                : '<div class="ph emo '+(cls||'')+'">'+(p.emoji||'📦')+'</div>';
+  var f=p.h&&FOTO[p.h];
+  return f ? '<div class="ph '+(cls||'')+'"><img src="'+f+'" alt=""></div>'
+           : '<div class="ph emo '+(cls||'')+'"'+(p.h?' data-f="'+esc(p.h)+'"':'')+'>'+(p.emoji||'📦')+'</div>';
+}
+/* ---------- foto: restano sul telefono, si scaricano solo quelle nuove o cambiate (h = impronta della foto) ---------- */
+var FOTO={}, chiedoFoto=false; try{FOTO=JSON.parse(lsGet('foto')||'{}')||{};}catch(e){FOTO={};}
+function mancaFoto(){ var v={}; return ((S.vet&&S.vet.prodotti)||[]).concat(S.prodotti||[]).map(function(p){return p.h;}).filter(function(h){ if(!h||FOTO[h]||v[h]) return false; v[h]=1; return true; }); }
+function prendiFoto(){
+  if(chiedoFoto) return; var q=mancaFoto().slice(0,12); if(!q.length) return; chiedoFoto=true;
+  google.script.run.withSuccessHandler(function(r){
+    chiedoFoto=false; var n=0; for(var h in r){ FOTO[h]=r[h]; n++; }
+    if(!n) return;
+    var tutte=Object.keys(FOTO); if(tutte.length>70){ var usa={}; (S.vet&&S.vet.prodotti||[]).concat(S.prodotti||[]).forEach(function(p){usa[p.h]=1;}); tutte.forEach(function(h){if(!usa[h])delete FOTO[h];}); }
+    lsSet('foto',JSON.stringify(FOTO));
+    Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(e){ var f=r[e.getAttribute('data-f')]; if(f){ e.className=e.className.replace('emo',''); e.removeAttribute('data-f'); e.innerHTML='<img src="'+f+'" alt="">'; } });
+    prendiFoto();
+  }).withFailureHandler(function(){ chiedoFoto=false; }).immagini(q);
 }
 
 /* ---------- login ---------- */
@@ -283,13 +298,14 @@ function vaiLogin(){ S.tab='login'; S.area=''; testata(); $('app').innerHTML='<d
 
 /* ---------- pagina pubblica: solo prodotti e pezzi, l'area privata è in fondo ---------- */
 var vetT=0;
-function mostraVetrina(){
+function mostraVetrina(pronta){
   S.tab='pub'; S.area=''; $('cbar').className='cbar'; testata(); window.scrollTo(0,0);
-  var c=null; try{c=JSON.parse(lsGet('vetrina')||'null');}catch(e){} disegnaVetrina(c); leggiVetrina();
+  var c=null; try{c=JSON.parse(lsGet('vetrina')||'null');}catch(e){} if(pronta&&pronta.prodotti){ vetT=Date.now(); vetrinaNuova(pronta); return; } disegnaVetrina(c); prendiFoto(); leggiVetrina();
 }
+function vetrinaNuova(v){ lsSet('vetrina',JSON.stringify(v)); if(S.tab==='pub'&&$('app')) disegnaVetrina(v); prendiFoto(); }
 function leggiVetrina(){
   vetT=Date.now();
-  google.script.run.withSuccessHandler(function(v){ lsSet('vetrina',JSON.stringify(v)); if(S.tab==='pub'&&$('pub')) disegnaVetrina(v); })
+  google.script.run.withSuccessHandler(vetrinaNuova)
     .withFailureHandler(function(){ if(S.tab==='pub'&&$('pubC')&&!S.vet) $('pubC').innerHTML='<div class="empty">Non riesco a leggere il magazzino. Riprova tra poco.</div>'; }).vetrina();
 }
 function disegnaVetrina(v){
@@ -327,7 +343,7 @@ function carica(fresco,zitto){
     if(!attesa){ usa(d); memorizza(); }
     if(S.area==='resp'){ if(S.R&&S.tab!=='oggi'&&!$('sheet').className) disegnaR(); } else if(S.area&&!giaMostrato) render(); else ridisegna();
     if(INIT.prodotto){ var p=trova(INIT.prodotto); if(p) tocca(p); else toast('Prodotto '+INIT.prodotto+' non trovato',true); INIT.prodotto=''; }
-    spingi();
+    spingi(); prendiFoto();
   });
 }
 function trova(c){c=String(c).toUpperCase();for(var i=0;i<S.prodotti.length;i++)if(S.prodotti[i].codice.toUpperCase()===c)return S.prodotti[i];return null;}
@@ -863,8 +879,9 @@ function apriNuovoOrdine(ric){
   dis(); $('sheet').className='on';
 }
 
+/*<RESP>*/
 /* ---------- schede di gestione, usate nella sezione Responsabile ---------- */
-function esitoG(r){ S.g=r; if(S.R) S.R.gest=r; chiudi(); if(S.area==='resp') disegnaR(); toast(r.messaggio); leggiResp(); }
+function esitoG(r){ S.g=r; if(S.R){ S.R.gest=r; S.R.h=''; } chiudi(); if(S.area==='resp') disegnaR(); toast(r.messaggio); leggiResp(); }
 function htmlChiusura(){
   var g=S.g, c=g.chiusura; if(!c) return '<p>Tutti i mesi sono chiusi.</p>';
   return '<p>Conti chiusi fino al '+esc(g.chiuso)+'. Prossimo: <b style="color:var(--txt)">'+esc(c.mese)+'</b>, dal '+esc(c.fine)+'.</p><div style="margin-top:8px">'+kv('Contanti da gestionale',eur(c.contanti||0))+kv('PayPal da gestionale',eur(c.paypal||0))+
@@ -885,7 +902,6 @@ function mostraPdf(u){ $('sbox').innerHTML='<div class="hd"><div><h2>Rendiconto 
 function chiudiM(b,solo){ var t=b.textContent; b.disabled=true; b.textContent='Chiudo…'; srv('chiudiMese',[S.pin,{solo:solo}],function(r){
     if(r.stessa){ b.disabled=false; b.textContent='Chiudi da solo'; toast('Hai contato tu: meglio se chiude un\'altra persona. Tocca di nuovo per chiudere da solo.',true); b.onclick=function(){chiudiM(b,true);}; return; }
     esitoG(r); if(r.pdf) mostraPdf(r.pdf); },function(){b.disabled=false;b.textContent=t;}); }
-function campo(l,id,v,mod){return '<div class="lbl">'+l+'</div><input class="txt" id="'+id+'"'+(mod?' inputmode="decimal"':'')+' value="'+esc(v==null?'':v)+'">';}
 function apriConteggio(){
   var c=S.g.chiusura, n=function(x){return x==null?'':String(x).replace('.',',');};
   $('sbox').innerHTML='<div class="hd"><div><h2>Conta la cassa</h2><small>'+esc(c.mese)+'. Conta davvero, senza copiare il gestionale.</small></div><button class="x" id="chiudi">✕</button></div>'+
@@ -933,6 +949,7 @@ function apriMovimento(){
   $('sheet').className='on';
 }
 
+/*</RESP>*/
 /* ====================================================================
    INGRESSO: pagina pubblica → Admin → nome (e PIN la prima volta) → Vendite o Responsabile
    ==================================================================== */
@@ -948,7 +965,18 @@ function mostraAdmin(){
   $('cambiaN').onclick=function(){ S.pin=''; S.chi=''; lsSet('pin',''); lsSet('chi',''); lsSet('dati',''); S.dati=null; S.R=null; vaiLogin(); };
 }
 function entraVendite(){ S.area='vendite'; S.tab='vendi'; window.scrollTo(0,0); usaChi(); if(S.dati) render(); else { $('app').innerHTML='<div class="load">Carico i prodotti…</div>'; carica(false,true); } }
-function entraResp(){ S.area='resp'; S.tab=S.rt||'oggi'; window.scrollTo(0,0); usaChi(); render(); if(!S.dati) carica(false,true); leggiResp(); }
+/* il codice di Responsabile arriva solo a chi ci entra, e poi resta sul telefono */
+function conResp(f){
+  if(window.renderResp){ f(); return; }
+  var metti=function(js){ var s=document.createElement('script'); s.text=js; document.body.appendChild(s); return !!window.renderResp; };
+  var c=null; try{c=JSON.parse(lsGet('codResp')||'null');}catch(e){}
+  if(c&&c.v===INIT.vr&&metti(c.js)){ f(); return; }
+  var tab=S.tab; $('app').innerHTML='<div class="load">Preparo la sezione…<br><small>solo la prima volta</small></div>';
+  google.script.run.withSuccessHandler(function(r){ if(S.tab!==tab) return; if(metti(r.js)){ INIT.vr=r.v; lsSet('codResp',JSON.stringify(r)); f(); } else { toast('Non riesco ad aprire la sezione: riprova',true); mostraAdmin(); } })
+    .withFailureHandler(function(){ if(S.tab===tab){ toast('Rete assente: riprova',true); mostraAdmin(); } }).codiceResp();
+}
+function entraResp(){ conResp(apriResp); }
+function apriResp(){ S.area='resp'; S.tab=S.rt||'oggi'; window.scrollTo(0,0); usaChi(); render(); if(!S.dati) carica(false,true); leggiResp(); }
 /* pulsanti in fondo a ogni sezione */
 function cambia(quali){
   var N={pub:['🌐','Pagina pubblica'],vendite:['💶','Vendite'],resp:['🗝','Responsabile']};
@@ -957,6 +985,50 @@ function cambia(quali){
 function bindCambia(){ Q$('[data-vai]',function(b){b.onclick=function(){({pub:mostraVetrina,vendite:entraVendite,resp:entraResp})[b.getAttribute('data-vai')]();};}); }
 function Q$(sel,f,dove){ Array.prototype.forEach.call((dove||document).querySelectorAll(sel),f); }
 
+/* ---------- pezzi comuni ---------- */
+function card(t,h,x){ return '<section class="sc"'+(x||'')+'>'+(t?'<h3>'+t+'</h3>':'')+h+'</section>'; }
+function kv(a,b,c){ return '<div class="kv"><span>'+a+'</span><b'+(c?' class="'+c+'"':'')+'>'+b+'</b></div>'; }
+function kpi(l,v,s,c,vai){ return (vai?'<button class="kpi" data-k="'+vai+'">':'<div class="kpi">')+'<small>'+l+'</small><b'+(c?' class="'+c+'"':'')+'>'+v+'</b>'+(s?'<em>'+s+'</em>':'')+(vai?'</button>':'</div>'); }
+function chips(id,op,sel){ return '<div class="chips" id="'+id+'">'+op.map(function(o){return '<button class="'+(sel===o[0]?'on':'')+'" data-v="'+esc(o[0])+'">'+esc(o[1])+(o[2]!=null?' <span>'+o[2]+'</span>':'')+'</button>';}).join('')+'</div>'; }
+function bindChips(id,f){ if($(id)) Q$('button',function(b){b.onclick=function(){f(b.getAttribute('data-v'));disegnaR();};},$(id)); }
+function plur(n,u,p){ return n+' '+(n===1?u:p); }
+function segno(n){ return (n>0?'+':n<0?'−':'')+eur(Math.abs(n)); }
+/* barre orizzontali: una misura, etichetta e valore sempre scritti */
+function barre(rr,f,cls){ var m=0; rr.forEach(function(r){m=Math.max(m,Math.abs(r[1]));}); return '<div class="barre">'+rr.map(function(r){return '<div class="bh"><span>'+esc(r[0])+'</span><b>'+(f||eur)(r[1])+'</b><i><u class="'+(typeof cls==='function'?cls(r):cls||'')+'" style="width:'+(m&&r[1]?Math.max(1,Math.abs(r[1])/m*100):0)+'%"></u></i></div>';}).join('')+'</div>'; }
+function cercaR(k,ph){ return '<input class="txt" id="rcerca" type="search" placeholder="'+ph+'" value="'+esc(S[k]||'')+'">'; }
+function bindCerca(k){ var c=$('rcerca'); if(c) c.oninput=function(){ S[k]=c.value; S.mostra=0; var p=c.selectionStart; disegnaR(); var n=$('rcerca'); n.focus(); try{n.setSelectionRange(p,p);}catch(e){} }; }
+function lista(righe,vuoto,n){ n=(S.mostra||0)+(n||40); return (righe.length?righe.slice(0,n).join(''):'<div class="empty">'+vuoto+'</div>')+(righe.length>n?'<button class="bt" id="altre" style="width:100%">Mostra altre ('+(righe.length-n)+')</button>':''); }
+function bindAltre(){ if($('altre')) $('altre').onclick=function(){S.mostra=(S.mostra||0)+100;disegnaR();}; }
+function nomeSid(id){ for(var i=0;i<S.R.soci.length;i++) if(S.R.soci[i].id===id) return S.R.soci[i].nome; return ''; }
+function nomeP(c){ for(var i=0;i<S.R.prodotti.length;i++) if(S.R.prodotti[i].c===c) return S.R.prodotti[i].nome; return c; }
+function fotoP(c){ var p=trova(c); return foto(p||{emoji:'📦'}); }
+function scheda(h){ $('sbox').innerHTML=h; $('sbox').scrollTop=0; $('sheet').className='on'; $('chiudi').onclick=chiudi; }
+function testaS(t,s,ico){ return '<div class="hd">'+(ico||'')+'<div><h2>'+esc(t)+'</h2><small>'+s+'</small></div><button class="x" id="chiudi" aria-label="Chiudi">✕</button></div>'; }
+function selett(id,op,v){ return '<select class="txt" id="'+id+'">'+op.map(function(o){o=Array.isArray(o)?o:[o,o];return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(v)?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>'; }
+function virg(n){ return n==null?'':String(n).replace('.',','); }
+function numIt(s){ s=String(s).trim(); if(s.indexOf(',')>-1) s=s.replace(/\./g,'').replace(',','.'); return s===''?'':isNaN(Number(s))?'x':Number(s); }
+
+function campo(l,id,v,mod){return '<div class="lbl">'+l+'</div><input class="txt" id="'+id+'"'+(mod?' inputmode="decimal"':'')+' value="'+esc(v==null?'':v)+'">';}
+function salvaR(b,fn,arg,ok){ var t=b.textContent; b.disabled=true; b.textContent='Salvo nel Gestionale…'; srv(fn,[S.pin,arg],ok||fattoR,function(){b.disabled=false;b.textContent=t;}); }
+function fattoRich(r){ if(S.area==='resp') fattoR(r); else { chiudi(); toast(r.messaggio); caricaRichieste(); } }
+function apriRichiesta(r,nome){
+  if(r){
+    scheda(testaS(r.qta+'× '+r.cosa+(r.taglia?' '+r.taglia:''),esc(r.da+(r.data?' · '+r.data:'')))+'<div class="lbl">A che punto è</div>'+selett('qs',['Da fare','Ordinata','Consegnata','Annullata'],r.stato)+'<div class="lbl">Chi la segue</div>'+selett('qp',[['','Nessuno']].concat(S.venditori).concat(r.presa&&S.venditori.indexOf(r.presa)<0?[r.presa]:[]),r.presa)+campo('Note','qn',r.note)+
+      '<p class="hint">Cambiare lo stato non muove magazzino e cassa: se l\'articolo c\'è e si paga, trasformala in ordine.</p><div style="height:10px"></div><button class="go" id="reg">Salva nel Gestionale</button>'+(r.stato==='Da fare'&&trovaSocio(r.da)?'<div class="bts"><button class="bt" id="qo">Trasforma in ordine</button></div>':''));
+    if($('qo')) $('qo').onclick=function(){apriNuovoOrdine(r);};
+    $('reg').onclick=function(){salvaR(this,'salvaRichiesta',{riga:r.riga,da:r.da,cosa:r.cosa,prima:{stato:r.stato,presa:r.presa,note:r.note},nuovi:{stato:$('qs').value,presa:$('qp').value,note:$('qn').value}},fattoRich);}; return;
+  }
+  var N={c:'',t:'',da:nome||'',ref:nRef()}, dati=function(){N.da=$('qa').value;N.cosa=$('qc')?$('qc').value:'';N.q=$('qq').value;N.n=$('qn').value;};
+  (function dis(){
+    var p=trova(N.c);
+    scheda(testaS('Nuova richiesta','Una taglia che manca, un articolo nuovo, qualsiasi cosa')+'<div class="lbl">Chi la chiede</div><input class="txt" id="qa" list="dlsoci" autocomplete="off" placeholder="Socio" value="'+esc(N.da||'')+'">'+dlSoci()+'<div class="lbl">Articolo</div>'+selett('qx',[['','Altro: lo scrivo io']].concat(S.prodotti.slice().sort(function(a,b){return a.nome.localeCompare(b.nome);}).map(function(x){return [x.codice,x.nome];})),N.c)+
+      (N.c?'':campo('Che cosa serve','qc',N.cosa))+(p&&p.gt?tgBox(p,N.t,'qt'):'')+campo('Quantità','qq',N.q||1,1)+campo('Note, o nome da personalizzare','qn',N.n)+'<div style="height:14px"></div><button class="go" id="reg">Aggiungi al Gestionale</button>');
+    $('qx').onchange=function(){dati();N.c=this.value;N.t='';dis();}; bindTg('qt',function(t){dati();N.t=t;dis();});
+    $('reg').onclick=function(){dati();salvaR(this,'salvaRichiesta',{da:N.da,codice:N.c,cosa:N.cosa,taglia:N.t,qta:N.q,note:N.n,ref:N.ref},fattoRich);};
+  })();
+}
+
+/*<RESP>*/
 /* ====================================================================
    SEZIONE RESPONSABILE
    Una sola lettura (cruscotto) porta tutto il Gestionale sul telefono; ogni modifica va subito nel foglio
@@ -966,7 +1038,8 @@ var leggendo=false, rifai=false, tR=0;
 function leggiResp(){
   if(!S.pin||S.area!=='resp') return; if(leggendo){ rifai=true; return; }
   leggendo=true; statoR();
-  srv('cruscotto',[S.pin],function(r){
+  srv('cruscotto',[S.pin,S.R&&S.R.h||''],function(r){
+    if(r.uguale&&S.R){ S.R.ora=r.ora; r=S.R; } /* niente di nuovo nel Gestionale: resta quello che c'è */
     leggendo=false; S.R=r; S.g=r.gest; allineaStat(); tR=Date.now(); if(rifai){ rifai=false; leggiResp(); }
     if(CODA.some(function(o){return !o.errore;})===false) S.ordini=r.ordini;
     if(S.area!=='resp') return; statoR(); var a=document.activeElement; if($('sheet').className||(a&&/INPUT|SELECT/.test(a.tagName))) S.daRifare=true; else disegnaR();
@@ -992,30 +1065,6 @@ function disegnaR(){
 function vaiR(tab,f){ S.tab=tab; if(f) for(var k in f) S[k]=f[k]; renderResp(); window.scrollTo(0,0); }
 /* dopo una modifica: chiude la scheda, avvisa e rilegge */
 function fattoR(r){ chiudi(); toast(r.messaggio); leggiResp(); }
-function salvaR(b,fn,arg,ok){ var t=b.textContent; b.disabled=true; b.textContent='Salvo nel Gestionale…'; srv(fn,[S.pin,arg],ok||fattoR,function(){b.disabled=false;b.textContent=t;}); }
-
-/* ---------- pezzi comuni ---------- */
-function card(t,h,x){ return '<section class="sc"'+(x||'')+'>'+(t?'<h3>'+t+'</h3>':'')+h+'</section>'; }
-function kv(a,b,c){ return '<div class="kv"><span>'+a+'</span><b'+(c?' class="'+c+'"':'')+'>'+b+'</b></div>'; }
-function kpi(l,v,s,c,vai){ return (vai?'<button class="kpi" data-k="'+vai+'">':'<div class="kpi">')+'<small>'+l+'</small><b'+(c?' class="'+c+'"':'')+'>'+v+'</b>'+(s?'<em>'+s+'</em>':'')+(vai?'</button>':'</div>'); }
-function chips(id,op,sel){ return '<div class="chips" id="'+id+'">'+op.map(function(o){return '<button class="'+(sel===o[0]?'on':'')+'" data-v="'+esc(o[0])+'">'+esc(o[1])+(o[2]!=null?' <span>'+o[2]+'</span>':'')+'</button>';}).join('')+'</div>'; }
-function bindChips(id,f){ if($(id)) Q$('button',function(b){b.onclick=function(){f(b.getAttribute('data-v'));disegnaR();};},$(id)); }
-function plur(n,u,p){ return n+' '+(n===1?u:p); }
-function segno(n){ return (n>0?'+':n<0?'−':'')+eur(Math.abs(n)); }
-/* barre orizzontali: una misura, etichetta e valore sempre scritti */
-function barre(rr,f,cls){ var m=0; rr.forEach(function(r){m=Math.max(m,Math.abs(r[1]));}); return '<div class="barre">'+rr.map(function(r){return '<div class="bh"><span>'+esc(r[0])+'</span><b>'+(f||eur)(r[1])+'</b><i><u class="'+(typeof cls==='function'?cls(r):cls||'')+'" style="width:'+(m&&r[1]?Math.max(1,Math.abs(r[1])/m*100):0)+'%"></u></i></div>';}).join('')+'</div>'; }
-function cercaR(k,ph){ return '<input class="txt" id="rcerca" type="search" placeholder="'+ph+'" value="'+esc(S[k]||'')+'">'; }
-function bindCerca(k){ var c=$('rcerca'); if(c) c.oninput=function(){ S[k]=c.value; S.mostra=0; var p=c.selectionStart; disegnaR(); var n=$('rcerca'); n.focus(); try{n.setSelectionRange(p,p);}catch(e){} }; }
-function lista(righe,vuoto,n){ n=(S.mostra||0)+(n||40); return (righe.length?righe.slice(0,n).join(''):'<div class="empty">'+vuoto+'</div>')+(righe.length>n?'<button class="bt" id="altre" style="width:100%">Mostra altre ('+(righe.length-n)+')</button>':''); }
-function bindAltre(){ if($('altre')) $('altre').onclick=function(){S.mostra=(S.mostra||0)+100;disegnaR();}; }
-function nomeSid(id){ for(var i=0;i<S.R.soci.length;i++) if(S.R.soci[i].id===id) return S.R.soci[i].nome; return ''; }
-function nomeP(c){ for(var i=0;i<S.R.prodotti.length;i++) if(S.R.prodotti[i].c===c) return S.R.prodotti[i].nome; return c; }
-function fotoP(c){ var p=trova(c); return foto(p||{emoji:'📦'}); }
-function scheda(h){ $('sbox').innerHTML=h; $('sbox').scrollTop=0; $('sheet').className='on'; $('chiudi').onclick=chiudi; }
-function testaS(t,s,ico){ return '<div class="hd">'+(ico||'')+'<div><h2>'+esc(t)+'</h2><small>'+s+'</small></div><button class="x" id="chiudi" aria-label="Chiudi">✕</button></div>'; }
-function selett(id,op,v){ return '<select class="txt" id="'+id+'">'+op.map(function(o){o=Array.isArray(o)?o:[o,o];return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(v)?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>'; }
-function virg(n){ return n==null?'':String(n).replace('.',','); }
-function numIt(s){ s=String(s).trim(); if(s.indexOf(',')>-1) s=s.replace(/\./g,'').replace(',','.'); return s===''?'':isNaN(Number(s))?'x':Number(s); }
 
 /* ---------- conti fatti sul telefono ---------- */
 function pienoR(){ // quello che serve in più di una schermata
@@ -1191,23 +1240,6 @@ function vOrdiniR(el){
       (x.neg?'<p>Il magazzino è sotto zero: contalo prima di riordinare.</p>':'')+(x.pers.length?'<details class="tab"><summary>'+plur(x.pers.length,'personalizzato','personalizzati')+'</summary>'+x.pers.map(function(y){return kv(esc('«'+y.p+'»'+(y.t?' · '+y.t:'')+(y.q>1?' · '+y.q+' pezzi':'')),esc(y.s));}).join('')+'</details>':'')); }).join('')+'</div>';
   bindChips('ro',function(v){S.ro=v;});
 }
-function fattoRich(r){ if(S.area==='resp') fattoR(r); else { chiudi(); toast(r.messaggio); caricaRichieste(); } }
-function apriRichiesta(r,nome){
-  if(r){
-    scheda(testaS(r.qta+'× '+r.cosa+(r.taglia?' '+r.taglia:''),esc(r.da+(r.data?' · '+r.data:'')))+'<div class="lbl">A che punto è</div>'+selett('qs',['Da fare','Ordinata','Consegnata','Annullata'],r.stato)+'<div class="lbl">Chi la segue</div>'+selett('qp',[['','Nessuno']].concat(S.venditori).concat(r.presa&&S.venditori.indexOf(r.presa)<0?[r.presa]:[]),r.presa)+campo('Note','qn',r.note)+
-      '<p class="hint">Cambiare lo stato non muove magazzino e cassa: se l\'articolo c\'è e si paga, trasformala in ordine.</p><div style="height:10px"></div><button class="go" id="reg">Salva nel Gestionale</button>'+(r.stato==='Da fare'&&trovaSocio(r.da)?'<div class="bts"><button class="bt" id="qo">Trasforma in ordine</button></div>':''));
-    if($('qo')) $('qo').onclick=function(){apriNuovoOrdine(r);};
-    $('reg').onclick=function(){salvaR(this,'salvaRichiesta',{riga:r.riga,da:r.da,cosa:r.cosa,prima:{stato:r.stato,presa:r.presa,note:r.note},nuovi:{stato:$('qs').value,presa:$('qp').value,note:$('qn').value}},fattoRich);}; return;
-  }
-  var N={c:'',t:'',da:nome||'',ref:nRef()}, dati=function(){N.da=$('qa').value;N.cosa=$('qc')?$('qc').value:'';N.q=$('qq').value;N.n=$('qn').value;};
-  (function dis(){
-    var p=trova(N.c);
-    scheda(testaS('Nuova richiesta','Una taglia che manca, un articolo nuovo, qualsiasi cosa')+'<div class="lbl">Chi la chiede</div><input class="txt" id="qa" list="dlsoci" autocomplete="off" placeholder="Socio" value="'+esc(N.da||'')+'">'+dlSoci()+'<div class="lbl">Articolo</div>'+selett('qx',[['','Altro: lo scrivo io']].concat(S.prodotti.slice().sort(function(a,b){return a.nome.localeCompare(b.nome);}).map(function(x){return [x.codice,x.nome];})),N.c)+
-      (N.c?'':campo('Che cosa serve','qc',N.cosa))+(p&&p.gt?tgBox(p,N.t,'qt'):'')+campo('Quantità','qq',N.q||1,1)+campo('Note, o nome da personalizzare','qn',N.n)+'<div style="height:14px"></div><button class="go" id="reg">Aggiungi al Gestionale</button>');
-    $('qx').onchange=function(){dati();N.c=this.value;N.t='';dis();}; bindTg('qt',function(t){dati();N.t=t;dis();});
-    $('reg').onclick=function(){dati();salvaR(this,'salvaRichiesta',{da:N.da,codice:N.c,cosa:N.cosa,taglia:N.t,qta:N.q,note:N.n,ref:N.ref},fattoRich);};
-  })();
-}
 
 /* ---------- STATISTICHE ----------
    Utile = ricavi meno costo dei pezzi usciti. Un articolo senza costo resta nelle vendite ma non ha utile: mai zero, mai pieno.
@@ -1270,10 +1302,11 @@ function vAltro(el){
   if(io) g.accessi.forEach(function(a,i){var s=$('ru'+i);if(s){s.className='txt ru';s.setAttribute('aria-label','Accesso di '+a.nome);s.onchange=function(){s.disabled=true;s.blur();srv('cambiaRuolo',[S.pin,{nome:a.nome,ruolo:s.value}],fattoR,function(){s.disabled=false;s.value=a.ruolo;});};}});
 }
 
+/*</RESP>*/
 /* ---------- avvio: sempre la pagina pubblica, tranne da un QR o da un link con il PIN ---------- */
 if(INIT.prodotto&&!(S.pin&&S.chi)) vaiLogin();
 else if(S.pin&&S.chi&&(INIT.prodotto||INIT.pin)) carica();
-else { mostraVetrina(); spingi(); }
+else { mostraVetrina(INIT.vetrina); INIT.vetrina=null; spingi(); }
 </script>
 </body>
 </html>

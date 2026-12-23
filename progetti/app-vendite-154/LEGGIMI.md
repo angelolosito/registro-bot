@@ -1,6 +1,6 @@
 # App vendite 154 — codice
 
-- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione 20, 23/12/2026: **online** dalle 22:20 (versione Google 22). La 19 (versione Google 21) si recupera dalla storia di questo file o da Gestisci deployment.
+- `codice-completo.gs`: il codice da incollare nel progetto Apps Script "App vendite 154" (un solo file). Versione **21**, 23/12/2026: pronta e provata, **non ancora online**: attende l'ok del proprietario. Online c'è la 20 (dalle 22:20, versione Google 22), che si recupera dalla storia di questo file o da Gestisci deployment.
 - `sorgenti/`: i pezzi da cui si genera. `src/server.gs` (funzioni del server), `src/app.html` (l'app), `src/qr.html` (pagina QR e widget), `foto/foto.json` (3 foto incorporate di riserva), `npm/qr.min.js` (libreria QR). Per rigenerare: `cd sorgenti && python3 build.py` crea "App vendite 154.gs".
 - Pubblicazione di una versione nuova (se chiede permessi in più l'ordine conta): prima confronta il codice online con quello del repository; incolla `codice-completo.gs`, salva; esegui `prova` e autorizza; esegui `attivaVelocita`; solo dopo Esegui il deployment > Gestisci deployment > matita > Nuova versione > Esegui il deployment. Il link /exec non cambia.
 - Link dell'app: https://script.google.com/macros/s/AKfycbyEx8Igys5oEjbTbmYQ2rpE2nOsAeANZjGXLSiUhI-ajq567S-AHi_hSwUcE_vy8Yu1/exec
@@ -48,7 +48,7 @@
 - **Carico** per più taglie insieme, **ordine** con più articoli e un solo versamento.
 - **Ultime**: le registrazioni fatte insieme sono raggruppate; si annullano tutte o una voce sola (note `#app-…/1`, `/2`…).
 - Server: `registraTutto` (tutto o niente, sotto lucchetto) e `aggiorna` (rilettura leggera). Le funzioni vecchie restano per i telefoni non ancora aggiornati e per il widget.
-- Prove in `prove/` con dati inventati: `node test.js` (server) e `node schermate.js` (schermate, serve Playwright).
+- Prove in `prove/` con dati inventati: `node test.js` (server), `node schermate.js` (schermate, serve Playwright) e `node pochi-dati.js` (che cosa si scarica e che cosa resta sul telefono).
 
 ## Novità della versione 15
 - **Ordini**: elenco da ritirare e da saldare, nuovo ordine con acconto, incasso e consegna in un solo gesto, correzioni con motivo.
@@ -56,3 +56,22 @@
 - **Correzioni**: motivo sempre obbligatorio e riga nel foglio Registro modifiche. Il venditore corregge solo le proprie voci entro 24 ore; i mesi chiusi non si toccano.
 - **Copia mensile** del Gestionale in Drive il primo del mese (si attiva con `attivaVelocita`).
 - Provata con dati inventati: 65 prove sul server e percorso completo delle schermate, tutte superate. Da provare dal vivo: PDF, copia in Drive, invio dal telefono.
+
+## Pochi dati (dalla v21)
+
+L'app si usa dove la rete è debole: ogni modifica deve restare leggera.
+
+- Il link apre un guscio di 5 KB. Il codice resta sul telefono e si riscarica solo quando cambia (`pezzi154_`, `avvio`). `?completa=1` dà la pagina intera.
+- Le foto si scaricano una volta: `vetrina` e `dati` mandano solo un'impronta `h`, l'app chiede a `immagini` quelle che non ha.
+- Il codice tra `/*<RESP>*/` e `/*</RESP>*/` in `app.html` arriva solo a chi entra in Responsabile (`codiceResp`). Una funzione usata anche in Vendite va tenuta fuori da lì.
+- `cruscotto` risponde "uguale" se nel Gestionale non è cambiato niente.
+
+KB scaricati, compressi, misurati sul server vero di Google il 23/12/2026 (i file di Google stesso, circa 107 KB, restano nel browser):
+
+| | v18 | v19 | v20 | v21 |
+|---|---|---|---|---|
+| Prima apertura | 215 (stima) | 231 (stima) | 233 | 219 |
+| Riapertura | 215 (stima) | 231 (stima) | 233 | 6 |
+| Ingresso in Responsabile | non c'era | 213 (stima) | 213 | 52 la prima volta, poi 14 |
+| Statistiche | non c'erano | non c'erano | 0 | 0 |
+| Aggiornamento senza novità | non c'era | 10 (stima) | 10 | 0,1 |
