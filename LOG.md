@@ -489,3 +489,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: `progetti/app-vendite-154/` (codice completo, sorgenti, prove, LEGGIMI). Gestionale non toccato.
 - Stato: da continuare
 - Note: non ancora online, serve l'ok del proprietario per pubblicare. 144 prove sul server e due percorsi completi delle schermate superati con dati inventati; schermate controllate anche su una copia locale del Gestionale, con totali uguali a Riepilogo. Ruolo nuovo "Solo vendite" per togliere la sezione a una persona. Nessun permesso Google in più.
+
+### 2026-12-23 21:50 | claude | App v19 pubblicata
+- Fatto: pubblicata la versione 19 sullo stesso link, con l'ok del proprietario. Prima della sostituzione il codice online era identico alla v18 del repository.
+- Dove: progetto Apps Script "App vendite 154", versione Google 21.
+- Stato: completato
+- Note: controllati dal vivo pagina pubblica, ingresso Admin e, in sola lettura, le schede Oggi, Magazzino e Ordini di Responsabile: numeri uguali al Gestionale. Le scritture sono provate solo con dati inventati: da guardare la prima modifica vera.
