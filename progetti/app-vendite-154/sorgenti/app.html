@@ -188,7 +188,7 @@ function spingi(){
   google.script.run.withSuccessHandler(function(r){
     var mia=inviando===giro; if(mia){ clearTimeout(scad); inviando=null; }
     if(r&&(r.errore==='PIN'||r.errore==='NOPIN'||r.errore==='BLOCCATO')){ if(mia){ lsSet('pin',''); S.pin=''; mostraLogin('Rimetti il PIN per finire di salvare.'); } return; }
-    if(r&&r.errore){ if(mia){ o.errore=r.errore; salvaCoda(); toast('Non salvata: '+r.errore,true,'Vedi',apriCoda); fresco(500); spingi(); } return; }
+    if(r&&r.errore){ if(mia){ o.errore=r.errore; salvaCoda(); if(/rdin/.test(o.fn)) S.ordVecchi=true; if(S.R) S.R.h=''; toast('Non salvata: '+r.errore,true,'Vedi',apriCoda); fresco(500); spingi(); } return; }
     if(via()) esitoCoda(o,r||{});
     if(mia) spingi();
   }).withFailureHandler(riprova)[o.fn](o.chi+'|'+S.pin,o.arg);
@@ -824,8 +824,8 @@ function apriOrdini(k,tieni){
     var ss=scelti(), dare=0; ss.forEach(function(o){if(o.dare>0)dare+=o.dare;}); lsSet('pagq',D.pag);
     var oggi=new Date(), gg=('0'+oggi.getDate()).slice(-2)+'/'+('0'+(oggi.getMonth()+1)).slice(-2)+'/'+oggi.getFullYear();
     ss.forEach(function(o){ if(paga&&o.dare>0){o.dare=0;o.pagato=gg;o.metodo=D.pag;} if(ritira){o.ritiro=gg;togli(o.codice,o.taglia,o.qta);} o.stato=o.ritiro?(o.dare>0?'Ritirato, da saldare':'Ritirato'):'Pagato'; });
-    chiudi(); disegnaOrdini();
-    metti('consegnaOrdini',{ids:ss.map(function(o){return o.id;}),paga:paga,ritira:ritira,pagamento:D.pag,credito:true,veloce:true},g.socio+(paga&&dare?' · incasso '+eur(dare):'')+(ritira?' · ritirato':''));
+    if(S.R) S.R.h=''; chiudi(); disegnaOrdini();
+    metti('consegnaOrdini',{ids:ss.map(function(o){return o.id;}),paga:paga,ritira:ritira,pagamento:D.pag,credito:true,veloce:true,conf:true},g.socio+(paga&&dare?' · incasso '+eur(dare):'')+(ritira?' · ritirato':''));
   }
   dis(); $('sheet').className='on';
 }
