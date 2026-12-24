@@ -555,3 +555,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetti/app-vendite-154 (GUSCIO_154 in server.gs; prove in prove/pochi-dati.js).
 - Stato: da continuare
 - Note: v24 non online, serve l'ok. Con la v22 e la v23 il tocco apre solo la conferma, ma può proporre "ha pagato e ritirato" al posto di "solo ritiro": rileggere prima di dire Sì. La voce delle 09:58 è imprecisa: con "No" la finestra di conferma si riapriva. Nessun altro ordine risulta ritirato o pagato il 24/12. Le prove delle schermate aprivano la pagina intera e non il guscio, per questo non l'avevano visto: ora una prova passa dal guscio.
+
+### 2026-12-24 10:04 | claude | App v24 pubblicata
+- Fatto: pubblicata la v24 sullo stesso link, con l'ok del proprietario.
+- Dove: Apps Script "App vendite 154", versione Google 26.
+- Stato: completato
+- Note: controllato dal vivo in Ordini: il nome apre la scheda, "No" torna alla scheda, dopo la chiusura gli altri tocchi non fanno comparire nulla. O-0045 e O-0046 ancora da ritirare. Chi ha l'app aperta deve riaprirla. L'ora 10:15 della voce precedente è sbagliata: erano circa le 10:00.
