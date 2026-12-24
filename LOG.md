@@ -573,3 +573,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Prima nota riga 8, categoria "Altra entrata", PayPal).
 - Stato: completato
 - Note: metodo non indicato, quindi PayPal per regola generale. PayPal calcolato da 2.609,20 a 2.619,20 €. In Riepilogo la differenza è -50 € perché il saldo reale è quello letto il 23/12: 40 € di quote e questi 10 € sono del 24/12. Colletta non riletta. Risultato dell'anno da 867 a 877 €, sempre parziale.
+
+### 2026-12-24 20:47 | claude | Spesa per un telegramma
+- Fatto: su indicazione del proprietario registrata una spesa di 10 € per un telegramma, prelevata dalla colletta PayPal.
+- Dove: Gestionale (Prima nota riga 9, categoria "Fiori / telegrammi", PayPal).
+- Stato: completato
+- Note: PayPal calcolato da 2.619,20 a 2.609,20 €. Differenza in Riepilogo -40 € finché non si rilegge la colletta. Risultato dell'anno da 877 a 867 €, sempre parziale.
