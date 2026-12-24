@@ -29,8 +29,8 @@ Ultimo aggiornamento: 2026-12-22
 - Quote: se il metodo di pagamento non è indicato, è PayPal (regola del proprietario, 22/12/2026).
 - Prezzi in standby (decisione proprietario 21/12): zaino, borraccia, borsone.
 - Patch Red Air (15/15 €) e Patch 5000 ore (8/10 €): mancano le foto (le manda il proprietario). Lupetto vecchio modello (LUPETTO-OLD): 18/25 € come il Lupetto (confermato), manca la foto. Sticker 154 (STICKER-154, nuovo dal 23/12): 2 € interni ed esterni, foto da ricevere.
-- App v23 pronta nel repository, NON ancora online (attende l'ok del proprietario): il server rifiuta ritiri e incassi di ordini senza conferma e gli invii più vecchi di una correzione.
-- App v22 **online** dal 24/12/2026 09:41 (versione Google 24, stesso link): ritiro e incasso di un ordine chiedono conferma.
+- App v23 **online** dal 24/12/2026 09:55 (versione Google 25, stesso link): il server rifiuta ritiri e incassi di ordini senza conferma e gli invii più vecchi di una correzione.
+- App v22 (24/12/2026 09:41, versione Google 24): ritiro e incasso di un ordine chiedono conferma.
 - Dalla v21: riapertura da 233 a 6 KB, foto e codice restano sul telefono. Per il proprietario fluidità e pochi dati vengono prima di tutto.
 - Dalla v20: scheda Statistiche con prodotti più venduti, utile e margine per pezzo.
 - Dalla v19: pagina pubblica con pulsante Admin, sezioni Vendite e Responsabile, richieste dirette da Ordini. Dettagli in `progetti/app-vendite-154/LEGGIMI.md`.
