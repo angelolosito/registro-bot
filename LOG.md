@@ -525,3 +525,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: progetto Apps Script "App vendite 154", versione Google 23.
 - Stato: completato
 - Note: controllata dal vivo, riapertura 6 KB. Nel primo minuto dopo la pubblicazione Google può ancora rispondere con la versione vecchia e le foto mancano: si sistema riaprendo. Da valutare: la prima lettura di Responsabile dura circa 12 secondi. Gestionale non toccato.
+
+### 2026-12-24 09:35 | claude | Ritiro tolto e conferma nell'app (v22)
+- Fatto: tolto dal Gestionale il ritiro di un ordine segnato per errore (O-0045 e O-0046, tornati "Pagato"). Preparata la v22: ritiro e incasso di un ordine chiedono conferma.
+- Dove: Gestionale (Ordini, Registro modifiche); progetti/app-vendite-154.
+- Stato: da continuare
+- Note: pagamenti e saldi invariati. App v22 non ancora online, serve l'ok del proprietario. 145 prove sul server e schermate superate.
