@@ -813,10 +813,10 @@ function apriOrdini(k,tieni){
   function conferma(paga,ritira){
     var ss=scelti(), dare=0; ss.forEach(function(o){if(o.dare>0)dare+=o.dare;});
     if(ss.some(function(o){return o.prezzo==null;})){toast('Manca il prezzo di un articolo',true);return;}
-    var inc=paga&&dare>0?eur(dare)+' '+(D.pag==='PayPal'?'su PayPal':'in contanti'):'';
+    var inc=paga&&dare>0?(D.pag==='PayPal'?'su PayPal':'in contanti'):'';
     $('sbox').innerHTML='<div class="hd"><div class="ph emo" style="font-size:30px">🛍</div><div><h2>'+esc(g.socio)+'</h2><small>Controlla prima di salvare</small></div><button class="x" id="chiudi">✕</button></div>'+
      '<div class="lbl">'+(ritira?'Ha ritirato':'Ha pagato')+'</div>'+ss.map(function(o){return '<div class="row"><div><b>'+esc(o.qta+'× '+o.nome+(o.taglia?' '+o.taglia:''))+'</b>'+(o.pers?'<small>«'+esc(o.pers)+'»</small>':'')+'</div></div>';}).join('')+
-     '<div class="tot"><span>Pagamento</span><b>'+(inc?'Incassi '+inc:dare>0?'Restano da pagare '+eur(dare):'Già pagato')+'</b></div>'+
+     '<div class="tot"><span>'+(inc?'Incassi '+inc:dare>0?'Restano da pagare':'Pagamento')+'</span><b>'+(dare>0?eur(dare):'Già pagato')+'</b></div>'+
      '<button class="go" id="si" disabled>'+(!ritira?'Sì, ha pagato':inc?'Sì, ha pagato e ritirato':dare>0?'Sì, ritira senza pagare':'Sì, ha ritirato')+'</button><div class="bts"><button class="bt" id="no">No, torna indietro</button></div>';
     $('sbox').scrollTop=0; $('chiudi').onclick=chiudi; $('no').onclick=dis; var b=$('si'); b.onclick=function(){manda(paga,ritira);}; setTimeout(function(){b.disabled=false;},500); /* un doppio tocco non conferma da solo */
   }
