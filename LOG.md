@@ -537,3 +537,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Apps Script "App vendite 154", versione Google 24; Gestionale (Ordini, Registro modifiche).
 - Stato: da continuare
 - Note: v23 non online, serve l'ok. 147 prove sul server e schermate superate. Nell'editor è già salvato il codice v23, il link pubblico usa la v22.
+
+### 2026-12-24 09:58 | claude | App v23 pubblicata
+- Fatto: pubblicata la v23 sullo stesso link, con l'ok del proprietario. Il server rifiuta ritiri e incassi di ordini senza conferma.
+- Dove: Apps Script "App vendite 154", versione Google 25.
+- Stato: completato
+- Note: dal vivo controllati pagina pubblica, Ordini e finestra di conferma (chiusa con "No"). Il rifiuto del server è provato solo con dati inventati. O-0045 e O-0046 risultano ancora da ritirare. Gestionale non toccato.
