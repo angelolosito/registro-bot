@@ -585,3 +585,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Soci riga 27, colonne M e O).
 - Stato: completato
 - Note: nessun incasso registrato, saldo PayPal invariato (2.609,20 €). Quote da incassare da 2.795 a 2.735 €, soci non in regola da 27 a 26. Il socio resta nell'elenco come attivo.
+
+### 2026-12-24 20:50 | claude | Tolto un socio doppio
+- Fatto: su richiesta esplicita del proprietario tolta dai Soci la riga S023, doppione di S027. In Nomi soci il vecchio nome ora porta a S027, con una nota.
+- Dove: Gestionale (Soci, riga 27 eliminata; Nomi soci riga 27).
+- Stato: completato
+- Note: eccezione documentata alla regola "non cancellare righe". Su S023 non c'erano pagamenti, vendite o ordini. Soci attivi da 119 a 118. Quote da incassare 2.735 € e PayPal 2.609,20 € invariati. Controlli sui soci tutti OK. Da qui in poi ID e numero di riga non coincidono più.
