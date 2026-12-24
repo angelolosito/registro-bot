@@ -543,3 +543,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Apps Script "App vendite 154", versione Google 25.
 - Stato: completato
 - Note: dal vivo controllati pagina pubblica, Ordini e finestra di conferma (chiusa con "No"). Il rifiuto del server è provato solo con dati inventati. O-0045 e O-0046 risultano ancora da ritirare. Gestionale non toccato.
+
+### 2026-12-24 10:15 | claude | Trovata la causa dei ritiri sbagliati, App v24 pronta
+- Fatto: corretto un difetto nato con la v21. Il contenitore della pagina aveva lo stesso nome (`tutto`) del pulsante "Incassa e consegna": aperta la scheda ordini di un socio, ogni tocco nell'app valeva come quel pulsante. Così O-0045 e O-0046 si segnavano ritirati da soli.
+- Dove: progetti/app-vendite-154 (GUSCIO_154 in server.gs; prove in prove/pochi-dati.js).
+- Stato: da continuare
+- Note: v24 non online, serve l'ok. Con la v22 e la v23 il tocco apre solo la conferma, ma può proporre "ha pagato e ritirato" al posto di "solo ritiro": rileggere prima di dire Sì. La voce delle 09:58 è imprecisa: con "No" la finestra di conferma si riapriva. Nessun altro ordine risulta ritirato o pagato il 24/12. Le prove delle schermate aprivano la pagina intera e non il guscio, per questo non l'avevano visto: ora una prova passa dal guscio.
