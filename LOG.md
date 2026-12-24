@@ -561,3 +561,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Apps Script "App vendite 154", versione Google 26.
 - Stato: completato
 - Note: controllato dal vivo in Ordini: il nome apre la scheda, "No" torna alla scheda, dopo la chiusura gli altri tocchi non fanno comparire nulla. O-0045 e O-0046 ancora da ritirare. Chi ha l'app aperta deve riaprirla. L'ora 10:15 della voce precedente è sbagliata: erano circa le 10:00.
+
+### 2026-12-24 10:55 | muse | Check lavoro Claude 23-24/12
+- Fatto: su richiesta proprietario verificati LOG e Riepilogo Gestionale. PayPal calcolato=reale 2.569,20, differenza 0; risultato anno parziale 830,50; app v20 statistiche, v21 leggera, v22-v24 conferma ritiri/incassi e correzione difetto guscio v21 che segnava ritiri da solo
+- Dove: registro-bot LOG, Gestionale Riepilogo
+- Stato: completato
+- Note: restano costi mancanti 21 articoli su 39, margine sottostimato; ordini O-0045/O-0046 da ritirare. Solo aggregati
