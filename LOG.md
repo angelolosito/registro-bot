@@ -567,3 +567,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: registro-bot LOG, Gestionale Riepilogo
 - Stato: completato
 - Note: restano costi mancanti 21 articoli su 39, margine sottostimato; ordini O-0045/O-0046 da ritirare. Solo aggregati
+
+### 2026-12-24 20:46 | claude | Incasso di una maglietta senza scarico
+- Fatto: su indicazione del proprietario registrati 10 € per una maglietta uscita prima dell'inventario. Solo l'incasso: nessun pezzo scalato dal magazzino.
+- Dove: Gestionale (Prima nota riga 8, categoria "Altra entrata", PayPal).
+- Stato: completato
+- Note: metodo non indicato, quindi PayPal per regola generale. PayPal calcolato da 2.609,20 a 2.619,20 €. In Riepilogo la differenza è -50 € perché il saldo reale è quello letto il 23/12: 40 € di quote e questi 10 € sono del 24/12. Colletta non riletta. Risultato dell'anno da 867 a 877 €, sempre parziale.
