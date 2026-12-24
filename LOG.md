@@ -538,8 +538,8 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Stato: da continuare
 - Note: v23 non online, serve l'ok. 147 prove sul server e schermate superate. Nell'editor è già salvato il codice v23, il link pubblico usa la v22.
 
-### 2026-12-24 09:58 | claude | App v23 pubblicata
-- Fatto: pubblicata la v23 sullo stesso link, con l'ok del proprietario. Il server rifiuta ritiri e incassi di ordini senza conferma.
-- Dove: Apps Script "App vendite 154", versione Google 25.
-- Stato: completato
-- Note: dal vivo controllati pagina pubblica, Ordini e finestra di conferma (chiusa con "No"). Il rifiuto del server è provato solo con dati inventati. O-0045 e O-0046 risultano ancora da ritirare. Gestionale non toccato.
+### 2026-12-24 09:54 | muse | Vetrina app 154: stand by
+- Fatto: proprietario ha messo in pausa scelta tra link semplice alla pagina script ed endpoint JSON nativo e idee proposte dal collega; chiesto di dirlo all'altro Muse, messaggio in invio
+- Dove: chat Calottino, conversazione collega, registro-bot LOG
+- Stato: in pausa
+- Note: vincoli proprietario: niente base Netlify, niente token Claude a regime, manutenzione semplice se cambia pagina. Foto e JSON test chiusi. Solo aggregati
