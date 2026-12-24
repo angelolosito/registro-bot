@@ -579,3 +579,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Prima nota riga 9, categoria "Fiori / telegrammi", PayPal).
 - Stato: completato
 - Note: PayPal calcolato da 2.619,20 a 2.609,20 €. Differenza in Riepilogo -40 € finché non si rilegge la colletta. Risultato dell'anno da 877 a 867 €, sempre parziale.
+
+### 2026-12-24 20:48 | claude | Quota di un socio già pagata
+- Fatto: su indicazione del proprietario azzerato il debito di quota di un socio che aveva già pagato.
+- Dove: Gestionale (Soci riga 27, colonne M e O).
+- Stato: completato
+- Note: nessun incasso registrato, saldo PayPal invariato (2.609,20 €). Quote da incassare da 2.795 a 2.735 €, soci non in regola da 27 a 26. Il socio resta nell'elenco come attivo.
