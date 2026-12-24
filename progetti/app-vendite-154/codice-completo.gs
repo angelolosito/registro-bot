@@ -154,18 +154,18 @@ function codiceResp() { const p = pezzi154_(); return { v: p.vr, js: p.resp }; }
 const GUSCIO_154 = `<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><base target="_top">
 <style>html,body{margin:0;background:#0e0e10;color:#f4f4f5;font:16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}#gu{text-align:center;padding:80px 20px;color:#9a9aa3}#gu button{margin-top:16px;padding:12px 22px;border:0;border-radius:12px;background:#d71920;color:#fff;font:inherit;font-weight:700}</style></head>
-<body><div id="gu">Carico il magazzino…</div><div id="tutto"></div>
+<body><div id="gu">Carico il magazzino…</div><div id="app154"></div>
 <script>
 var INIT = __INIT__;
 (function(){
   var V='__VER__', K='c154_codice', gu=document.getElementById('gu');
   function via(c){
     var s=document.createElement('style'); s.textContent=c.css; document.head.appendChild(s);
-    document.getElementById('tutto').innerHTML=c.corpo; gu.style.display='none';
+    document.getElementById('app154').innerHTML=c.corpo; gu.style.display='none';
     var j=document.createElement('script'); j.text=c.js+'\\n;window.PARTITA=1;'; document.body.appendChild(j);
     return !!window.PARTITA;
   }
-  function male(){ try{localStorage.removeItem(K);}catch(e){} document.getElementById('tutto').innerHTML=''; gu.style.display=''; gu.innerHTML='Non riesco a caricare: la rete è debole.<br><button>Riprova</button>'; gu.lastChild.onclick=chiedi; }
+  function male(){ try{localStorage.removeItem(K);}catch(e){} document.getElementById('app154').innerHTML=''; gu.style.display=''; gu.innerHTML='Non riesco a caricare: la rete è debole.<br><button>Riprova</button>'; gu.lastChild.onclick=chiedi; }
   function chiedi(){
     gu.textContent='Carico il magazzino…';
     google.script.run.withSuccessHandler(function(c){ INIT.vetrina=c.vetrina; delete c.vetrina; if(via(c)){ try{localStorage.setItem(K,JSON.stringify(c));}catch(e){} } else male(); })
