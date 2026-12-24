@@ -531,3 +531,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Ordini, Registro modifiche); progetti/app-vendite-154.
 - Stato: da continuare
 - Note: pagamenti e saldi invariati. App v22 non ancora online, serve l'ok del proprietario. 145 prove sul server e schermate superate.
+
+### 2026-12-24 09:47 | claude | App v22 pubblicata, v23 pronta
+- Fatto: pubblicata la v22 con l'ok del proprietario. Lo stesso ritiro (O-0045 e O-0046) era stato segnato di nuovo due volte: tolto. Preparata la v23.
+- Dove: Apps Script "App vendite 154", versione Google 24; Gestionale (Ordini, Registro modifiche).
+- Stato: da continuare
+- Note: v23 non online, serve l'ok. 147 prove sul server e schermate superate. Nell'editor è già salvato il codice v23, il link pubblico usa la v22.
