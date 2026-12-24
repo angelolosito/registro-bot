@@ -1102,11 +1102,19 @@ function nuovoOrdine(pin, o) {
   return m;
 }
 // Il punto unico della consegna: incassa e/o segna il ritiro di uno o più articoli insieme
+// un ritiro tolto a mano non deve tornare perché il telefono rimanda un invio più vecchio della correzione
+function toltoDopo154_(ids, ts) {
+  const t = Number(ts); if (!t) return false;
+  return righe154_('Registro modifiche', 6).some(function (r) { return r[0] instanceof Date && r[3] === 'Tolto ritiro' && ids.indexOf(String(r[5])) > -1 && r[0].getTime() > t; });
+}
 function consegnaOrdini(pin, c) {
   if (!pinOk154_(pin)) return { errore: 'PIN' };
   const ref = refOk154_(c.ref); let fatto = giaFatto154_(ref); if (fatto) return fatto;
   const giorno = giornoInvio154_(c.ts);
   const ids = (c.ids || []).map(String); if (!ids.length) return { errore: 'Scegli almeno un articolo' };
+  // si scrive solo ciò che è stato confermato: gli invii delle app aperte da prima della v23 si fermano qui
+  if (!c.conf) return { errore: 'ritiro o incasso senza conferma. Eliminalo da qui, chiudi l\'app, riaprila e, se serve, rifallo.' };
+  if (c.ritira && toltoDopo154_(ids, c.ts)) return { errore: 'questo ritiro è già stato corretto: non risulta ritirato. Eliminalo da qui.' };
   const met = ['Contanti', 'PayPal'].indexOf(c.pagamento) > -1 ? c.pagamento : '';
   if (c.paga && !met) return { errore: 'Scegli contanti o PayPal' };
   const chiuso = meseChiuso154_(giorno); if (chiuso) return { errore: chiuso };

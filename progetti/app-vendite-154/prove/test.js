@@ -39,10 +39,10 @@ t('nome vecchio non riusabile',/esiste già/.test(go('aggiungiSocio',V,{nome:'al
 r=go('registraQuota',V,{socio:'BETTA',tipo:'iscrizione',pagamento:'Contanti'});t('iscrizione',r.residuo===0,r);t('iscrizione doppia',/già pagato/.test(go('registraQuota',V,{socio:'BETTA',tipo:'iscrizione'}).errore));
 // ordini
 let s0=saldi();r=go('ordini',V);t('ordini',r.length===3&&r[0].socio==='ALFANO',r);
-r=go('consegnaOrdini',V,{ids:['O-0001'],ritira:true});t('ritiro senza pagare chiede conferma',r.conferma&&r.dare===30&&riga('Ordini',5)[18]==='',r);
-r=go('consegnaOrdini',V,{ids:['O-0001','O-0002'],paga:true,ritira:true,pagamento:'Contanti'});t('incassa e consegna',saldi()==='[190,510]'&&r.ordini[0].stato==='Ritirato',[s0,saldi(),r]);
+r=go('consegnaOrdini',V,{conf:true,ids:['O-0001'],ritira:true});t('ritiro senza pagare chiede conferma',r.conferma&&r.dare===30&&riga('Ordini',5)[18]==='',r);
+r=go('consegnaOrdini',V,{conf:true,ids:['O-0001','O-0002'],paga:true,ritira:true,pagamento:'Contanti'});t('incassa e consegna',saldi()==='[190,510]'&&r.ordini[0].stato==='Ritirato',[s0,saldi(),r]);
 t('giacenza taglia scesa',riga('Taglie',5)[10]===0&&riga('Taglie',6)[11]===3);
-t('doppio incasso no',/già ritirato/.test(go('consegnaOrdini',V,{ids:['O-0001'],paga:true,ritira:true,pagamento:'Contanti'}).errore));
+t('doppio incasso no',/già ritirato/.test(go('consegnaOrdini',V,{conf:true,ids:['O-0001'],paga:true,ritira:true,pagamento:'Contanti'}).errore));
 t('venditore non toglie ritiro',/tesoriere/.test(go('correggiOrdine',V,{id:'O-0001',cosa:'ritiro',motivo:'errore'}).errore));
 go('correggiOrdine',B,{id:'O-0001',cosa:'ritiro',motivo:'errore'});t('ritiro tolto',riga('Taglie',5)[10]===3);
 t('annulla serve metodo',/restituisci/.test(go('correggiOrdine',B,{id:'O-0001',cosa:'ordine',motivo:'non lo vuole'}).errore));
@@ -50,8 +50,10 @@ r=go('correggiOrdine',B,{id:'O-0001',cosa:'ordine',metodo:'PayPal',motivo:'non l
 r=go('nuovoOrdine',V,{socio:'beta',codice:'LUPETTO',taglia:'M',qta:2,pers:'Bee',versa:10,pagamento:'PayPal',prezzo:1});t('nuovo ordine con acconto, prezzo di listino',r.id==='O-0004'&&r.ordini[3].totale===42&&r.ordini[3].dare===32&&r.ordini[3].stato==='Acconto'&&saldi()==='[190,490]',r);
 t('non socio',/elenco/.test(go('nuovoOrdine',V,{socio:'PIPPO',codice:'COIN',qta:1}).errore));
 r=go('nuovoOrdine',V,{socio:'BETA',codice:'NUOVA',qta:1});t('senza prezzo si ordina',r.ordini[4].stato==='Manca il prezzo',r);
-t('senza prezzo non si consegna',/manca il prezzo/.test(go('consegnaOrdini',V,{ids:['O-0005'],ritira:true}).errore));
-r=go('consegnaOrdini',V,{ids:['O-0004'],paga:true,pagamento:'Contanti'});t('saldo dopo acconto',r.ordini[3].stato==='Pagato'&&saldi()==='[222,490]',[r,saldi()]);
+t('senza prezzo non si consegna',/manca il prezzo/.test(go('consegnaOrdini',V,{conf:true,ids:['O-0005'],ritira:true}).errore));
+r=go('consegnaOrdini',V,{conf:true,ids:['O-0004'],paga:true,pagamento:'Contanti'});t('saldo dopo acconto',r.ordini[3].stato==='Pagato'&&saldi()==='[222,490]',[r,saldi()]);
+{const p=JSON.stringify(ctx.DB.Ordini);r=go('consegnaOrdini',V,{ids:['O-0004'],ritira:true,ts:T0});t('senza conferma non si scrive',/senza conferma/.test(r.errore)&&JSON.stringify(ctx.DB.Ordini)===p,r);
+const L=ctx.DB['Registro modifiche'],k=L.length;L.push([new FD(T0+60000),'x','','Tolto ritiro','Ordini','O-0004','','',0,'','','']);ctx.FO['Registro modifiche'].push(Array(12).fill(''));r=go('consegnaOrdini',V,{conf:true,ids:['O-0004'],ritira:true,ts:T0});t('invio più vecchio della correzione: fermo',/già stato corretto/.test(r.errore)&&JSON.stringify(ctx.DB.Ordini)===p,r);L.pop();ctx.FO['Registro modifiche'].pop();}
 // carico e approvazioni
 go('registraCarico',V,{codice:'COIN',qta:20,costo:4,pagato:'Contanti'});t('carico da firmare',riga('Carichi',5)[9]===''&&saldi()==='[142,490]');
 t('gestione aperta a tutti e cinque',go('gestione',V).accessi.length===4);
@@ -114,7 +116,7 @@ m=g('annulla',V,r.id,'prova');t('annulla carico',c2.piene('Carichi')===0,m);
 let s1=c2.saldi();r=g('nuovoOrdine',V,{ref:'444444444',socio:'BETA',articoli:[{codice:'LUPETTO',taglia:'M',qta:1,pers:'Bee'},{codice:'MAG-VERDE',taglia:'L',qta:2}],versa:30,pagamento:'PayPal',veloce:true});
 let oo=g('ordini',V).filter(o=>r.ids.indexOf(o.id)>-1);t('ordine multiplo',oo.length===2&&oo[0].dare===0&&oo[1].acconto===9&&oo[1].dare===11&&!r.ordini,[r,oo,s1,c2.saldi()]);
 delete c2.CACHE['ref_444444444'];g('nuovoOrdine',V,{ref:'444444444',socio:'BETA',articoli:[{codice:'COIN',qta:1}],veloce:true});t('ordine ripetuto',g('ordini',V).length===5);
-r=g('consegnaOrdini',V,{ref:'555555555',ids:oo.map(o=>o.id),paga:true,ritira:true,pagamento:'PayPal',veloce:true});r2=g('consegnaOrdini',V,{ref:'555555555',ids:oo.map(o=>o.id),paga:true,ritira:true,pagamento:'PayPal',veloce:true});t('consegna ripetuta',!r2.errore&&r2.messaggio===r.messaggio&&g('ordini',V).filter(o=>oo.some(x=>x.id===o.id)).every(o=>o.ritiro&&o.dare===0),r2);
+r=g('consegnaOrdini',V,{conf:true,ref:'555555555',ids:oo.map(o=>o.id),paga:true,ritira:true,pagamento:'PayPal',veloce:true});r2=g('consegnaOrdini',V,{conf:true,ref:'555555555',ids:oo.map(o=>o.id),paga:true,ritira:true,pagamento:'PayPal',veloce:true});t('consegna ripetuta',!r2.errore&&r2.messaggio===r.messaggio&&g('ordini',V).filter(o=>oo.some(x=>x.id===o.id)).every(o=>o.ritiro&&o.dare===0),r2);
 // invio rimasto in attesa da ieri
 r=g('registraTutto',V,{ts:T0-86400000,righe:[{codice:'COIN',qta:1}],pagamento:'PayPal'});const vv=c2.DB.Vendite.slice(4).find(x=>x[1]==='COIN');t('data dell\'invio',vv[0].getDate()===22,vv);
 // foglio pieno: aggiunge righe
