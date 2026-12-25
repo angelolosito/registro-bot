@@ -591,3 +591,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Gestionale (Soci, riga 27 eliminata; Nomi soci riga 27).
 - Stato: completato
 - Note: eccezione documentata alla regola "non cancellare righe". Su S023 non c'erano pagamenti, vendite o ordini. Soci attivi da 119 a 118. Quote da incassare 2.735 € e PayPal 2.609,20 € invariati. Controlli sui soci tutti OK. Da qui in poi ID e numero di riga non coincidono più.
+
+### 2026-12-25 23:10 | claude | Bar AVIO: app più veloce (versione 7)
+- Fatto: schermate istantanee (dati salvati sul telefono, aggiornati in sottofondo); caffè registrato al tocco con coda sul telefono e salvataggio nel Foglio in sottofondo; nuovi tentativi se manca la rete, anche dopo aver chiuso l'app; nessun doppione (codice per registrazione controllato dal server); avviso chiaro se il salvataggio non riesce. Pubblicata la versione 7, link invariato.
+- Dove: bar-avionici apps-script/Codice.gs e Index.html (commit a7f4770), deployment Apps Script, scheda progetti/bar-avionici.md
+- Stato: completato
+- Note: provato dal vivo sul profilo del proprietario (+1 caffè e annullato, Foglio invariato). Un altro thread (SMS a chi deve saldare) lavora su Codice.gs: fare git pull e confrontare con la versione online prima di pubblicare.
