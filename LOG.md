@@ -597,3 +597,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: bar-avionici apps-script/Codice.gs e Index.html (commit a7f4770), deployment Apps Script, scheda progetti/bar-avionici.md
 - Stato: completato
 - Note: provato dal vivo sul profilo del proprietario (+1 caffè e annullato, Foglio invariato). Un altro thread (SMS a chi deve saldare) lavora su Codice.gs: fare git pull e confrontare con la versione online prima di pubblicare.
+
+### 2026-12-25 23:20 | claude | Bar AVIO: SMS di fine mese a chi deve saldare
+- Fatto: su richiesta del proprietario preparato l'invio automatico di SMS dal suo telefono Android, solo a chi è in debito, con importo nel testo. Progetto Apps Script separato dall'app web, invii senza doppi, dati cifrati. Sostituisce la "fase 0" wa.me rimandata il 20/12
+- Dove: repo bar-avionici (`apps-script-sms/`, `docs/SMS.md`, `test/`), Foglio Bar Avionici (Persone J:K, schede SMS e SMS inviati), progetto Apps Script "Bar Avionici SMS"
+- Stato: in corso
+- Note: codice provato solo in simulazione. Mancano autorizzazione Google, app sul telefono, prova sul numero del proprietario e numeri dei colleghi. Invii automatici spenti fino ad allora. Numeri solo nel Foglio

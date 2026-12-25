@@ -33,6 +33,8 @@ App (`apps-script/`): `Codice.gs` espone login con PIN (hash SHA-256 con sale ne
 - Prima di modificare la logica dei PIN o dei saldi: controllare `stato_()`, `apiLogin()` e `apiRegistra()` in `Codice.gs`.
 
 ## Promemoria pagamenti (decisione 20/12/2026: fase 0 scelta, attuazione rimandata)
+**Aggiornamento 25/12/2026:** il proprietario ha scelto SMS automatici dal suo telefono Android, solo a chi deve saldare, con importo nel testo. Vedi README e `docs/SMS.md` della repo bar. Quanto segue resta come storico.
+
 Obiettivo: ricordare a chi è "Da saldare" o "Sospeso" di pagare entro il giorno `GIORNO_SALDO`, senza esporre i debiti ad altri. Il proprietario ha scelto la fase 0 ma ha rimandato l'attuazione ("per il momento lasciamo tutto così", 20/12/2026): si implementa solo su sua richiesta.
 
 - **Fase 0, nessuna approvazione esterna (consigliata ora):** in area responsabile, elenco debitori (già disponibile da `apiAdminDati`) con pulsante WhatsApp `wa.me` a testo precompilato e pulsante copia testo: invia Angelo a mano dal suo numero, un tap per persona. In più, email automatica solo ad Angelo il 1° e il 9 del mese con l'elenco debitori (MailApp; quota account consumer 100 destinatari/giorno, ampiamente sufficiente). Telefoni in una nuova colonna Persone J e consenso in colonna K: solo nel Foglio, mai in repo. `persone_()` legge A:I, quindi J:K non disturbano le formule.
