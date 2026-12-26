@@ -603,3 +603,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: repo bar-avionici (`apps-script-sms/`, `docs/SMS.md`, `test/`), Foglio Bar Avionici (Persone J:K, schede SMS e SMS inviati), progetto Apps Script "Bar Avionici SMS"
 - Stato: in corso
 - Note: codice provato solo in simulazione. Mancano autorizzazione Google, app sul telefono, prova sul numero del proprietario e numeri dei colleghi. Invii automatici spenti fino ad allora. Numeri solo nel Foglio
+
+### 2026-12-26 11:45 | claude | Bar AVIO: prova SMS riuscita
+- Fatto: script autorizzato e telefono collegato dal proprietario. Corretta la partenza della prova (numero e spunta ravvicinati arrivavano in un solo evento). SMS di prova inviato dal telefono alle 11:43
+- Dove: repo bar-avionici (`apps-script-sms/Sms.gs`, test, DIARIO), progetto Apps Script "Bar Avionici SMS"
+- Stato: in corso
+- Note: mancano i numeri in Persone J e l'accensione degli invii automatici, che spettano al proprietario
