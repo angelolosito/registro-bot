@@ -615,3 +615,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: Drive "Foto app (piccole)", Gestionale foglio Prodotti X40:X43 (tolta "Foto da ricevere" dalla nota W43)
 - Stato: fatto
 - Note: verificate nella pagina pubblica dell'app. Nessuna modifica allo script
+
+### 2026-12-26 13:07 | claude | Calottino 154: foto Patch Red Air sostituita
+- Fatto: messa la foto giusta della Patch Red Air (quella precedente era sbagliata), 200×200, 8,5 KB
+- Dove: Drive "Foto app (piccole)", Gestionale foglio Prodotti X40
+- Stato: fatto
+- Note: collegamento riletto nel foglio; non ancora rivista nella pagina dell'app (browser non raggiungibile). Nessuna modifica allo script
