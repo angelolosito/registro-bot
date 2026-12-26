@@ -609,3 +609,9 @@ Solo aggiunte in fondo. Formato e regole in `AGENTS.md`.
 - Dove: repo bar-avionici (`apps-script-sms/Sms.gs`, test, DIARIO), progetto Apps Script "Bar Avionici SMS"
 - Stato: in corso
 - Note: mancano i numeri in Persone J e l'accensione degli invii automatici, che spettano al proprietario
+
+### 2026-12-26 13:06 | claude | Calottino 154: ultime 4 foto prodotto
+- Fatto: inserite le foto di Patch Red Air, Patch 5000 ore, Lupetto vecchio modello e Sticker 154, ritagliate a 200×200 e alleggerite (4-9 KB)
+- Dove: Drive "Foto app (piccole)", Gestionale foglio Prodotti X40:X43 (tolta "Foto da ricevere" dalla nota W43)
+- Stato: fatto
+- Note: verificate nella pagina pubblica dell'app. Nessuna modifica allo script

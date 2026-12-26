@@ -28,7 +28,7 @@ Ultimo aggiornamento: 2026-12-22
 - Ordini pagati a novembre: segnati con metodo "Già nel saldo iniziale" e senza data, così la cassa non li conta due volte. Restano 535 € da incassare (23/12 sera). I portacasco chiesti e non ancora disponibili vanno in Richieste, non in Ordini.
 - Quote: se il metodo di pagamento non è indicato, è PayPal (regola del proprietario, 22/12/2026).
 - Prezzi in standby (decisione proprietario 21/12): zaino, borraccia, borsone.
-- Patch Red Air (15/15 €) e Patch 5000 ore (8/10 €): mancano le foto (le manda il proprietario). Lupetto vecchio modello (LUPETTO-OLD): 18/25 € come il Lupetto (confermato), manca la foto. Sticker 154 (STICKER-154, nuovo dal 23/12): 2 € interni ed esterni, foto da ricevere.
+- Patch Red Air (15/15 €), Patch 5000 ore (8/10 €), Lupetto vecchio modello (LUPETTO-OLD, 18/25 € come il Lupetto) e Sticker 154 (STICKER-154, 2 € interni ed esterni): foto inserite il 26/12, visibili nell'app.
 - App v24 **online** dal 24/12/2026 10:01 (versione Google 26, stesso link): toglie un difetto nato con la v21, per cui dopo aver aperto la scheda ordini di un socio ogni tocco nell'app valeva come "Incassa e consegna". Gli id del guscio (`gu`, `app154`) non vanno mai usati nell'app.
 - App v23 (24/12/2026 09:55, versione Google 25): il server rifiuta ritiri e incassi di ordini senza conferma e gli invii più vecchi di una correzione.
 - App v22 (24/12/2026 09:41, versione Google 24): ritiro e incasso di un ordine chiedono conferma.
